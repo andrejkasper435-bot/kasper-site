@@ -5,11 +5,60 @@
   var T = "https://fcn-tracker-495.spru.run";
   var OFFER = "svc-marketing";
 
+  // UTM-метки входящего трафика (DTF, Telegram, Blogger и т.д.).
+  // Пробрасываем их в счётчик и в форму заявки, чтобы видеть источник лида.
+  function utmParams() {
+    var q = new URLSearchParams(location.search);
+    var out = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = (q.get(k) || "").slice(0, 128);
+      if (v) out[k] = v;
+    });
+    return out;
+  }
+
+  function utmQuery() {
+    var u = utmParams();
+    return Object.keys(u).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(u[k]);
+    }).join("&");
+  }
+
   function track(sub) {
     if (!sub) return;
     try {
-      new Image().src = T + "/pv?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(sub) +
+      var qs = T + "/pv?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(sub) +
         "&path=" + encodeURIComponent(location.pathname);
+      var u = utmQuery();
+      if (u) qs += "&" + u;
+      new Image().src = qs;
+    } catch (e) {}
+  }
+
+  // Скрытые поля с UTM в каждой форме: трекер записывает источник заявки.
+  function injectUtmFields() {
+    var u = utmParams();
+    if (!Object.keys(u).length) return;
+    document.querySelectorAll("form.lead-form").forEach(function (f) {
+      Object.keys(u).forEach(function (k) {
+        if (f.querySelector('input[name="' + k + '"]')) return;
+        var i = document.createElement("input");
+        i.type = "hidden";
+        i.name = k;
+        i.value = u[k];
+        f.appendChild(i);
+      });
+    });
+  }
+
+  // Один просмотр страницы за заход — считаем реальные визиты, а не только клики.
+  function trackPageview() {
+    try {
+      var qs = T + "/pv?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(
+        "pv-" + (location.pathname || "/")) + "&path=" + encodeURIComponent(location.pathname);
+      var u = utmQuery();
+      if (u) qs += "&" + u;
+      new Image().src = qs;
     } catch (e) {}
   }
 
@@ -17,6 +66,9 @@
     var inputs = document.querySelectorAll('input[name="sub1"]');
     for (var i = 0; i < inputs.length; i++) inputs[i].value = sub;
   }
+
+  injectUtmFields();
+  trackPageview();
 
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
