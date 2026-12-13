@@ -8,6 +8,14 @@
   <url><loc>https://kasper-vercel.vercel.app/uslugi/landing</loc><priority>0.7</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/uslugi/site</loc><priority>0.7</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/uslugi/vedenie</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/seo</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/analitika</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/content</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/konsultaciya</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/telegram</loc><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/checklist-seo</loc><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/checklist-analitika</loc><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/checklist-kontent</loc><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/kalkulyator</loc><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/blog</loc><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/blog/20-oshibok-v-reklame</loc><priority>0.6</priority></url>
