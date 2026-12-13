@@ -15,40 +15,237 @@
 <meta property="og:url" content="https://kasper-vercel.vercel.app/">
 <meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Каспер — рекламные услуги",
-  "description": "Аудит рекламы, настройка Яндекс Директ, лендинги и сайты под ключ, ведение рекламы. Самозанятый (НПД).",
-  "areaServed": "RU",
-  "priceRange": "2400-14400 RUB",
-  "url": "https://kasper-vercel.vercel.app/",
-  "sameAs": ["https://finobzory-kasper.blogspot.com/"]
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "OfferCatalog",
-  "name": "Услуги Каспера",
-  "itemListElement": [
-    {"@type":"Offer","name":"Аудит рекламы","price":"2400","priceCurrency":"RUB"},
-    {"@type":"Offer","name":"Настройка Яндекс Директ","price":"5600","priceCurrency":"RUB"},
-    {"@type":"Offer","name":"Лендинг под ключ","price":"12000","priceCurrency":"RUB"},
-    {"@type":"Offer","name":"Сайт под ключ","price":"14400","priceCurrency":"RUB"},
-    {"@type":"Offer","name":"Ведение рекламы","price":"12000","priceCurrency":"RUB"}
-  ]
-}</script>
-<script type="application/ld+json">{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Сколько стоит аудит рекламы?","acceptedAnswer":{"@type":"Answer","text":"Аудит рекламы — 2 400 ₽ за один канал: кабинет, объявления, ключи, минус-слова и аналитика. Срок 1 день, отдаю 10 правок и план каналов."}},
-    {"@type":"Question","name":"Делаете ли вы сайты и лендинги под ключ?","acceptedAnswer":{"@type":"Answer","text":"Да. Лендинг — 12 000 ₽, сайт из 3–5 страниц — 14 400 ₽. Тексты, дизайн, адаптив под телефон, форма заявки с фиксацией источника трафика."}},
-    {"@type":"Question","name":"Вы работаете как самозанятый?","acceptedAnswer":{"@type":"Answer","text":"Да, НПД. Оплата переводом на карту, после оплаты выдаю чек самозанятого. Никаких скрытых доплат."}},
-    {"@type":"Question","name":"Что входит в ведение рекламы?","acceptedAnswer":{"@type":"Answer","text":"Ведение Яндекс Директа — 12 000 ₽ в месяц: еженедельные проверки кампаний, минус-слова по факту, правки ставок и текстов, отчёт по заявкам. Бюджет рекламы оплачивается отдельно."}},
-    {"@type":"Question","name":"Когда отвечу на заявку?","acceptedAnswer":{"@type":"Answer","text":"В течение рабочего дня: уточню детали по задаче и назову точную цену и срок."}}
-  ]
-}</script>
 <script>(function(){try{var p=new URLSearchParams(location.search);var s=p.get("sub1")||"site-kasper-vercel";new Image().src="https://fcn-tracker-495.spru.run/pv?offer_id=svc-marketing&sub1="+encodeURIComponent(s)+"&path="+encodeURIComponent(location.pathname);}catch(e){}})();</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kasper-vercel.vercel.app/#organization",
+      "name": "Каспер",
+      "url": "https://kasper-vercel.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kasper-vercel.vercel.app/og.jpg"
+      },
+      "image": "https://kasper-vercel.vercel.app/og.jpg",
+      "description": "Рекламные услуги для предпринимателей и самозанятых: аудит рекламы, Яндекс Директ, лендинги, сайты под ключ и ведение рекламы.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "sameAs": [
+        "https://finobzory-kasper.blogspot.com/"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://kasper-vercel.vercel.app/#business",
+      "name": "Каспер — рекламные услуги",
+      "description": "Аудит рекламы, настройка Яндекс Директ, лендинги и сайты под ключ, ведение рекламы. Самозанятый (НПД).",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "priceRange": "2400-14400 RUB",
+      "url": "https://kasper-vercel.vercel.app/",
+      "sameAs": [
+        "https://finobzory-kasper.blogspot.com/"
+      ],
+      "parentOrganization": {
+        "@id": "https://kasper-vercel.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kasper-vercel.vercel.app/#website",
+      "url": "https://kasper-vercel.vercel.app/",
+      "name": "Каспер — рекламные услуги для предпринимателей",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://kasper-vercel.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kasper-vercel.vercel.app/#webpage",
+      "url": "https://kasper-vercel.vercel.app/",
+      "name": "Каспер — рекламные услуги для предпринимателей",
+      "description": "Аудит рекламы, настройка Яндекс Директ, лендинг и сайт под ключ, ведение рекламы. Работаю как самозанятый, договор и чек. Бесплатный чек-лист на 20 ошибок в рекламе.",
+      "isPartOf": {
+        "@id": "https://kasper-vercel.vercel.app/#website"
+      },
+      "inLanguage": "ru-RU",
+      "primaryImageOfPage": {
+        "@id": "https://kasper-vercel.vercel.app/#primaryimage"
+      },
+      "about": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://kasper-vercel.vercel.app/#primaryimage",
+      "url": "https://kasper-vercel.vercel.app/og.jpg",
+      "contentUrl": "https://kasper-vercel.vercel.app/og.jpg",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/audit#service",
+      "name": "Аудит рекламы",
+      "serviceType": "Аудит рекламы",
+      "url": "https://kasper-vercel.vercel.app/uslugi/audit",
+      "provider": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "2400",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://kasper-vercel.vercel.app/uslugi/audit"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/direct#service",
+      "name": "Настройка Яндекс Директ",
+      "serviceType": "Настройка Яндекс Директ",
+      "url": "https://kasper-vercel.vercel.app/uslugi/direct",
+      "provider": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "5600",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://kasper-vercel.vercel.app/uslugi/direct"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/landing#service",
+      "name": "Лендинг под ключ",
+      "serviceType": "Лендинг под ключ",
+      "url": "https://kasper-vercel.vercel.app/uslugi/landing",
+      "provider": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "12000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://kasper-vercel.vercel.app/uslugi/landing"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/site#service",
+      "name": "Сайт под ключ",
+      "serviceType": "Сайт под ключ",
+      "url": "https://kasper-vercel.vercel.app/uslugi/site",
+      "provider": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "14400",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://kasper-vercel.vercel.app/uslugi/site"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/vedenie#service",
+      "name": "Ведение рекламы",
+      "serviceType": "Ведение рекламы",
+      "url": "https://kasper-vercel.vercel.app/uslugi/vedenie",
+      "provider": {
+        "@id": "https://kasper-vercel.vercel.app/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "12000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://kasper-vercel.vercel.app/uslugi/vedenie"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Сколько стоит аудит рекламы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2 400 ₽ за один канал: кабинет, объявления, ключи, минус-слова и аналитика. Срок 1 день, отдаю 10 правок и план каналов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Делаете ли вы сайты и лендинги под ключ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Лендинг — 12 000 ₽, сайт из 3–5 страниц — 14 400 ₽. Тексты, дизайн, адаптив под телефон, форма заявки с фиксацией источника трафика."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Вы работаете как самозанятый?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, НПД. Оплата переводом на карту Т‑Банка, после оплаты выдаю чек самозанятого. Никаких договоров-ловушек и скрытых доплат."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что входит в ведение рекламы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ведение Яндекс Директа — 12 000 ₽ в месяц: еженедельные проверки кампаний, минус-слова по факту, правки ставок и текстов, отчёт по заявкам. Бюджет рекламы оплачивается отдельно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Есть ли бесплатные материалы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, чек-лист «20 ошибок в рекламе» — список того, что чаще всего ломает рекламный поток. Без регистрации."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
