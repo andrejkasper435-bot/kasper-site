@@ -54,8 +54,8 @@
   // Один просмотр страницы за заход — считаем реальные визиты, а не только клики.
   function trackPageview() {
     try {
-      var qs = T + "/pv?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(
-        "pv-" + (location.pathname || "/")) + "&path=" + encodeURIComponent(location.pathname);
+      var qs = T + "/pv?offer_id=svc-pv&sub1=" + encodeURIComponent(
+        (location.pathname || "/").slice(0, 100)) + "&path=" + encodeURIComponent(location.pathname);
       var u = utmQuery();
       if (u) qs += "&" + u;
       new Image().src = qs;
