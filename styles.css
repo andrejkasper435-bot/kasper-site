@@ -33,7 +33,9 @@ a{color:var(--accent)}
 .nav a{color:var(--muted);text-decoration:none;font-size:15px}
 .nav a:hover{color:var(--accent)}
 
-.hero{padding:96px 24px 0}
+.hero{padding:80px 24px 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px 44px;align-items:start;}
+.hero-col{min-width:0}
+.leadcard{grid-column:2}
 .hero-text{max-width:70ch}
 .lead{font-size:20px;color:#3b433e}
 .facts{list-style:none;padding:0;margin:28px 0 0}
@@ -58,13 +60,13 @@ a{color:var(--accent)}
 .steps p{margin:2px 0 0}
 
 .leadsec{background:var(--accent-soft);border-radius:calc(var(--radius) + 8px);max-width:1180px;margin-bottom:var(--space)}
-#lead-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;max-width:620px;display:flex;flex-direction:column;gap:8px}
-#lead-form label{font-size:14px;color:var(--muted);margin-top:10px}
-#lead-form input[type=text],#lead-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-#lead-form input:focus,#lead-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+form.lead-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;max-width:620px;display:flex;flex-direction:column;gap:8px}
+form.lead-form label{font-size:14px;color:var(--muted);margin-top:10px}
+form.lead-form input[type=text],form.lead-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+form.lead-form input:focus,form.lead-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin-top:14px}
-#lead-form button{margin-top:18px;padding:14px 26px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
-#lead-form button:hover{background:#26493f}
+form.lead-form button{margin-top:18px;padding:14px 26px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+form.lead-form button:hover{background:#26493f}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px}
 
 .foot{border-top:1px solid var(--line);padding:28px 0 40px}
@@ -108,3 +110,26 @@ main.wrap h1{max-width:24ch}
 main.wrap h2{margin-top:32px;font-size:26px}
 main.wrap p,main.wrap li{color:#3b433e;font-size:16px;line-height:1.65}
 main.wrap ul{padding-left:22px}
+
+/* Карточка заявки в первом экране */
+.leadcard{background:#fff;border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:26px 24px;box-shadow:0 12px 34px rgba(28,33,30,.07)}
+.leadcard h2{font-size:26px;margin-bottom:8px}
+.leadcard-sub{color:var(--muted);font-size:16px;margin-bottom:4px}
+.trust{list-style:none;padding:0;margin:18px 0 0;font-size:15px;color:#3b433e}
+.trust li{position:relative;padding-left:22px;margin-bottom:8px}
+.trust li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+.trust b{color:var(--ink)}
+.faq.mini{margin-top:16px}
+.faq.mini .faq-item{padding:14px 18px;margin-bottom:10px}
+.faq.mini .faq-item summary{font-size:16px}
+.faq.mini .faq-item p{font-size:15px;margin:10px 0 0}
+.lead-ok{background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:8px}
+.lead-ok h3{margin:0 0 8px;font-size:22px}
+.lead-ok p{margin:0;color:#3b433e}
+@media(max-width:980px){
+  .hero{display:flex;flex-direction:column;gap:22px;padding-top:40px}
+  .hero-col{display:contents}
+  .hero-text{order:1}
+  .leadcard{order:2;width:100%}
+  .hero-extra{order:3}
+}

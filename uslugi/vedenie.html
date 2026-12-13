@@ -22,7 +22,7 @@
     <nav class="nav">
       <a href="/#services">Услуги и цены</a>
       <a href="/checklist">Чек-лист</a>
-      <a href="/#lead">Оставить заявку</a>
+      <a href="/#lead" data-cta="cta-nav">Оставить заявку</a>
     </nav>
   </div>
 </header>
@@ -34,10 +34,44 @@
       <p class="lead">Веду кампании: еженедельные проверки, минус-слова по факту, правки ставок и текстов, разбор заявок и отчёт по цифрам.</p>
       <p class="lead">Бюджет рекламы оплачивается отдельно и напрямую в Яндекс. Я работаю с вашим аккаунтом, доступы и карты клиента в открытые каналы не передаю.</p>
       <div class="hero-actions">
-        <a class="cta" href="/#lead">Оставить заявку</a>
+        <a class="cta" href="#lead" data-cta="cta-uslugi-vedenie">Оставить заявку</a>
         <a class="cta-ghost" href="/checklist">Бесплатный чек-лист</a>
       </div>
     </div>
+
+    <aside class="leadcard" id="lead">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Опишите задачу — назову точный срок и стоимость. Отвечаю в рабочее время.</p>
+      <form class="lead-form" id="lead-form-u" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <input type="hidden" name="offer_id" value="svc-marketing">
+        <input type="hidden" name="sub1" value="site-kasper-vercel-vedenie">
+        <label for="u-name">Как вас зовут</label>
+        <input id="u-name" name="name" type="text" required autocomplete="name">
+        <label for="u-phone">Телефон или Telegram</label>
+        <input id="u-phone" name="phone" type="text" required autocomplete="tel">
+        <label for="u-task">Что нужно сделать</label>
+        <textarea id="u-task" name="task" rows="3" placeholder="Например: настроить Директ под ключ"></textarea>
+        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+        <button type="submit">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+      </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+      </div>
+      <ul class="trust">
+        <li><b>Самозанятый (НПД)</b> — работаю официально, выдаю чек самозанятого.</li>
+        <li><b>Договор-оферта</b> — условия фиксируются до начала работ.</li>
+        <li><b>Предоплата 50 %</b> — остаток после приёмки работы.</li>
+        <li><b>2 круга правок</b> — входят в стоимость.</li>
+        <li><b>Ответ в рабочий день</b> — назову цену и срок.</li>
+      </ul>
+      <div class="faq mini">
+        <details class="faq-item"><summary>Что входит в работу?</summary><p>Сначала оцениваю задачу и называю точную цену и срок. Дальше — работа по вашей задаче: аудит, настройка Директа, лендинг, сайт или ведение, с отчётом по цифрам.</p></details>
+        <details class="faq-item"><summary>Когда отвечу?</summary><p>В течение рабочего дня. Уточню пару деталей по задаче и пришлю цену и срок до начала работ.</p></details>
+        <details class="faq-item"><summary>Сколько это стоит?</summary><p>Аудит рекламы — 2 400 ₽, настройка Директа — 5 600 ₽, лендинг — 12 000 ₽, сайт под ключ — 14 400 ₽, ведение — 12 000 ₽ в месяц. Бюджет рекламы оплачивается отдельно.</p></details>
+      </div>
+    </aside>
   </section>
   <section class="wrap section">
     <h2>Что входит</h2>
@@ -65,7 +99,7 @@
   <section class="wrap section leadsec" id="lead">
     <h2>Оставить заявку на «Ведение рекламы»</h2>
     <p class="section-sub">Опишите задачу — назову точный срок и стоимость. Отвечаю в рабочее время.</p>
-    <form id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
+    <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-marketing">
       <input type="hidden" name="sub1" value="site-kasper-vercel-vedenie">
       <label for="name">Как вас зовут</label>
@@ -78,6 +112,10 @@
       <button type="submit">Отправить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+      </div>
   </section>
 </main>
 <footer class="foot">

@@ -82,7 +82,7 @@
       <p class="sec-sub">Аудит одного канала за 1 день: 10 правок «было → стало», разбор воронки, план каналов на месяц и созвон 30 минут. 2 400 ₽, работаю как самозанятый, чек выдаю.</p>
       <p class="leadsec__person">Каспер, самозанятый<br><span>Москва · работаю удалённо по всей России</span></p>
     </div>
-    <form class="form" id="form" method="post" action="https://fcn-tracker-495.spru.run/lead" novalidate>
+    <form class="form lead-form" id="form" method="post" action="https://fcn-tracker-495.spru.run/lead" novalidate>
       <h3>Заявка на аудит</h3>
       <label class="field">
         <span>Имя</span>
@@ -102,9 +102,25 @@
       </label>
       <input type="hidden" name="offer_id" value="svc-marketing">
       <input type="hidden" name="sub1" value="checklist-vercel">
-      <button class="btn btn--accent btn--full" type="submit">Записаться на аудит</button>
+      <button class="btn btn--accent btn--full" type="submit" data-cta="cta-checklist">Записаться на аудит</button>
       <p class="form__status" id="status" role="status"></p>
     </form>
+    <div class="lead-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+    </div>
+    <ul class="trust">
+      <li><b>Самозанятый (НПД)</b> — работаю официально, выдаю чек самозанятого.</li>
+      <li><b>Договор-оферта</b> — условия фиксируются до начала работ.</li>
+      <li><b>Предоплата 50 %</b> — остаток после приёмки работы.</li>
+      <li><b>2 круга правок</b> — входят в стоимость.</li>
+      <li><b>Ответ в рабочий день</b> — назову цену и срок.</li>
+    </ul>
+    <div class="faq mini">
+      <details class="faq-item"><summary>Что входит в работу?</summary><p>Разбор кабинета, объявлений, ключей, минус-слов и аналитики, 10 готовых правок и план каналов на месяц.</p></details>
+      <details class="faq-item"><summary>Когда отвечу?</summary><p>В течение рабочего дня: уточню детали по задаче и пришлю цену и срок.</p></details>
+      <details class="faq-item"><summary>Сколько стоит?</summary><p>Аудит одного канала — 2 400 ₽, срок 1 день. Настройка Директа — 5 600 ₽, лендинг — 12 000 ₽, сайт под ключ — 14 400 ₽, ведение — 12 000 ₽ в месяц.</p></details>
+    </div>
   </div>
 </section>
 
@@ -115,8 +131,8 @@
       <span>рекламные связки под ключ</span>
     </div>
     <div class="foot__cols">
-      <div><span>услуги</span><a href="#services">аудит · 2 400 ₽</a><a href="#services">настройка · 5 600 ₽</a><a href="#services">лендинг · 12 000 ₽</a><a href="#services">сайт · 14 400 ₽</a></div>
-      <div><span>работы</span><a href="#cases">живые лендинги</a><a href="https://fcn-tracker-495.spru.run/service/demo" target="_blank" rel="noopener">демо-витрина</a></div>
+      <div><span>услуги</span><a href="/uslugi/audit">аудит · 2 400 ₽</a><a href="/uslugi/direct">настройка · 5 600 ₽</a><a href="/uslugi/landing">лендинг · 12 000 ₽</a><a href="/uslugi/site">сайт · 14 400 ₽</a></div>
+      <div><span>работы</span><a href="/uslugi/landing">живые лендинги</a><a href="https://fcn-tracker-495.spru.run/service/demo" target="_blank" rel="noopener">демо-витрина</a></div>
       <div><span>документы</span><a href="policy.html">политика данных</a></div>
     </div>
   </div>
@@ -126,6 +142,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

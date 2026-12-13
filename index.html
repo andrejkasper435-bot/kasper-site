@@ -37,14 +37,15 @@
     {"@type":"Offer","name":"Ведение рекламы","price":"12000","priceCurrency":"RUB"}
   ]
 }</script>
-<script type="application/ld+json">{  "@context":"https://schema.org",
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
   "@type":"FAQPage",
-  "mainEntity": [
-      {{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}},
-      {{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}},
-      {{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}},
-      {{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}},
-      {{"@type":"Question","name":{q},"acceptedAnswer":{{"@type":"Answer","text":{a}}}}}
+  "mainEntity":[
+    {"@type":"Question","name":"Сколько стоит аудит рекламы?","acceptedAnswer":{"@type":"Answer","text":"Аудит рекламы — 2 400 ₽ за один канал: кабинет, объявления, ключи, минус-слова и аналитика. Срок 1 день, отдаю 10 правок и план каналов."}},
+    {"@type":"Question","name":"Делаете ли вы сайты и лендинги под ключ?","acceptedAnswer":{"@type":"Answer","text":"Да. Лендинг — 12 000 ₽, сайт из 3–5 страниц — 14 400 ₽. Тексты, дизайн, адаптив под телефон, форма заявки с фиксацией источника трафика."}},
+    {"@type":"Question","name":"Вы работаете как самозанятый?","acceptedAnswer":{"@type":"Answer","text":"Да, НПД. Оплата переводом на карту, после оплаты выдаю чек самозанятого. Никаких скрытых доплат."}},
+    {"@type":"Question","name":"Что входит в ведение рекламы?","acceptedAnswer":{"@type":"Answer","text":"Ведение Яндекс Директа — 12 000 ₽ в месяц: еженедельные проверки кампаний, минус-слова по факту, правки ставок и текстов, отчёт по заявкам. Бюджет рекламы оплачивается отдельно."}},
+    {"@type":"Question","name":"Когда отвечу на заявку?","acceptedAnswer":{"@type":"Answer","text":"В течение рабочего дня: уточню детали по задаче и назову точную цену и срок."}}
   ]
 }</script>
 <script>(function(){try{var p=new URLSearchParams(location.search);var s=p.get("sub1")||"site-kasper-vercel";new Image().src="https://fcn-tracker-495.spru.run/pv?offer_id=svc-marketing&sub1="+encodeURIComponent(s)+"&path="+encodeURIComponent(location.pathname);}catch(e){}})();</script>
@@ -59,26 +60,67 @@
       <a href="#faq">FAQ</a>
       <a href="/blog">Блог</a>
       <a href="#how">Как проходит оплата</a>
-      <a href="#lead">Оставить заявку</a>
+      <a href="#lead" data-cta="cta-nav">Оставить заявку</a>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
+    <div class="hero-col">
     <div class="hero-text">
       <h1>Реклама, которая приносит заявки, а не расходы</h1>
-      <p class="lead">Проверяю и настраиваю рекламу для предпринимателей и самозанятых: Яндекс Директ, лендинги, сайты и ведение кампаний. Работаю как самозанятый (НПД), без договоров-ловушек: оплата на карту, чек самозанятого, два круга правок входят в работу.</p>
+    </div>
+
+
+
+    <div class="hero-extra">
+      <p class="lead">Проверяю и настраиваю рекламу для предпринимателей и самозанятых: Яндекс Директ, лендинги, сайты и ведение кампаний. Работаю как самозанятый (НПД): оплата на карту, чек самозанятого, два круга правок входят в работу.</p>
       <ul class="facts">
         <li>Единый подход: от аудита текущих кампаний до готового сайта под ключ.</li>
         <li>Прозрачная отчётность: отчёт в цифрах — клики, заявки, стоимость заявки.</li>
         <li>Никаких обещаний «гарантированных клиентов»: гарантирую объём работ и отчёт.</li>
       </ul>
       <div class="hero-actions">
-        <a class="cta" href="#lead">Оставить заявку на аудит</a>
-        <a class="cta-ghost" href="#checklist">Бесплатный чек-лист на 20 ошибок</a>
+        <a class="cta" href="#lead" data-cta="cta-hero">Оставить заявку на аудит</a>
+        <a class="cta-ghost" href="#checklist" data-cta="cta-checklist">Бесплатный чек-лист на 20 ошибок</a>
       </div>
     </div>
+    </div>
+
+    <aside class="leadcard" id="lead">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Напишите, что нужно: аудит, настройка, лендинг, сайт или ведение. Отвечу в рабочее время и назову срок.</p>
+      <form class="lead-form" id="lead-form-h" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <input type="hidden" name="offer_id" value="svc-marketing">
+        <input type="hidden" name="sub1" value="site-kasper-vercel">
+        <label for="h-name">Как вас зовут</label>
+        <input id="h-name" name="name" type="text" required autocomplete="name">
+        <label for="h-phone">Телефон или Telegram</label>
+        <input id="h-phone" name="phone" type="text" required autocomplete="tel">
+        <label for="h-task">Что нужно сделать</label>
+        <textarea id="h-task" name="task" rows="3" placeholder="Например: настроить Директ под ключ"></textarea>
+        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+        <button type="submit">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+      </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+      </div>
+      <ul class="trust">
+        <li><b>Самозанятый (НПД)</b> — работаю официально, выдаю чек самозанятого.</li>
+        <li><b>Договор-оферта</b> — условия фиксируются до начала работ.</li>
+        <li><b>Предоплата 50 %</b> — остаток после приёмки работы.</li>
+        <li><b>2 круга правок</b> — входят в стоимость.</li>
+        <li><b>Ответ в рабочий день</b> — назову цену и срок.</li>
+      </ul>
+      <div class="faq mini">
+        <details class="faq-item"><summary>Что входит в работу?</summary><p>Сначала оцениваю задачу и называю точную цену и срок. Дальше — работа по вашей задаче: аудит, настройка Директа, лендинг, сайт или ведение, с отчётом по цифрам.</p></details>
+        <details class="faq-item"><summary>Когда отвечу?</summary><p>В течение рабочего дня. Уточню пару деталей по задаче и пришлю цену и срок до начала работ.</p></details>
+        <details class="faq-item"><summary>Сколько это стоит?</summary><p>Аудит рекламы — 2 400 ₽, настройка Директа — 5 600 ₽, лендинг — 12 000 ₽, сайт под ключ — 14 400 ₽, ведение — 12 000 ₽ в месяц. Бюджет рекламы оплачивается отдельно.</p></details>
+      </div>
+    </aside>
   </section>
 
   <section id="services" class="wrap section">
@@ -86,27 +128,27 @@
     <p class="section-sub">Цены ниже проверенного рынка: аудит рекламы на биржах стоит от 500 ₽, настройка Директа — от 2 000 ₽, сайт под ключ — от 12 000 ₽. Беру чуть дешевле, но работу делаю полностью.</p>
     <div class="cards">
       <article class="card">
-        <h3><a href="/uslugi/audit">Аудит рекламы</a></h3>
+        <h3><a href="/uslugi/audit" data-cta="cta-uslugi">Аудит рекламы</a></h3>
         <p class="price">2 400 ₽</p>
         <p>Проверяю кабинеты, объявления, ключи, минус-слова и аналитику. Отдаю 10 правок в тексте и план каналов на месяц. Срок — 1 день.</p>
       </article>
       <article class="card">
-        <h3><a href="/uslugi/direct">Настройка Яндекс Директ</a></h3>
+        <h3><a href="/uslugi/direct" data-cta="cta-uslugi">Настройка Яндекс Директ</a></h3>
         <p class="price">5 600 ₽</p>
         <p>Кампании, ключи, минус-слова, цели и аналитика. Срок — 5 дней. Дальше можно перейти на ведение.</p>
       </article>
       <article class="card">
-        <h3><a href="/uslugi/landing">Лендинг под ключ</a></h3>
+        <h3><a href="/uslugi/landing" data-cta="cta-uslugi">Лендинг под ключ</a></h3>
         <p class="price">12 000 ₽</p>
         <p>Тексты, дизайн, адаптив под телефон, форма заявки с фиксацией источника. Срок — 10 дней.</p>
       </article>
       <article class="card">
-        <h3><a href="/uslugi/site">Сайт под ключ</a></h3>
+        <h3><a href="/uslugi/site" data-cta="cta-uslugi">Сайт под ключ</a></h3>
         <p class="price">14 400 ₽</p>
         <p>3–5 страниц, адаптив, аналитика, форма заявок или CRM. Срок — 14 дней.</p>
       </article>
       <article class="card">
-        <h3><a href="/uslugi/vedenie">Ведение рекламы</a></h3>
+        <h3><a href="/uslugi/vedenie" data-cta="cta-uslugi">Ведение рекламы</a></h3>
         <p class="price">12 000 ₽ / мес</p>
         <p>Еженедельные проверки кампаний, минус-слова по факту, правки ставок и текстов, отчёт по заявкам. Бюджет рекламы оплачивается отдельно.</p>
       </article>
@@ -116,19 +158,19 @@
   <section id="blogteaser" class="wrap section">
     <h2>Полезные статьи</h2>
     <p class="section-sub">Разборы без продаж в лоб: как настроить Директ, что делать с лендингом, почему не считается заявка и как сайт попадает в поиск.</p>
-    <p><a class="cta-ghost" href="/blog">Открыть блог →</a></p>
+    <p><a class="cta-ghost" href="/blog" data-cta="cta-blog">Открыть блог →</a></p>
   </section>
 
   <section id="checklist" class="wrap section">
     <h2>Бесплатный чек-лист: 20 ошибок в рекламе</h2>
     <p>Список практический: что ломает рекламный поток чаще всего — от пометок «Реклама» и ERID до санкции площадки, минус-слов, аналитики и ссылок в коде. Проверяете свой лендинг или кабинет за 15 минут — и сразу видите, где утекают заявки.</p>
-    <p><a class="cta-ghost" href="checklist.html" target="_blank" rel="noopener">Открыть чек-лист →</a></p>
+    <p><a class="cta-ghost" href="checklist.html" target="_blank" rel="noopener" data-cta="cta-checklist">Открыть чек-лист →</a></p>
   </section>
 
   <section id="calcblock" class="wrap section">
     <h2>Калькулятор: сколько заявок даст ваш бюджет</h2>
     <p class="section-sub">Введите бюджет, цену клика, конверсию и цену заявки — посчитаю заявки, стоимость лида и сколько продаж нужно, чтобы реклама окупилась. Бесплатно, без регистрации.</p>
-    <p><a class="cta-ghost" href="/kalkulyator">Открыть калькулятор →</a></p>
+    <p><a class="cta-ghost" href="/kalkulyator" data-cta="cta-calc">Открыть калькулятор →</a></p>
   </section>
 
   <section id="how" class="wrap section">
@@ -155,22 +197,26 @@
       <details class="faq-item"><summary>Есть ли бесплатные материалы?</summary><p>Да, чек-лист «20 ошибок в рекламе» — список того, что чаще всего ломает рекламный поток. Без регистрации.</p></details>
     </div>
   </section>
-  <section id="lead" class="wrap section leadsec">
+  <section id="lead-bottom" class="wrap section leadsec">
     <h2>Оставить заявку</h2>
     <p class="section-sub">Напишите, что нужно: аудит, настройка, лендинг, сайт или ведение. Отвечу в рабочее время и назову срок.</p>
-    <form id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
+    <form class="lead-form" id="lead-form-b" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-marketing">
       <input type="hidden" name="sub1" value="site-kasper-vercel">
-      <label for="name">Как вас зовут</label>
-      <input id="name" name="name" type="text" required autocomplete="name">
-      <label for="phone">Телефон или Telegram</label>
-      <input id="phone" name="phone" type="text" required autocomplete="tel">
-      <label for="task">Что нужно сделать</label>
-      <textarea id="task" name="task" rows="4" placeholder="Например: настроить Директ под ключ, лендинг для услуг"></textarea>
+      <label for="b-name">Как вас зовут</label>
+      <input id="b-name" name="name" type="text" required autocomplete="name">
+      <label for="b-phone">Телефон или Telegram</label>
+      <input id="b-phone" name="phone" type="text" required autocomplete="tel">
+      <label for="b-task">Что нужно сделать</label>
+      <textarea id="b-task" name="task" rows="4" placeholder="Например: настроить Директ под ключ, лендинг для услуг"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit" data-cta="cta-form-bottom">Отправить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>. Реклама услуг, ИП и самозанятые.</p>
     </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+      </div>
   </section>
 </main>
 
