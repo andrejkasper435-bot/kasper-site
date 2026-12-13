@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Каспер — блог о рекламе</title>
+  <link>https://kasper-vercel.vercel.app/blog</link>
+  <description>Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта.</description>
+  <item>
+    <title>Куда уходят деньги в Директе: 5 мест, где бюджет течёт</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-svesti-byudzhet-v-direkte</link>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-svesti-byudzhet-v-direkte</guid>
+    <description>Разбираем, где именно чаще всего сливается бюджет в Яндекс Директе, и как это проверить за 20 минут без новых сервисов.</description>
+  </item>
+  <item>
+    <title>Лендинг за час: что реально можно сделать без дизайнера</title>
+    <link>https://kasper-vercel.vercel.app/blog/lending-za-chas</link>
+    <guid>https://kasper-vercel.vercel.app/blog/lending-za-chas</guid>
+    <description>Разбираю, какой минимум нужен на лендинге, чтобы он не выглядел как пустая страница и приносил заявки, а не просто существовал.</description>
+  </item>
+  <item>
+    <title>Как посчитать, сколько заявок нужно, чтобы работать в плюс</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-sdat-zayavku-budu</link>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-sdat-zayavku-budu</guid>
+    <description>Простая арифметика предпринимателя: сколько заявок в месяц нужно при вашей марже, чтобы реклама окупалась.</description>
+  </item>
+  <item>
+    <title>Как проверить рекламу самому за 15 минут: порядок действий</title>
+    <link>https://kasper-vercel.vercel.app/blog/chek-list-proverka</link>
+    <guid>https://kasper-vercel.vercel.app/blog/chek-list-proverka</guid>
+    <description>Пошаговый порядок самопроверки: что открыть, что посмотреть и в какой последовательности, чтобы понять, где теряются заявки.</description>
+  </item>
+</channel>
+</rss>

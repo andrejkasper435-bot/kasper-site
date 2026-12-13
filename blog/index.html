@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог о рекламе — Каспер</title>
+<meta name="description" content="Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта. Разборы без воды, с примерами и цифрами.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Блог о рекламе — Каспер">
+<meta property="og:description" content="Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/blog">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
+<script>(function(){try{var p=new URLSearchParams(location.search);var s=p.get("sub1")||"site-kasper-vercel";new Image().src="https://fcn-tracker-495.spru.run/pv?offer_id=svc-marketing&sub1="+encodeURIComponent(s)+"&path="+encodeURIComponent(location.pathname);}catch(e){}})();</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand">Каспер · рекламные услуги</span>
+    <nav class="nav">
+      <a href="/blog/rss.xml">RSS</a>
+      <a href="/#services">Услуги и цены</a>
+      <a href="/checklist">Чек-лист</a>
+      <a href="/#lead">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Блог: разбираю рекламу и сайты на практике</h1>
+      <p class="lead">Короткие прикладные статьи: что делать с рекламой, лендингом, заявками и индексацией. Без воды и продаж в лоб. <a href="/blog/rss.xml">Подписаться по RSS</a>.</p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2>Статьи</h2>
+    <div class="cards">
+      <article class="card"><h3><a href="/blog/20-oshibok-v-reklame">20 ошибок в рекламе, из-за которых вы теряете заявки</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/yandex-direct-nastroyka">Настройка Яндекс Директа: 7 шагов, которые решают всё</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/lending-posle-lda">Лендинг после рекламы: 12 правок, которые поднимают конверсию</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/cena-zayavki">Сколько стоит заявка и почему она не считается</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/samozanyatyy-i-zakaz">Самозанятый исполнитель: как оформить заказ без договора</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/yandex-i-google">Как сайт попадает в Яндекс и Гугл: индексация, карта сайта, ссылки</a></h3><p class="lead">Практический разбор с примерами и цифрами. Без воды и продаж в лоб.</p></article>
+      <article class="card"><h3><a href="/blog/kak-svesti-byudzhet-v-direkte">Куда уходят деньги в Директе: 5 мест, где бюджет течёт</a></h3><p class="lead">Где чаще всего сливается бюджет и как это проверить за 20 минут.</p></article>
+      <article class="card"><h3><a href="/blog/lending-za-chas">Лендинг за час: что реально можно сделать без дизайнера</a></h3><p class="lead">Минимум, который нужен странице, чтобы приносить заявки.</p></article>
+      <article class="card"><h3><a href="/blog/kak-sdat-zayavku-budu">Как посчитать, сколько заявок нужно, чтобы работать в плюс</a></h3><p class="lead">Арифметика маржи: нужный объём заявок в месяц.</p></article>
+      <article class="card"><h3><a href="/blog/chek-list-proverka">Как проверить рекламу самому за 15 минут</a></h3><p class="lead">Порядок действий: от расхода в кабинете до отправки формы.</p></article>
+    </div>
+  </section>
+  <section class="wrap section leadsec" id="lead">
+    <h2>Оставить заявку</h2>
+    <p class="section-sub">Опишите задачу — назову точный срок и стоимость.</p>
+    <form id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="site-kasper-vercel-blog">
+      <label for="name">Как вас зовут</label>
+      <input id="name" name="name" type="text" required autocomplete="name">
+      <label for="phone">Телефон или Telegram</label>
+      <input id="phone" name="phone" type="text" required autocomplete="tel">
+      <label for="task">Что нужно сделать</label>
+      <textarea id="task" name="task" rows="4" placeholder="Например: настроить Директ под ключ"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+  </section>
+
+<p><a href="/kalkulyator">Калькулятор бюджета на рекламу →</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Каспер · рекламные услуги · самозанятый (НПД)</span>
+    <a href="/policy" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+  </div>
+</footer>
+</body>
+</html>
