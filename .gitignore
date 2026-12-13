@@ -1,2 +1,12 @@
 .vercel
 _mirror/
+_mirror/
+__pycache__/
+*.pyc
+build_mirror.py
+build_schema.py
+check_live.py
+check_mirror.py
+check_status.py
+poll_deploy.py
+verify_schema.py
