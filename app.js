@@ -8,8 +8,8 @@
   function track(sub) {
     if (!sub) return;
     try {
-      new Image().src = T + "/click?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(sub) +
-        "&url=" + encodeURIComponent(location.pathname);
+      new Image().src = T + "/pv?offer_id=" + OFFER + "&sub1=" + encodeURIComponent(sub) +
+        "&path=" + encodeURIComponent(location.pathname);
     } catch (e) {}
   }
 
