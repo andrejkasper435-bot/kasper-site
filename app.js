@@ -95,7 +95,20 @@
         e.preventDefault();
         var btn = f.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        fetch(f.action, { method: "POST", body: new FormData(f), mode: "cors" })
+        var fd = new FormData(f);
+        try {
+          var q = new URLSearchParams(location.search);
+          ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+            var v = q.get(k);
+            if (v) fd.set(k, v);
+          });
+          var us = q.get("utm_source");
+          var s1 = f.querySelector('input[name="sub1"]');
+          if (us && s1 && s1.value.indexOf(us) === -1) {
+            s1.value = us + "-" + s1.value;
+          }
+        } catch (err) {}
+        fetch(f.action, { method: "POST", body: fd, mode: "cors" })
           .then(function (r) {
             if (!r.ok) throw new Error("http " + r.status);
             return r.text();
