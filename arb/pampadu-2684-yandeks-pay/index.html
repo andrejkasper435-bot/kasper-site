@@ -168,5 +168,21 @@
 </div>
 
 <script src="common.js"></script>
+
+<script>
+// Проброс метки канала (sub1/sub2) из адреса страницы в трекер,
+// чтобы статистика показывала, из какого канала пришёл переход.
+(function(){
+  var q=new URLSearchParams(location.search);
+  var s1=q.get('sub1'), s2=q.get('sub2');
+  if(!s1 && !s2) return;
+  document.querySelectorAll('a[href*="fcn-tracker-495.spru.run/click"]').forEach(function(a){
+    var u=new URL(a.href);
+    if(s1) u.searchParams.set('sub1', s1);
+    if(s2) u.searchParams.set('sub2', s2);
+    a.href=u.toString();
+  });
+})();
+</script>
 </body>
 </html>
