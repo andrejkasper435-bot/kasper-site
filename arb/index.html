@@ -7,6 +7,7 @@
 <title>Рекламные страницы банковских предложений</title>
 <meta name="description" content="Рекламные страницы банковских и финансовых предложений: регистрация бизнеса, расчётный счёт, эквайринг, кредитные карты, займы. Каждая страница помечена «Реклама», содержит ERID рекламодателя и ведёт на партнёрскую ссылку.">
 <link rel="stylesheet" href="../styles.css">
+<script src="../app.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -180,6 +181,26 @@
 <li><a href="/arb/pampadu-2684-yandeks-pay/">Яндекс Пэй — кредитная карта супер Сплит</a></li>
 <li><a href="/arb/pampadu-1089-vtb-akc/">ВТБ — кредитная карта</a></li>
 </ul>
+
+<h2>Не подошёл ни один вариант?</h2>
+<p>Оставьте заявку — разберу задачу и предложу, что выгоднее: настройка рекламы, аудит или лендинг под конкретный оффер. Работаю как самозанятый, без ИП и договоров.</p>
+<form class="lead-form" id="lead-form-arb" action="https://fcn-tracker-495.spru.run/lead" method="post">
+  <input type="hidden" name="offer_id" value="svc-marketing">
+  <input type="hidden" name="sub1" value="arb-hub">
+  <label for="a-name">Как вас зовут</label>
+  <input id="a-name" name="name" type="text" required autocomplete="name">
+  <label for="a-phone">Телефон или Telegram</label>
+  <input id="a-phone" name="phone" type="text" required autocomplete="tel">
+  <label for="a-task">Что нужно сделать</label>
+  <textarea id="a-task" name="task" rows="2" placeholder="Например: настроить рекламу для своего оффера"></textarea>
+  <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+  <button type="submit">Отправить заявку</button>
+  <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+</form>
+<div class="lead-ok" hidden>
+  <h3>Заявка принята</h3>
+  <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+</div>
 </main>
 </body>
 </html>
