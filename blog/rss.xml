@@ -88,5 +88,23 @@
     <guid>https://kasper-vercel.vercel.app/blog/yandex-i-google</guid>
     <description>Почему сайт не находится в поиске и что с этим делать по шагам. Без платных сервисов.</description>
   </item>
+  <item>
+    <title>Как проверить SEO-аудит, который реально принесёт деньги, а не отчёт ради отчёта</title>
+    <link>https://kasper-vercel.vercel.app/blog/seo-audit</link>
+    <guid>https://kasper-vercel.vercel.app/blog/seo-audit</guid>
+    <description>Три признака полезного SEO-аудита: цифры по деньгам, приоритет правок и проверяемость каждого пункта. Плюс порядок проверки за 30 минут.</description>
+  </item>
+  <item>
+    <title>Настройка Яндекс Метрики, чтобы видеть не клики, а деньги</title>
+    <link>https://kasper-vercel.vercel.app/blog/nastroyka-metriki</link>
+    <guid>https://kasper-vercel.vercel.app/blog/nastroyka-metriki</guid>
+    <description>Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.</description>
+  </item>
+  <item>
+    <title>Лендинг, который продаёт, а не просто страница: 7 проверок до запуска рекламы</title>
+    <link>https://kasper-vercel.vercel.app/blog/landing-7-proverok</link>
+    <guid>https://kasper-vercel.vercel.app/blog/landing-7-proverok</guid>
+    <description>Семь проверок лендинга, которые делаю до запуска рекламы: один призыв, первый экран на телефоне, доверительный блок, короткая форма и рабочее событие.</description>
+  </item>
 </channel>
 </rss>
