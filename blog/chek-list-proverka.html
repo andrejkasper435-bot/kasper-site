@@ -107,7 +107,29 @@
       <p class="lead">Пошаговый порядок самопроверки: что открыть, что посмотреть и в какой последовательности, чтобы понять, где теряются заявки.</p>
       <p class="note">Автор: Каспер, рекламные услуги, самозанятый (НПД). Статья бесплатная, можно использовать в своей работе.</p>
     </div>
-  </section>
+  
+    <aside class="leadcard">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Напишите, что нужно: Чек-лист проверки. Отвечу в рабочее время и назову срок.</p>
+    <form class="lead-form" id="lead-form-blog" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="blog-chek-list-proverka">
+      <label for="b-name">Как вас зовут</label>
+      <input id="b-name" name="name" type="text" required autocomplete="name">
+      <label for="b-phone">Телефон или Telegram</label>
+      <input id="b-phone" name="phone" type="text" required autocomplete="tel">
+      <label for="b-task">Что нужно сделать</label>
+      <textarea id="b-task" name="task" rows="2" placeholder="Например: Чек-лист проверки"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+    <div class="lead-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+    </div>
+    </aside>
+</section>
   <section class="wrap section">
     <h2>Что проверить</h2>
     <ul class="facts">

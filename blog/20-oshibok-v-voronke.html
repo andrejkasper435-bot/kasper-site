@@ -109,7 +109,29 @@
       <p class="lead">Клики есть, а заявок нет: 20 разрывов между рекламой, страницей и формой — от неясного оффера до недоступной кнопки.</p>
       <p class="note">Автор: Каспер, рекламные услуги, самозанятый (НПД). Статья бесплатная, можно использовать в своей работе.</p>
     </div>
-  </section>
+  
+    <aside class="leadcard">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Напишите, что нужно: 20 ошибок в воронке. Отвечу в рабочее время и назову срок.</p>
+    <form class="lead-form" id="lead-form-blog" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="blog-20-oshibok-v-voronke">
+      <label for="b-name">Как вас зовут</label>
+      <input id="b-name" name="name" type="text" required autocomplete="name">
+      <label for="b-phone">Телефон или Telegram</label>
+      <input id="b-phone" name="phone" type="text" required autocomplete="tel">
+      <label for="b-task">Что нужно сделать</label>
+      <textarea id="b-task" name="task" rows="2" placeholder="Например: 20 ошибок в воронке"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+    <div class="lead-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+    </div>
+    </aside>
+</section>
   <article class="wrap section">
 <p>Реклама</p>
 <p>Когда ко мне приходят с вопросом «почему не работает реклама», почти всегда оказывается одно и то же: реклама приводит трафик, но посадочная страница не доводит до заявки. Или доводит, но заявки невозможно посчитать. Я собрал 20 ошибок в один чек-лист. Он бесплатный, занимает 15 минут и проверяет один канал: сайт, лендинг, профиль на бирже или канал в Telegram.</p>
