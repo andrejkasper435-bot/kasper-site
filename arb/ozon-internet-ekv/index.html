@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Интернет-эквайринг Ozon Банка для бизнеса — заявка</title>
 <meta name="description" content="Страница для интернет-магазинов, продавцов в соцсетях и селлеров: оставьте заявку на странице партнёра — банк рассмотрит её на подключение интернет-эквайринга.">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 
@@ -153,6 +154,7 @@
     </div>
   </section>
 
+<p class="backhub"><a href="../index.html?utm_source=arbhub&utm_medium=internal&utm_campaign=arb-hub" rel="nofollow">Другие рекламные страницы</a></p>
 </main>
 
 <footer class="site">
@@ -170,12 +172,36 @@
 </div>
 
 <script src="common.js"></script>
+<script>
+// Проброс метки канала (sub1..sub6 и UTM) из адреса страницы в трекер:
+// без этого клик по CTA теряет метку публикации, и в статистике все переходы
+// выглядят как «лендинг-<offer>» — канал определить невозможно.
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var ks=["sub1","sub2","sub3","sub4","sub5","sub6","utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+    var any=false, i, v;
+    document.querySelectorAll('a[href*="fcn-tracker-495.spru.run/click"]').forEach(function(a){
+      var u=new URL(a.href);
+      for(i=0;i<ks.length;i++){ v=q.get(ks[i]); if(v){ u.searchParams.set(ks[i], v); any=true; } }
+      a.href=u.toString();
+    });
+  }catch(e){}
+})();
+</script>
 <script>(function(){try{var p=new URLSearchParams(location.search);
 var sub1='landing-998'; var s=sub1;
 var qs="https://fcn-tracker-495.spru.run/pv?offer_id=998&sub1="+encodeURIComponent(s)
 +"&utm_source="+encodeURIComponent(p.get("utm_source")||"")
 +"&utm_medium="+encodeURIComponent(p.get("utm_medium")||"")
 +"&utm_campaign="+encodeURIComponent(p.get("utm_campaign")||"")
++"&sub2="+encodeURIComponent(p.get("sub2")||"")
++"&sub3="+encodeURIComponent(p.get("sub3")||"")
++"&sub4="+encodeURIComponent(p.get("sub4")||"")
++"&sub5="+encodeURIComponent(p.get("sub5")||"")
++"&sub6="+encodeURIComponent(p.get("sub6")||"")
++"&utm_content="+encodeURIComponent(p.get("utm_content")||"")
++"&utm_term="+encodeURIComponent(p.get("utm_term")||"")
 +"&path="+encodeURIComponent(location.pathname);
 new Image().src=qs;}catch(e){}})();</script>
 </body>
