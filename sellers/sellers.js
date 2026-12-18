@@ -53,9 +53,11 @@
           if (v) fd.set(k, v);
         });
         var us = q.get("utm_source");
+        var qs = q.get("sub1");
         var s1 = f.querySelector('input[name="sub1"]');
-        if (us && s1 && s1.value.indexOf(us) === -1) {
-          s1.value = us + "-" + s1.value;
+        var tag = qs || us;
+        if (tag && s1 && s1.value.indexOf(tag) === -1) {
+          s1.value = s1.value + "-" + tag;
         }
       } catch (err) {}
       fetch(f.action, { method: "POST", body: fd, mode: "cors" })
