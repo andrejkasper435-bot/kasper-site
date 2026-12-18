@@ -179,20 +179,6 @@
   }catch(e){}
 })();
 </script>
-<script>(function(){try{var p=new URLSearchParams(location.search);
-var sub1='landing-412'; var s=sub1;
-var qs="https://fcn-tracker-495.spru.run/pv?offer_id=412&sub1="+encodeURIComponent(s)
-+"&utm_source="+encodeURIComponent(p.get("utm_source")||"")
-+"&utm_medium="+encodeURIComponent(p.get("utm_medium")||"")
-+"&utm_campaign="+encodeURIComponent(p.get("utm_campaign")||"")
-+"&sub2="+encodeURIComponent(p.get("sub2")||"")
-+"&sub3="+encodeURIComponent(p.get("sub3")||"")
-+"&sub4="+encodeURIComponent(p.get("sub4")||"")
-+"&sub5="+encodeURIComponent(p.get("sub5")||"")
-+"&sub6="+encodeURIComponent(p.get("sub6")||"")
-+"&utm_content="+encodeURIComponent(p.get("utm_content")||"")
-+"&utm_term="+encodeURIComponent(p.get("utm_term")||"")
-+"&path="+encodeURIComponent(location.pathname);
-new Image().src=qs;}catch(e){}})();</script>
+<script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"site-kasper-vercel");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-marketing",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
 </body>
 </html>
