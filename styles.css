@@ -138,3 +138,10 @@ main.wrap ul{padding-left:22px}
   .leadcard{order:2;width:100%}
   .hero-extra{order:3}
 }
+
+/* Липкая панель быстрого контакта на мобильных */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(28,33,30,.08);z-index:60}
+.sticky-cta-btn{flex:1;text-align:center;padding:14px 10px;border-radius:var(--radius);font-weight:600;font-size:16px;text-decoration:none}
+.sticky-cta-tg{background:var(--accent);color:#fff}
+.sticky-cta-form{background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media(min-width:981px){.sticky-cta{display:none}}
