@@ -185,5 +185,26 @@
   </div>
 </footer>
 <script src="/sellers/sellers.js"></script>
+<script>
+// Метки из адресной строки проставляются сразу, чтобы атрибуция не терялась,
+// даже если основной скрипт формы ещё не загрузился.
+(function(){
+  var q=new URLSearchParams(location.search);
+  var s=q.get("sub1");
+  var forms=document.querySelectorAll("form.lead-form");
+  if(!s)return;
+  forms.forEach(function(f){
+    var i=f.querySelector('input[name="sub1"]');
+    if(i)i.value=s.slice(0,128);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+      var v=q.get(k);
+      if(!v||f.querySelector('input[name="'+k+'"]'))return;
+      var h=document.createElement("input");
+      h.type="hidden";h.name=k;h.value=v.slice(0,128);
+      f.appendChild(h);
+    });
+  });
+})();
+</script>
 </body>
 </html>
