@@ -48,7 +48,7 @@
       <p class="lead">Справа — форма: оставьте контакт, если нужна проверка вашей ниши под ключ. Аудит ниши и юнит-экономики — 7 500–10 000 ₽, срок 2–3 дня, работаю как самозанятый (НПД).</p>
       <div class="hero-actions">
         <a class="cta" href="/sellers/kalkulyator-unit">Открыть калькулятор</a>
-        <a class="cta-ghost" href="https://t.me/Andrik4444" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="cta-ghost" href="https://t.me/Andrik4444" data-tg-text="Здравствуйте! Пришлите чек-лист «10 цифр юнит-экономики»." target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
     </div>
 
@@ -60,12 +60,16 @@
         <input type="hidden" name="sub1" value="leadmagnet-cheklist">
         <label for="lead-form-cheklist-name">Имя (необязательно)</label>
         <input id="lead-form-cheklist-name" name="name" type="text" autocomplete="name">
-        <label for="lead-form-cheklist-phone">Телефон или Telegram</label>
-        <input id="lead-form-cheklist-phone" name="phone" type="text" required autocomplete="tel">
+        <label for="lead-form-cheklist-phone">Как связаться</label>
+        <div class="choice">
+          <label><input type="radio" name="contact_type" value="phone" checked> Телефон</label>
+          <label><input type="radio" name="contact_type" value="telegram"> Telegram</label>
+        </div>
+        <input id="lead-form-cheklist-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
         <label for="lead-form-cheklist-task">Что нужно сделать</label>
         <textarea id="lead-form-cheklist-task" name="task" rows="3" placeholder="Например: ниша «ластики для волос», закупка 90 ₽, цена 490 ₽"></textarea>
         <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
+        <button type="submit">Отправить чек-лист</button>
         <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
       </form>
       <div class="lead-ok" hidden>
@@ -90,6 +94,24 @@
       <li><b>Точка безубыточности по цене и по количеству.</b> Минимальная цена, при которой маржа не отрицательная, и объём продаж в месяц, который окупает закупку. Пример: минимальная цена 465 ₽, нужно 46 продаж в месяц на закупку 5 000 ₽.</li>
       <li><b>Запас маржи и срок окупаемости, % и дней.</b> Оставьте себе минимум 20 % маржи «на просадку». Срок: закупка ÷ (маржа с продажи × продажи в день). Пример: 5 000 ₽ ÷ (109 ₽ × 1,5) ≈ 31 день.</li>
     </ol>
+    <div class="mini">
+      <h3>Хочу такой же чек-лист по своей нише</h3>
+      <p class="lead">Оставьте контакт — пришлю чек-лист в личные сообщения и, если нужно, посчитаю вашу нишу по этим же формулам.</p>
+      <form class="lead-form" id="lead-form-chekmini" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <input type="hidden" name="offer_id" value="svc-sellers">
+        <input type="hidden" name="sub1" value="leadmagnet-cheklist">
+        <input type="hidden" name="sub2" value="checklist-inline">
+        <label for="chekmini-phone">Телефон или Telegram</label>
+        <input id="chekmini-phone" name="phone" type="text" required placeholder="+7 900 000-00-00 или @nickname">
+        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+        <button type="submit">Отправить чек-лист</button>
+        <p class="form-note">Или <a href="https://t.me/Andrik4444" data-tg-text="Здравствуйте! Пришлите чек-лист «10 цифр юнит-экономики»." target="_blank" rel="noopener">напишите в Telegram</a>.</p>
+      </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня и пришлю чек-лист.</p>
+      </div>
+    </div>
     <p class="note">Цифры в примерах — иллюстрация на вымышленной нише беспроводных наушников до 2 000 ₽. Подставьте свои значения: формулы те же.</p>
   </section>
 
@@ -138,12 +160,16 @@
         <input type="hidden" name="sub1" value="leadmagnet-cheklist">
         <label for="lead-form-bottom-cheklist-name">Имя (необязательно)</label>
         <input id="lead-form-bottom-cheklist-name" name="name" type="text" autocomplete="name">
-        <label for="lead-form-bottom-cheklist-phone">Телефон или Telegram</label>
-        <input id="lead-form-bottom-cheklist-phone" name="phone" type="text" required autocomplete="tel">
+        <label for="lead-form-bottom-cheklist-phone">Как связаться</label>
+        <div class="choice">
+          <label><input type="radio" name="contact_type" value="phone" checked> Телефон</label>
+          <label><input type="radio" name="contact_type" value="telegram"> Telegram</label>
+        </div>
+        <input id="lead-form-bottom-cheklist-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
         <label for="lead-form-bottom-cheklist-task">Что нужно сделать</label>
         <textarea id="lead-form-bottom-cheklist-task" name="task" rows="3" placeholder="Например: ниша «ластики для волос», закупка 90 ₽, цена 490 ₽"></textarea>
         <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
+        <button type="submit">Отправить чек-лист</button>
         <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
       </form>
       <div class="lead-ok" hidden>

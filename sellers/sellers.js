@@ -93,6 +93,23 @@
       var v = q.get(k);
       if (v && !data[k]) data[k] = v.slice(0, 128);
     });
+    // Выбор способа связи: телефон или Telegram. Трекер принимает оба поля,
+    // поэтому переносим значение в нужное имя (telegram/contact).
+    var ct = data.contact_type;
+    if (ct === "telegram" && data.phone) {
+      data.telegram = data.phone;
+      delete data.phone;
+    } else if (ct === "phone" && data.telegram) {
+      data.phone = data.telegram;
+      delete data.telegram;
+    }
+    if (!data.phone && !data.telegram && !data.contact) {
+      var inp = form.querySelector('input[name="phone"], input[name="telegram"]');
+      if (inp && inp.value.trim()) {
+        if (ct === "telegram") data.telegram = inp.value.trim();
+        else data.phone = inp.value.trim();
+      }
+    }
     data.offer_id = OFFER;
     if (!data.sub1) data.sub1 = pageSub;
     // Метка из адресной строки важнее метки страницы: она ведёт к источнику.
@@ -144,7 +161,7 @@
 
   // Telegram-кнопки: подставляем готовый текст запроса и считаем клик.
   document.querySelectorAll('a[href*="t.me/Andrik4444"]').forEach(function (a) {
-    var msg = "Здравствуйте! Нужна услуга для селлера Ozon/WB.";
+    var msg = a.getAttribute("data-tg-text") || "Здравствуйте! Нужна услуга для селлера Ozon/WB.";
     var q = qs();
     var s = q.get("sub1");
     if (s) msg += " Источник: " + s + ".";

@@ -70,6 +70,16 @@ form.lead-form label{font-size:14px;color:var(--muted);margin-top:10px}
 form.lead-form input[type=text],form.lead-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 form.lead-form input:focus,form.lead-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin-top:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-top:22px}
+.mini h3{margin:0 0 6px;font-size:19px}
+.mini p.lead{font-size:15px;margin:0 0 12px;color:var(--muted)}
+.choice{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.choice label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.mini form.lead-form{border:0;padding:0;background:none;max-width:none;gap:6px}
+.mini form.lead-form input[type=text]{padding:11px 13px}
+.mini form.lead-form button{margin-top:14px;padding:12px 22px;font-size:15px}
+.mini .lead-ok{background:#f0fff4;border:1px solid #b7e4c7;border-radius:10px;padding:14px}
+.mini .lead-ok h3{margin:0 0 6px;font-size:17px}
 form.lead-form button{margin-top:18px;padding:14px 26px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 form.lead-form button:hover{background:#26493f}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px}
