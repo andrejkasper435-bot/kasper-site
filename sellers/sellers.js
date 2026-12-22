@@ -113,7 +113,7 @@
     // Площадка, объём, бюджет и срок из формы у трекера отдельных полей нет,
     // поэтому собираем их в task — так данные заявки не теряются.
     var extra = [];
-    ["platform", "sku_count", "budget", "deadline"].forEach(function (k) {
+    ["platform", "sku_count", "budget", "deadline", "photos"].forEach(function (k) {
       if (data[k]) extra.push(k + "=" + data[k]);
     });
     if (extra.length) {
