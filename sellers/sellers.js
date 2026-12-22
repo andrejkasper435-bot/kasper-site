@@ -110,6 +110,16 @@
         else data.phone = inp.value.trim();
       }
     }
+    // Площадка, объём, бюджет и срок из формы у трекера отдельных полей нет,
+    // поэтому собираем их в task — так данные заявки не теряются.
+    var extra = [];
+    ["platform", "sku_count", "budget", "deadline"].forEach(function (k) {
+      if (data[k]) extra.push(k + "=" + data[k]);
+    });
+    if (extra.length) {
+      var t = (data.task ? data.task + " | " : "") + extra.join(" | ");
+      data.task = t.slice(0, 256);
+    }
     data.offer_id = OFFER;
     if (!data.sub1) data.sub1 = pageSub;
     // Метка из адресной строки важнее метки страницы: она ведёт к источнику.
