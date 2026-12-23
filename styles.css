@@ -156,3 +156,60 @@ main.wrap ul{padding-left:22px}
 .sticky-cta-tg{background:var(--accent);color:#fff}
 .sticky-cta-form{background:#fff;color:var(--ink);border:1px solid var(--line)}
 @media(min-width:981px){.sticky-cta{display:none}}
+
+/* ===== Страница /uslugi/reels — тёмная тема ===== */
+.reels-page{background:#14120f;color:#f1ece3}
+.reels-page .top{background:#14120f;border-bottom:1px solid #2b2723}
+.reels-page .brand{color:#f1ece3}
+.reels-page .nav a{color:#d8d1c4}
+.reels-page .nav a:hover{color:#e0b44a}
+.reels-page .hero-text h1{color:#fff}
+.reels-page .lead,.reels-page p{color:#d8d1c4}
+.reels-page h2,.reels-page h3{color:#fff}
+.reels-page .price{color:#e0b44a}
+.reels-page .leadcard{background:#1c1a16;border-color:#332f29;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.reels-page .leadcard h2{color:#fff}
+.reels-page .leadcard-sub,.reels-page .form-note{color:#a89f92}
+.reels-page label{color:#cdc5b8}
+.reels-page input,.reels-page select,.reels-page textarea{background:#141210;border:1px solid #3a352d;color:#f1ece3;border-radius:12px;padding:12px 14px;font:inherit;width:100%}
+.reels-page input:focus,.reels-page select:focus,.reels-page textarea:focus{outline:2px solid #e0b44a;outline-offset:1px}
+.reels-page button[type="submit"]{background:#2f5d50;color:#fff;border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.reels-page .consent{color:#cdc5b8;display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0}
+.reels-page .consent input{width:auto;margin-top:3px}
+.reels-page .trust li{color:#cdc5b8}
+.reels-page .trust b{color:#fff}
+.reels-page .faq-item{background:#1c1a16;border:1px solid #332f29;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.reels-page .faq-item summary{color:#fff;cursor:pointer;font-weight:600}
+.reels-page .faq-item p,.reels-page .faq-item h3{color:#cdc5b8;margin:10px 0 0}
+.reels-page .facts li{color:#d8d1c4}
+.reels-page .facts li::before{background:#e0b44a}
+.reels-page .cta{background:#2f5d50;color:#fff}
+.reels-page .cta-ghost{background:transparent;color:#f1ece3;border:1px solid #4a443a}
+.reels-page .section{background:transparent}
+.reels-page .hero{background:radial-gradient(1200px 500px at 20% -10%,rgba(224,180,74,.16),transparent 60%),#14120f}
+.reels-page .steps li{background:#1c1a16;border-color:#332f29;color:#d8d1c4}
+.reels-page .steps li span{background:#e0b44a;color:#14120f}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.pack-card{background:#1c1a16;border:1px solid #332f29;border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+.pack-card b{color:#fff;font-size:20px}
+.pack-card .pack-price{color:#e0b44a;font-size:26px;font-weight:700}
+.pack-card p{font-size:15px;margin:0}
+.pack-card .pack-note{font-size:14px;color:#a89f92}
+.pack-card.is-free{border-color:#2f5d50}
+.pack-card.is-top{border-color:#e0b44a}
+.badge-free{display:inline-block;background:#2f5d50;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.badge-top{display:inline-block;background:#e0b44a;color:#14120f;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.guarantee{background:#1c1a16;border:1px solid #e0b44a;border-radius:16px;padding:22px}
+.guarantee p{font-size:16px;margin:8px 0 0}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.demo-card{background:#1c1a16;border:1px solid #332f29;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.demo-card video{width:100%;border-radius:12px;background:#000;aspect-ratio:9/16;object-fit:cover}
+.demo-card b{color:#fff}
+.demo-card p{font-size:15px;margin:0}
+.demo-card .demo-tags{display:flex;flex-wrap:wrap;gap:8px}
+.demo-card .demo-tags span{border:1px solid #4a443a;color:#cdc5b8;border-radius:999px;padding:3px 10px;font-size:13px}
+.reels-note{font-size:14px;color:#a89f92}
+.reels-page .foot{border-top:1px solid #2b2723}
+.reels-page .foot-in{color:#a89f92}
+.reels-page .foot-links a{color:#a89f92}
+.reels-page .foot-links a:hover{color:#e0b44a}
