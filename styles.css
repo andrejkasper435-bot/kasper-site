@@ -213,3 +213,7 @@ main.wrap ul{padding-left:22px}
 .reels-page .foot-in{color:#a89f92}
 .reels-page .foot-links a{color:#a89f92}
 .reels-page .foot-links a:hover{color:#e0b44a}
+.reels-page form.lead-form input,.reels-page form.lead-form textarea,.reels-page form.lead-form select{background:#141210;border:1px solid #3a352d;color:#f1ece3;border-radius:12px}
+.reels-page form.lead-form input::placeholder,.reels-page form.lead-form textarea::placeholder{color:#8d857a}
+.reels-page form.lead-form .consent{color:#cdc5b8}
+.reels-page form.lead-form .consent input{background:#141210}
