@@ -217,3 +217,29 @@ main.wrap ul{padding-left:22px}
 .reels-page form.lead-form input::placeholder,.reels-page form.lead-form textarea::placeholder{color:#8d857a}
 .reels-page form.lead-form .consent{color:#cdc5b8}
 .reels-page form.lead-form .consent input{background:#141210}
+
+/* ===== Страницы услуг /uslugi/telegram-kanal и /uslugi/avtomatizatsiya ===== */
+.svc-page{--accent:#2f5d50}
+.svc-page .hero{background:radial-gradient(1200px 500px at 20% -10%,rgba(95,211,176,.18),transparent 60%),#14120f}
+.svc-page h1,.svc-page h2,.svc-page h3{color:#fff}
+.svc-page .facts li::before{background:#5fd3b0}
+.svc-page .steps li span{background:#5fd3b0;color:#14120f}
+.svc-page .pack-card .pack-price{color:#5fd3b0}
+.svc-page .pack-card.is-top{border-color:#5fd3b0}
+.svc-page .pack-card.is-free{border-color:#5fd3b0}
+.svc-page .badge-top{background:#5fd3b0;color:#14120f}
+.svc-page .badge-free{background:#5fd3b0;color:#14120f}
+.svc-page .guarantee{border-color:#5fd3b0}
+.svc-page .cta{background:#2f5d50}
+.svc-page .cta:hover{background:#26493f}
+.svc-page .cta-ghost{color:#f1ece3;border-color:#4a443a}
+.svc-page .cta-ghost:hover{background:#1c1a16}
+.svc-page input:focus,.svc-page select:focus,.svc-page textarea:focus{outline:2px solid #5fd3b0;outline-offset:1px}
+.svc-page .demo-card .demo-tags span{border-color:#4a443a;color:#cdc5b8}
+.svc-page .demo-note{color:#a89f92;font-size:14px}
+.svc-page .pay-box{background:#1c1a16;border:1px solid #332f29;border-radius:16px;padding:22px}
+.svc-page .pay-box h3{margin-top:0}
+.svc-page .pay-box p{margin:6px 0 0;color:#d8d1c4;font-size:16px}
+.svc-page .demo-placeholder{background:#1c1a16;border:1px dashed #4a443a;border-radius:16px;padding:34px 22px;text-align:center}
+.svc-page .demo-placeholder b{color:#fff;font-size:20px;display:block;margin-bottom:8px}
+.svc-page .demo-placeholder p{margin:0;color:#a89f92}
