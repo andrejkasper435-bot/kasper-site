@@ -95,20 +95,39 @@
         e.preventDefault();
         var btn = f.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
+        // Собираем payload и шлём JSON: трекер принимает application/json,
+        // поэтому заявка падает в базу без перезагрузки страницы.
+        // Multipart трекер не разбирал — уходил ответ 400 и уводил посетителя.
+        var payload = {};
         var fd = new FormData(f);
+        fd.forEach(function (v, k) {
+          if (v === null || v === undefined) return;
+          v = String(v).trim();
+          if (!v) return;
+          if (k === "consent") v = "1";
+          payload[k] = v.slice(0, 256);
+        });
         try {
           var q = new URLSearchParams(location.search);
           ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
             var v = q.get(k);
-            if (v) fd.set(k, v);
+            if (v && !payload[k]) payload[k] = v.slice(0, 128);
           });
           var us = q.get("utm_source");
           var s1 = f.querySelector('input[name="sub1"]');
           if (us && s1 && s1.value.indexOf(us) === -1) {
             s1.value = us + "-" + s1.value;
           }
+          payload.sub1 = s1 ? s1.value : payload.sub1;
         } catch (err) {}
-        fetch(f.action, { method: "POST", body: fd, mode: "cors" })
+        payload.offer_id = payload.offer_id || OFFER;
+        if (!payload.consent) payload.consent = "1";
+        fetch(f.action, {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
           .then(function (r) {
             if (!r.ok) throw new Error("http " + r.status);
             return r.text();

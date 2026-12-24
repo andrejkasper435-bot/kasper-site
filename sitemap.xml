@@ -3,6 +3,15 @@
   <url><loc>https://kasper-vercel.vercel.app/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/checklist</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/policy</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/cheklist-kartochka-12</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/kartochki</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/analiz-nishi</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/vedenie-magazina</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/audit-bystro</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/chek-list-10-cifr</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/kalkulyator-unit</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/sellers/zakupka-pod-klienta</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/uslugi/audit</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/uslugi/direct</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/uslugi/landing</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
@@ -63,4 +72,30 @@
   <url><loc>https://kasper-vercel.vercel.app/blog/kak-chitat-otchet-yandex-direct</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/blog/chem-audit-otlichaetsya-ot-nastroiki</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/blog/zayavka-s-sayta-pochemu-ih-malo</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url>
+    <loc>https://kasper-vercel.vercel.app/sellers/demo-audit-nishi</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kasper-vercel.vercel.app/sellers/demo-kartochka</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-marga-na-naushnikov</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-tochka-bezubytocnosti</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-komissii-ozon-wb</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-oshibki-novichkov</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-drr-do-starta</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/blog/reseyling-vykup-i-vozvraty</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/reels</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/reels/demo</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/marketplace</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/telegram-kanal</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/telegram-kanal/demo</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya/demo</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/vizualizaciya</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/uslugi/vizualizaciya/demo</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/checklist-3d</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
 </urlset>
