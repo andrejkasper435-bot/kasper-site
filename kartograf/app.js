@@ -34,7 +34,7 @@
      ключа доступа (см. /api/kartograf-payment и payment/config.js). */
   var PLANS = {
     trial:  { id: "trial",  name: "Пробный",      price: 0,    cards: 3,  pdf: false, batch: false },
-    basic:  { id: "basic",  name: "Базовый",      price: 990,  cards: Infinity, pdf: true,  batch: false },
+    basic:  { id: "basic",  name: "Базовый",      price: 990,  cards: Infinity, pdf: false, batch: false },
     max:    { id: "max",    name: "Максимальный", price: 1500, cards: Infinity, pdf: true,  batch: true }
   };
 
@@ -550,7 +550,7 @@
     var pdfBtn = $("export-pdf");
     if (pdfBtn) {
       pdfBtn.disabled = !p.pdf;
-      pdfBtn.title = p.pdf ? "" : "Доступно на тарифе «Базовый» и выше — оформите подписку";
+      pdfBtn.title = p.pdf ? "" : "Экспорт в PDF доступен на тарифе «Максимальный» — оформите подписку";
     }
     var batch = $("batch-block");
     if (batch) batch.hidden = !p.batch;
