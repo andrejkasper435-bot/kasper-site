@@ -1,0 +1,58 @@
+/* Service worker Картографа: офлайн-режим для файлов приложения.
+   Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются. */
+var CACHE = "kartograf-v1";
+var ASSETS = [
+  "./",
+  "./index.html",
+  "./app.js",
+  "./style.css",
+  "./manifest.json",
+  "./img/tpl-vygoda.png",
+  "./img/tpl-spec.png",
+  "./img/tpl-skidka.png",
+  "./img/tpl-minimal.png",
+  "./img/icon-192.png",
+  "./img/icon-512.png"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return cache.addAll(ASSETS).catch(function () { /* часть файлов могла не загрузиться */ });
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return k === CACHE ? null : caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  var scope = new URL("./", self.location.href).pathname;
+  if (url.pathname.indexOf(scope) !== 0) return;
+
+  event.respondWith(
+    caches.match(req).then(function (cached) {
+      var network = fetch(req).then(function (res) {
+        if (res && res.status === 200 && res.type === "basic") {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return cached || caches.match("./index.html");
+      });
+      return cached || network;
+    })
+  );
+});
