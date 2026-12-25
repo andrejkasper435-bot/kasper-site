@@ -7,13 +7,13 @@
   var STORE_KEY = "kartograf:v1";
 
   var TEMPLATES = [
-    { id: "vygoda", name: "Акцент на выгоду", img: "/kartograf/img/tpl-vygoda.png",
+    { id: "vygoda", name: "Акцент на выгоду", img: "img/tpl-vygoda.png",
       desc: "Крупный заголовок на цветной плашке, фото по центру, буллеты с точками." },
-    { id: "spec", name: "Характеристики", img: "/kartograf/img/tpl-spec.png",
+    { id: "spec", name: "Характеристики", img: "img/tpl-spec.png",
       desc: "Фото слева, справа — заголовок и характеристики списком." },
-    { id: "skidka", name: "Скидка", img: "/kartograf/img/tpl-skidka.png",
+    { id: "skidka", name: "Скидка", img: "img/tpl-skidka.png",
       desc: "Акцентная заливка, круглый бейдж со скидкой, крупное фото." },
-    { id: "minimal", name: "Минимализм", img: "/kartograf/img/tpl-minimal.png",
+    { id: "minimal", name: "Минимализм", img: "img/tpl-minimal.png",
       desc: "Фото на весь слайд, текст внизу на затемнении." }
   ];
 
@@ -452,7 +452,7 @@
 
   function registerSW() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/kartograf/sw.js").catch(function () { /* офлайн-режим недоступен */ });
+      navigator.serviceWorker.register("sw.js").catch(function () { /* офлайн-режим недоступен */ });
     }
   }
 

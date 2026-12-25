@@ -2,17 +2,17 @@
    Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются. */
 var CACHE = "kartograf-v1";
 var ASSETS = [
-  "/kartograf/",
-  "/kartograf/index.html",
-  "/kartograf/app.js",
-  "/kartograf/style.css",
-  "/kartograf/manifest.json",
-  "/kartograf/img/tpl-vygoda.png",
-  "/kartograf/img/tpl-spec.png",
-  "/kartograf/img/tpl-skidka.png",
-  "/kartograf/img/tpl-minimal.png",
-  "/kartograf/img/icon-192.png",
-  "/kartograf/img/icon-512.png"
+  "./",
+  "./index.html",
+  "./app.js",
+  "./style.css",
+  "./manifest.json",
+  "./img/tpl-vygoda.png",
+  "./img/tpl-spec.png",
+  "./img/tpl-skidka.png",
+  "./img/tpl-minimal.png",
+  "./img/icon-192.png",
+  "./img/icon-512.png"
 ];
 
 self.addEventListener("install", function (event) {
@@ -38,7 +38,8 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf("/kartograf/") !== 0 && url.pathname !== "/kartograf") return;
+  var scope = new URL("./", self.location.href).pathname;
+  if (url.pathname.indexOf(scope) !== 0) return;
 
   event.respondWith(
     caches.match(req).then(function (cached) {
@@ -49,7 +50,7 @@ self.addEventListener("fetch", function (event) {
         }
         return res;
       }).catch(function () {
-        return cached || caches.match("/kartograf/index.html");
+        return cached || caches.match("./index.html");
       });
       return cached || network;
     })
