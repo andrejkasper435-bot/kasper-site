@@ -1,10 +1,16 @@
 /* Картограф — генератор инфографики для карточек WB/Ozon.
-   Всё считается в браузере: фото и тексты никуда не отправляются. */
+   Всё считается в браузере: фото и тексты никуда не отправляются.
+   Оплата не подключена: платные функции открываются только после заявки
+   (трекер fcn-tracker-495.spru.run/lead) и подтверждённого ключа доступа. */
 (function () {
   "use strict";
 
   var W = 900, H = 1200;
   var STORE_KEY = "kartograf:v1";
+  var PHOTO_KEY = "kartograf:photo";
+  var WEEK_KEY = "kartograf:week";
+  var TRACKER = "https://fcn-tracker-495.spru.run/lead";
+  var API = "/api/kartograf-payment";
 
   var TEMPLATES = [
     { id: "vygoda", name: "Акцент на выгоду", img: "img/tpl-vygoda.png",
@@ -24,19 +30,32 @@
     { id: "red", name: "Красная", bg: "#fff1f0", text: "#2b0d0c", accent: "#dc2626", sub: "#7f1d1d" }
   ];
 
+  /* Тарифы. Платный тариф включается только после заявки и подтверждения
+     ключа доступа (см. /api/kartograf-payment и payment/config.js). */
+  var PLANS = {
+    trial:  { id: "trial",  name: "Пробный",      price: 0,    cards: 3,  pdf: false, batch: false },
+    basic:  { id: "basic",  name: "Базовый",      price: 990,  cards: Infinity, pdf: true,  batch: false },
+    max:    { id: "max",    name: "Максимальный", price: 1500, cards: Infinity, pdf: true,  batch: true }
+  };
+
   var state = {
     template: "vygoda",
     palette: "light",
     title: "Название товара",
     subtitle: "Короткое описание",
     bullets: "Первое преимущество\nВторое преимущество",
-    badge: ""
+    badge: "",
+    plan: "trial"
   };
 
   var image = null;          // загруженное фото
   var canvas, ctx;
 
   function $(id) { return document.getElementById(id); }
+
+  function plan() {
+    return PLANS[state.plan] || PLANS.trial;
+  }
 
   function pal() {
     for (var i = 0; i < PALETTES.length; i++) if (PALETTES[i].id === state.palette) return PALETTES[i];
@@ -53,6 +72,12 @@
       .filter(function (s) { return s.length; }).slice(0, 4);
   }
 
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
   // ---------- сохранение ----------
   function save() {
     try {
@@ -65,8 +90,58 @@
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return;
       var data = JSON.parse(raw);
-      Object.keys(state).forEach(function (k) { if (typeof data[k] === "string") state[k] = data[k]; });
+      Object.keys(state).forEach(function (k) {
+        if (typeof data[k] === "string" && (k !== "plan" || PLANS[data[k]])) state[k] = data[k];
+      });
     } catch (e) { /* пусто */ }
+  }
+
+  function savePhoto(dataUrl) {
+    try {
+      if (dataUrl) localStorage.setItem(PHOTO_KEY, dataUrl);
+      else localStorage.removeItem(PHOTO_KEY);
+    } catch (e) { /* не влезло в квоту — работаем без сохранения фото */ }
+  }
+
+  function loadPhoto() {
+    try {
+      var raw = localStorage.getItem(PHOTO_KEY);
+      if (!raw) return;
+      var img = new Image();
+      img.onload = function () { image = img; render(); };
+      img.src = raw;
+    } catch (e) { /* пусто */ }
+  }
+
+  // ---------- лимит пробного тарифа ----------
+  function weekKey() {
+    var d = new Date();
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    var week = Math.ceil((((t - y) / 86400000) + 1) / 7);
+    return t.getUTCFullYear() + "-W" + week;
+  }
+
+  function exportsUsed() {
+    try {
+      var raw = localStorage.getItem(WEEK_KEY);
+      var d = raw ? JSON.parse(raw) : null;
+      if (!d || d.week !== weekKey()) return 0;
+      return d.count || 0;
+    } catch (e) { return 0; }
+  }
+
+  function countExport() {
+    try {
+      localStorage.setItem(WEEK_KEY, JSON.stringify({ week: weekKey(), count: exportsUsed() + 1 }));
+    } catch (e) { /* пусто */ }
+  }
+
+  function limitReached() {
+    var p = plan();
+    return isFinite(p.cards) && exportsUsed() >= p.cards;
   }
 
   // ---------- рисование ----------
@@ -94,6 +169,21 @@
     return lines;
   }
 
+  /* Подобрать кегль так, чтобы текст влез в отведённую высоту. */
+  function fitFont(c, text, maxWidth, sizes, maxLines, lhFactor) {
+    var s = sizes.slice();
+    for (var i = 0; i < s.length; i++) {
+      c.font = "800 " + s[i] + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      var lines = wrap(c, text, maxWidth);
+      if (!maxLines || lines.length <= maxLines) {
+        return { size: s[i], lines: lines, lh: s[i] * (lhFactor || 1.16) };
+      }
+    }
+    var last = s[s.length - 1];
+    c.font = "800 " + last + "px 'Segoe UI', Roboto, Arial, sans-serif";
+    return { size: last, lines: wrap(c, text, maxWidth), lh: last * (lhFactor || 1.16) };
+  }
+
   function drawLines(c, lines, x, y, lh, align) {
     c.textAlign = align || "left";
     lines.forEach(function (ln, i) { c.fillText(ln, x, y + i * lh); });
@@ -101,7 +191,16 @@
   }
 
   function fitPhoto(c, img, x, y, w, h, mode) {
-    if (!img) return;
+    if (!img) {
+      c.fillStyle = "#e6eaf0";
+      c.fillRect(x, y, w, h);
+      c.fillStyle = "#8b95a5";
+      c.font = "500 26px 'Segoe UI', Roboto, Arial, sans-serif";
+      c.textAlign = "center";
+      c.fillText("Загрузите фото товара", x + w / 2, y + h / 2);
+      c.textAlign = "left";
+      return;
+    }
     var ir = img.width / img.height, r = w / h;
     var sw, sh, sx, sy;
     if ((mode || "cover") === "cover") {
@@ -113,12 +212,23 @@
     c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
 
+  /* Буллеты с автоподбором кегля под свободную высоту. */
   function bulletsBlock(c, list, x, y, w, opts) {
     opts = opts || {};
+    var maxBottom = opts.maxBottom || H - 40;
     var size = opts.size || 30;
+    while (size >= 16) {
+      var lh = size * 1.45;
+      var need = 0;
+      c.font = "500 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      list.forEach(function (b) {
+        need += wrap(c, b, w - size * 1.4).length * lh + size * 0.35;
+      });
+      if (y + need <= maxBottom) break;
+      size -= 2;
+    }
     var lh = size * 1.45;
     c.font = "500 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
-    c.fillStyle = opts.color || "#14161c";
     var cy = y;
     list.forEach(function (b) {
       c.beginPath();
@@ -134,16 +244,17 @@
     return cy;
   }
 
-  function badgeChip(c, text, x, y, bg, fg) {
-    c.font = "700 30px 'Segoe UI', Roboto, Arial, sans-serif";
+  function badgeChip(c, text, x, y, bg, fg, size) {
+    size = size || 30;
+    c.font = "700 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
     var tw = c.measureText(text).width;
-    var w = tw + 56, h = 62;
+    var w = tw + 56, h = Math.round(size * 2.06);
     c.fillStyle = bg;
     roundRect(c, x, y, w, h, h / 2);
     c.fill();
     c.fillStyle = fg;
     c.textAlign = "left";
-    c.fillText(text, x + 28, y + h - 19);
+    c.fillText(text, x + 28, y + h - Math.round(size * 0.63));
     return w;
   }
 
@@ -151,30 +262,55 @@
     vygoda: function (c) {
       var p = pal();
       c.fillStyle = p.bg; c.fillRect(0, 0, W, H);
-      // шапка
-      c.fillStyle = p.accent; c.fillRect(0, 0, W, 470);
+
       var badge = state.badge.trim();
-      if (badge) badgeChip(c, badge, 60, 54, "#ffffff", p.accent);
+      var badgeH = badge ? 108 : 0;
+      var pad = 60, maxW = W - pad * 2;
+
+      /* заголовок и подзаголовок подбираются под шапку, чтобы не вылезти из неё */
+      var t = fitFont(c, state.title, maxW, [62, 56, 50, 44], 4, 1.16);
+      c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      var titleLines = t.lines;
+      var subSize = 32;
+      var subLines = wrap(c, state.subtitle, maxW);
+      var headerH = pad + badgeH + titleLines.length * t.lh + 12 + subLines.length * (subSize * 1.3) + 26;
+      if (headerH > 560) {
+        /* ужимаем подзаголовок и заголовок */
+        subSize = 26;
+        subLines = wrap(c, state.subtitle, maxW);
+        t = fitFont(c, state.title, maxW, [62, 54, 46, 40], 5, 1.14);
+        c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+        titleLines = t.lines;
+        headerH = pad + badgeH + titleLines.length * t.lh + 10 + subLines.length * (subSize * 1.3) + 22;
+      }
+
+      /* шапка */
+      c.fillStyle = p.accent; c.fillRect(0, 0, W, headerH);
+      var y = pad + badgeH;
+      if (badge) badgeChip(c, badge, pad, y - 92, "#ffffff", p.accent, 28);
       c.fillStyle = "#ffffff";
-      c.font = "800 62px 'Segoe UI', Roboto, Arial, sans-serif";
-      var lines = wrap(c, state.title, W - 120);
-      var y = badge ? 210 : 130;
-      y = drawLines(c, lines, 60, y, 72) + 16;
-      c.font = "400 32px 'Segoe UI', Roboto, Arial, sans-serif";
+      c.textAlign = "left";
+      y = drawLines(c, titleLines, pad, y + t.size * 0.92, t.lh) + 12;
+      c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = "rgba(255,255,255,0.92)";
-      var sl = wrap(c, state.subtitle, W - 120);
-      drawLines(c, sl, 60, y, 42);
-      // фото
-      var fx = 60, fy = 520, fw = W - 120, fh = 420;
-      c.save();
-      roundRect(c, fx, fy, fw, fh, 28); c.clip();
-      c.fillStyle = "#dfe3ea"; c.fillRect(fx, fy, fw, fh);
-      fitPhoto(c, image, fx, fy, fw, fh, "cover");
-      c.restore();
-      // буллеты
+      drawLines(c, subLines, pad, y + subSize, subSize * 1.3);
+
+      /* фото */
       var bl = bullets();
+      var bulletsH = bl.length ? bl.length * 56 + 20 : 0;
+      var photoTop = headerH + 50;
+      var photoH = Math.max(240, Math.min(520, H - photoTop - bulletsH - 60));
+      var fx = 60, fy = photoTop, fw = W - 120;
+      c.save();
+      roundRect(c, fx, fy, fw, photoH, 28); c.clip();
+      c.fillStyle = "#dfe3ea"; c.fillRect(fx, fy, fw, photoH);
+      fitPhoto(c, image, fx, fy, fw, photoH, "cover");
+      c.restore();
+
+      /* буллеты */
       if (bl.length) {
-        bulletsBlock(c, bl, 60, 1000, W - 120, { size: 32, color: p.text, dot: p.accent });
+        bulletsBlock(c, bl, 60, fy + photoH + 40, W - 120,
+          { size: 32, color: p.text, dot: p.accent, maxBottom: H - 30 });
       }
     },
 
@@ -182,43 +318,59 @@
       var p = pal();
       c.fillStyle = p.bg; c.fillRect(0, 0, W, H);
       var colW = 400;
-      // левая колонка с фото
       c.save();
       c.beginPath(); c.rect(0, 0, colW, H); c.clip();
       c.fillStyle = "#dfe3ea"; c.fillRect(0, 0, colW, H);
       fitPhoto(c, image, 0, 0, colW, H, "cover");
       c.restore();
       c.fillStyle = p.accent; c.fillRect(colW, 0, 14, H);
+
       var x = colW + 60, w = W - colW - 120;
       var badge = state.badge.trim();
-      var y = 80;
-      if (badge) { badgeChip(c, badge, x, y, p.accent, "#ffffff"); y += 110; }
+      var y = 70;
+      if (badge) { badgeChip(c, badge, x, y, p.accent, "#ffffff", 28); y += 96; }
+
+      var t = fitFont(c, state.title, w, [54, 48, 42, 36], 5, 1.18);
+      c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = p.text;
-      c.font = "800 54px 'Segoe UI', Roboto, Arial, sans-serif";
-      var lines = wrap(c, state.title, w);
-      y = drawLines(c, lines, x, y, 64) + 10;
-      c.font = "400 30px 'Segoe UI', Roboto, Arial, sans-serif";
+      c.textAlign = "left";
+      y = drawLines(c, t.lines, x, y + t.size * 0.92, t.lh) + 8;
+
+      var subSize = 30;
+      c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = p.sub;
-      y = drawLines(c, wrap(c, state.subtitle, w), x, y, 40) + 40;
-      // характеристики списком с линиями
+      var subLines = wrap(c, state.subtitle, w);
+      y = drawLines(c, subLines, x, y + subSize, subSize * 1.3) + 34;
+
+      /* характеристики списком: точка + текст, разделитель ниже строки */
       var bl = bullets();
-      c.font = "600 30px 'Segoe UI', Roboto, Arial, sans-serif";
+      var size = 30;
+      var lineH = size * 1.35;
+      while (size >= 18) {
+        lineH = size * 1.35;
+        var need = 0;
+        c.font = "600 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+        bl.forEach(function (b) { need += wrap(c, b, w - 56).length * lineH + 24; });
+        if (!bl.length || y + need <= H - 40) break;
+        size -= 2;
+      }
+      c.font = "600 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      lineH = size * 1.35;
       bl.forEach(function (b, i) {
-        var ls = wrap(c, b, w - 50);
-        ls.forEach(function (ln, k) {
-          c.fillStyle = p.text;
-          c.textAlign = "left";
-          c.fillText(ln, x + 34, y + k * 42);
-        });
-        y += ls.length * 42 + 26;
+        var ls = wrap(c, b, w - 56);
+        c.fillStyle = p.accent;
+        c.beginPath();
+        c.arc(x + 11, y + size * 0.42, size * 0.19, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = p.text;
+        c.textAlign = "left";
+        ls.forEach(function (ln, k) { c.fillText(ln, x + 34, y + size * 0.92 + k * lineH); });
+        y += ls.length * lineH + 24;
         if (i < bl.length - 1) {
           c.strokeStyle = "rgba(0,0,0,0.12)"; c.lineWidth = 1;
-          c.beginPath(); c.moveTo(x, y - 14); c.lineTo(x + w, y - 14); c.stroke();
+          c.beginPath(); c.moveTo(x, y - 12); c.lineTo(x + w, y - 12); c.stroke();
         }
       });
-      // точка-акцент у строк
-      c.fillStyle = p.accent;
-      bl.forEach(function () { /* точки рисуем по факту ниже */ });
     },
 
     skidka: function (c) {
@@ -226,37 +378,50 @@
       c.fillStyle = p.accent; c.fillRect(0, 0, W, H);
       c.fillStyle = "rgba(0,0,0,0.06)";
       c.fillRect(0, 780, W, H - 780);
-      var badge = state.badge.trim() || "−30 %";
-      // круглый бейдж
-      c.save();
-      c.beginPath(); c.arc(W - 170, 180, 120, 0, Math.PI * 2);
-      c.fillStyle = "#ffffff"; c.fill();
-      c.fillStyle = p.accent;
-      c.textAlign = "center";
-      c.font = "800 46px 'Segoe UI', Roboto, Arial, sans-serif";
-      c.fillText(badge, W - 170, 196);
-      c.restore();
-      // фото в белой карточке
-      var mx = 90, my = 300, mw = W - 180, mh = 520;
+
+      var badge = state.badge.trim();
+      if (badge) {
+        c.save();
+        c.beginPath(); c.arc(W - 170, 170, 110, 0, Math.PI * 2);
+        c.fillStyle = "#ffffff"; c.fill();
+        c.fillStyle = p.accent;
+        c.textAlign = "center";
+        var bs = 44;
+        c.font = "800 " + bs + "px 'Segoe UI', Roboto, Arial, sans-serif";
+        while (bs > 20 && c.measureText(badge).width > 190) {
+          bs -= 3;
+          c.font = "800 " + bs + "px 'Segoe UI', Roboto, Arial, sans-serif";
+        }
+        c.fillText(badge, W - 170, 185);
+        c.restore();
+      }
+
+      /* фото в белой карточке */
+      var mx = 90, my = 300, mw = W - 180, mh = 480;
       c.save();
       roundRect(c, mx, my, mw, mh, 32); c.clip();
       c.fillStyle = "#ffffff"; c.fillRect(mx, my, mw, mh);
       fitPhoto(c, image, mx, my, mw, mh, "contain");
       c.restore();
+
+      var pad = 70, maxW = W - pad * 2;
+      var t = fitFont(c, state.title, maxW, [58, 50, 44, 38], 4, 1.16);
+      c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = "#ffffff";
       c.textAlign = "left";
-      c.font = "800 58px 'Segoe UI', Roboto, Arial, sans-serif";
-      var lines = wrap(c, state.title, W - 140);
-      var y = 890;
-      y = drawLines(c, lines, 70, y, 68) + 12;
-      c.font = "400 32px 'Segoe UI', Roboto, Arial, sans-serif";
-      drawLines(c, wrap(c, state.subtitle, W - 140), 70, y, 42);
-      // буллеты мелким внизу
+      var y = 880 + t.size * 0.92;
+      y = drawLines(c, t.lines, pad, y, t.lh) + 8;
+
+      var subSize = 30;
+      c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      c.fillStyle = "rgba(255,255,255,0.92)";
+      var subLines = wrap(c, state.subtitle, maxW);
+      y = drawLines(c, subLines, pad, y + subSize, subSize * 1.3) + 20;
+
       var bl = bullets();
       if (bl.length) {
-        c.font = "500 26px 'Segoe UI', Roboto, Arial, sans-serif";
-        c.fillStyle = "rgba(255,255,255,0.92)";
-        c.fillText(bl.join("  •  "), 70, Math.min(y + 90, H - 50));
+        bulletsBlock(c, bl, pad, y, maxW,
+          { size: 26, color: "rgba(255,255,255,0.95)", dot: "#ffffff", maxBottom: H - 30 });
       }
     },
 
@@ -264,23 +429,31 @@
       var p = pal();
       c.fillStyle = "#101216"; c.fillRect(0, 0, W, H);
       fitPhoto(c, image, 0, 0, W, H, "cover");
-      // затемнение снизу
       var g = c.createLinearGradient(0, H * 0.35, 0, H);
       g.addColorStop(0, "rgba(0,0,0,0)");
       g.addColorStop(1, "rgba(0,0,0,0.85)");
       c.fillStyle = g; c.fillRect(0, 0, W, H);
+
       var badge = state.badge.trim();
-      var y = 700;
-      if (badge) { badgeChip(c, badge, 60, y, p.accent, "#ffffff"); y += 110; }
+      var y = 660;
+      if (badge) { badgeChip(c, badge, 60, y, p.accent, "#ffffff", 28); y += 100; }
+
+      var t = fitFont(c, state.title, W - 120, [60, 52, 44, 38], 4, 1.16);
+      c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = "#ffffff";
-      c.font = "800 60px 'Segoe UI', Roboto, Arial, sans-serif";
-      y = drawLines(c, wrap(c, state.title, W - 120), 60, y, 70) + 10;
-      c.font = "400 30px 'Segoe UI', Roboto, Arial, sans-serif";
+      c.textAlign = "left";
+      y = drawLines(c, t.lines, 60, y + t.size * 0.92, t.lh) + 8;
+
+      var subSize = 30;
+      c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
       c.fillStyle = "rgba(255,255,255,0.88)";
-      y = drawLines(c, wrap(c, state.subtitle, W - 120), 60, y, 40) + 26;
+      var subLines = wrap(c, state.subtitle, W - 120);
+      y = drawLines(c, subLines, 60, y + subSize, subSize * 1.3) + 22;
+
       var bl = bullets();
       if (bl.length) {
-        bulletsBlock(c, bl, 60, y, W - 120, { size: 28, color: "#ffffff", dot: p.accent });
+        bulletsBlock(c, bl, 60, y, W - 120,
+          { size: 28, color: "#ffffff", dot: p.accent, maxBottom: H - 26 });
       }
     }
   };
@@ -291,6 +464,10 @@
     ctx.clearRect(0, 0, W, H);
     DRAW[state.template](ctx);
     ctx.restore();
+    var lbl = $("preview");
+    if (lbl) lbl.setAttribute("aria-label",
+      "Предпросмотр инфографики 900 на 1200 пикселей: шаблон " + tpl().name +
+      ", заголовок «" + state.title + "»");
   }
 
   // ---------- интерфейс ----------
@@ -302,8 +479,9 @@
       b.type = "button";
       b.className = "tpl-btn" + (t.id === state.template ? " is-active" : "");
       b.setAttribute("data-tpl", t.id);
-      b.innerHTML = '<img src="' + t.img + '" alt="Шаблон: ' + t.name + '" loading="lazy">' +
-        "<span>" + t.name + "</span>";
+      b.setAttribute("aria-pressed", t.id === state.template ? "true" : "false");
+      b.innerHTML = '<img src="' + t.img + '" alt="Шаблон: ' + esc(t.name) + '" loading="lazy">' +
+        "<span>" + esc(t.name) + "</span>";
       b.addEventListener("click", function () {
         state.template = t.id; save(); syncUI(); render();
       });
@@ -316,8 +494,8 @@
     g.innerHTML = "";
     TEMPLATES.forEach(function (t) {
       var fig = document.createElement("figure");
-      fig.innerHTML = '<img src="' + t.img + '" alt="' + t.name + ' — ' + t.desc + '" loading="lazy">' +
-        "<figcaption>" + t.name + "</figcaption>";
+      fig.innerHTML = '<img src="' + t.img + '" alt="' + esc(t.name) + " — " + esc(t.desc) + '" loading="lazy">' +
+        "<figcaption>" + esc(t.name) + "</figcaption>";
       g.appendChild(fig);
     });
   }
@@ -332,6 +510,7 @@
       b.title = p.name;
       b.setAttribute("data-pal", p.id);
       b.setAttribute("aria-label", "Цветовая схема: " + p.name);
+      b.setAttribute("aria-pressed", p.id === state.palette ? "true" : "false");
       b.style.background = "linear-gradient(135deg," + p.bg + " 0 45%," + p.accent + " 45% 100%)";
       b.addEventListener("click", function () {
         state.palette = p.id; save(); syncUI(); render();
@@ -346,11 +525,37 @@
     $("bullets").value = state.bullets;
     $("badge").value = state.badge;
     Array.prototype.forEach.call(document.querySelectorAll(".tpl-btn"), function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-tpl") === state.template);
+      var on = b.getAttribute("data-tpl") === state.template;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     Array.prototype.forEach.call(document.querySelectorAll(".pal-btn"), function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-pal") === state.palette);
+      var on = b.getAttribute("data-pal") === state.palette;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    syncPlanUI();
+  }
+
+  function syncPlanUI() {
+    var p = plan();
+    var badge = $("plan-badge");
+    if (badge) badge.textContent = p.name + (p.price ? " · " + p.price + " ₽/мес" : " · бесплатно");
+    var used = $("plan-usage");
+    if (used) {
+      used.textContent = isFinite(p.cards)
+        ? "Экспортов на этой неделе: " + exportsUsed() + " из " + p.cards
+        : "Экспорты без ограничений";
+    }
+    var pdfBtn = $("export-pdf");
+    if (pdfBtn) {
+      pdfBtn.disabled = !p.pdf;
+      pdfBtn.title = p.pdf ? "" : "Доступно на тарифе «Базовый» и выше — оформите подписку";
+    }
+    var batch = $("batch-block");
+    if (batch) batch.hidden = !p.batch;
+    var paid = $("paid-note");
+    if (paid) paid.hidden = (p.id === "trial");
   }
 
   function bindInputs() {
@@ -362,27 +567,69 @@
     });
   }
 
+  /* Сжатие фото: максимум 1600 px по длинной стороне, JPEG качества 0.85.
+     Так файлы с телефона (5–15 МБ) не тормозят браузер и влезают в localStorage. */
+  function compressFile(file, done, fail) {
+    var fr = new FileReader();
+    fr.onerror = function () { fail("Не удалось прочитать файл."); };
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = function () { fail("Файл не похож на изображение."); };
+      img.onload = function () {
+        var max = 1600;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var cx = c.getContext("2d");
+        cx.fillStyle = "#ffffff";
+        cx.fillRect(0, 0, w, h);
+        cx.drawImage(img, 0, 0, w, h);
+        var url;
+        try { url = c.toDataURL("image/jpeg", 0.85); }
+        catch (e) { url = fr.result; }
+        var out = new Image();
+        out.onload = function () { done(out, url); };
+        out.onerror = function () { fail("Не удалось обработать фото."); };
+        out.src = url;
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
   function bindPhoto() {
     $("photo").addEventListener("change", function (e) {
       var file = e.target.files && e.target.files[0];
       if (!file) return;
-      var fr = new FileReader();
-      fr.onload = function () {
-        var img = new Image();
-        img.onload = function () { image = img; render(); setStatus("Фото загружено. Сохраняем только в вашем браузере."); };
-        img.onerror = function () { setStatus("Не удалось прочитать файл."); };
-        img.src = fr.result;
-      };
-      fr.readAsDataURL(file);
+      if (file.size > 25 * 1024 * 1024) {
+        setStatus("Файл больше 25 МБ — возьмите фото поменьше.");
+        e.target.value = "";
+        return;
+      }
+      setStatus("Обрабатываю фото…");
+      compressFile(file, function (img, url) {
+        image = img;
+        savePhoto(url);
+        render();
+        setStatus("Фото загружено и сохранено в вашем браузере.");
+      }, function (msg) { setStatus(msg); });
     });
     $("photo-clear").addEventListener("click", function () {
-      image = null; $("photo").value = ""; render(); setStatus("Фото убрано.");
+      image = null; $("photo").value = ""; savePhoto(null); render(); setStatus("Фото убрано.");
     });
   }
 
   function setStatus(text) { $("status").textContent = text; }
 
   function exportPNG() {
+    if (limitReached()) {
+      setStatus("Пробный тариф: " + exportsUsed() + " из " + plan().cards +
+        " карточек на этой неделе. Оформите подписку, чтобы снимать ограничение.");
+      goToLead(plan().name);
+      return;
+    }
     canvas.toBlob(function (blob) {
       if (!blob) { setStatus("Не удалось сохранить PNG."); return; }
       var url = URL.createObjectURL(blob);
@@ -393,35 +640,121 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      setStatus("PNG сохранён.");
+      countExport();
+      syncPlanUI();
+      setStatus("PNG сохранён (900×1200).");
     }, "image/png");
   }
 
+  /* Экспорт в PDF без всплывающих окон: печатаем из скрытого iframe. */
   function exportPDF() {
-    var win = window.open("", "_blank");
-    if (!win) { setStatus("Разрешите всплывающие окна для экспорта в PDF."); return; }
+    if (!plan().pdf) {
+      setStatus("Экспорт в PDF доступен на тарифе «Базовый» и выше. Оформите подписку.");
+      goToLead("Базовый — 990 ₽/мес");
+      return;
+    }
+    if (limitReached()) {
+      setStatus("Пробный тариф исчерпан. Оформите подписку, чтобы снимать ограничение.");
+      goToLead(plan().name);
+      return;
+    }
     var data = canvas.toDataURL("image/png");
-    win.document.write(
+    var f = document.createElement("iframe");
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+    f.setAttribute("aria-hidden", "true");
+    document.body.appendChild(f);
+    var d = f.contentWindow.document;
+    d.open();
+    d.write(
       '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Картограф — печать</title>' +
-      '<style>@page{size:900px 1200px;margin:0}body{margin:0;background:#fff}' +
+      '<style>@page{size:900px 1200px;margin:0}html,body{margin:0;background:#fff}' +
       'img{width:900px;height:1200px;display:block}</style></head><body>' +
-      '<img src="' + data + '" onload="setTimeout(function(){window.print()},250)">' +
-      '<p style="font-family:sans-serif;font-size:14px;padding:12px">' +
-      'В диалоге печати выберите «Сохранить в PDF».</p>' +
-      '</body></html>'
+      '<img src="' + data + '"></body></html>'
     );
-    win.document.close();
-    setStatus("Открыто окно печати — выберите «Сохранить в PDF».");
+    d.close();
+    var printed = false;
+    f.contentWindow.addEventListener("afterprint", function () { cleanup(); });
+    setTimeout(function () {
+      try {
+        f.contentWindow.focus();
+        f.contentWindow.print();
+        printed = true;
+      } catch (e) { /* печать недоступна — показываем картинку */ }
+      setTimeout(function () { if (!printed) { cleanup(); setStatus("Откройте картинку и сохраните в PDF вручную."); } }, 400);
+    }, 250);
+    function cleanup() {
+      if (f && f.parentNode) f.parentNode.removeChild(f);
+      countExport();
+      syncPlanUI();
+    }
+    setStatus("Открылось окно печати — выберите «Сохранить в PDF».");
+  }
+
+  /* Пакетная генерация (тариф «Максимальный»): строки вида
+     Заголовок | Подзаголовок | буллет1;буллет2 */
+  function batchExport() {
+    var raw = ($("batch-list").value || "").trim();
+    if (!raw) { setStatus("Добавьте хотя бы одну строку с товаром."); return; }
+    var rows = raw.split("\n").map(function (s) { return s.trim(); })
+      .filter(Boolean).slice(0, 20);
+    if (!rows.length) { setStatus("Добавьте хотя бы одну строку с товаром."); return; }
+    var saved = { title: state.title, subtitle: state.subtitle, bullets: state.bullets };
+    var i = 0;
+    function next() {
+      if (i >= rows.length) {
+        state.title = saved.title; state.subtitle = saved.subtitle; state.bullets = saved.bullets;
+        save(); syncUI(); render();
+        setStatus("Готово: сохранено " + rows.length + " PNG.");
+        return;
+      }
+      var parts = rows[i].split("|").map(function (s) { return s.trim(); });
+      state.title = parts[0] || saved.title;
+      state.subtitle = parts[1] || saved.subtitle;
+      state.bullets = (parts[2] || saved.bullets).split(";").map(function (s) { return s.trim(); })
+        .filter(Boolean).join("\n");
+      render();
+      canvas.toBlob(function (blob) {
+        if (blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "kartograf-" + (i + 1) + "-" + state.template + ".png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        i++;
+        setTimeout(next, 400);
+      }, "image/png");
+    }
+    setStatus("Генерирую " + rows.length + " карточек…");
+    next();
+  }
+
+  function goToLead(planName) {
+    var sel = $("lead-plan");
+    if (sel && planName) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.indexOf(planName.split(" —")[0]) === 0) { sel.selectedIndex = i; break; }
+      }
+    }
+    var sec = document.getElementById("lead");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    var c = $("lead-contact");
+    if (c) c.focus({ preventScroll: true });
   }
 
   function bindButtons() {
     $("export-png").addEventListener("click", exportPNG);
     $("export-pdf").addEventListener("click", exportPDF);
+    var bb = $("batch-export");
+    if (bb) bb.addEventListener("click", batchExport);
     $("reset").addEventListener("click", function () {
       state.template = "vygoda"; state.palette = "light";
       state.title = "Название товара"; state.subtitle = "Короткое описание";
       state.bullets = "Первое преимущество\nВторое преимущество"; state.badge = "";
-      image = null; $("photo").value = "";
+      image = null; $("photo").value = ""; savePhoto(null);
       save(); syncUI(); render(); setStatus("Сброшено.");
     });
   }
@@ -429,25 +762,115 @@
   function bindPlanButtons() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function (b) {
       b.addEventListener("click", function () {
-        $("lead-plan").value = b.getAttribute("data-plan");
-        document.getElementById("lead").scrollIntoView({ behavior: "smooth" });
-        $("lead-contact").focus();
+        var sel = $("lead-plan");
+        var val = b.getAttribute("data-plan");
+        if (sel) {
+          var found = false;
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === val) { sel.selectedIndex = i; found = true; break; }
+          }
+          if (!found) {
+            for (var j = 0; j < sel.options.length; j++) {
+              if (sel.options[j].text.indexOf(val.split(" —")[0]) === 0) { sel.selectedIndex = j; found = true; break; }
+            }
+          }
+          if (!found) sel.selectedIndex = 0;
+        }
+        goToLead(null);
       });
     });
   }
 
+  /* Заявка на подписку: реальный POST на трекер с тарифом и согласием.
+     Показываем статус только после ответа сервера. */
   function bindLeadForm() {
     var form = $("lead-form");
-    form.addEventListener("submit", function () {
-      $("lead-status").textContent = "Отправляем заявку…";
-      try {
-        var p = new URLSearchParams(location.search);
-        form.querySelector("input[name=sub1]").value = "kartograf-" + (p.get("utm_source") || "site");
-      } catch (e) { /* пусто */ }
-      setTimeout(function () {
-        $("lead-status").textContent = "Заявка отправлена — откроется подтверждение, напишу в Telegram в течение 2 часов в рабочее время.";
-      }, 800);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var st = $("lead-status");
+      var name = $("lead-name").value.trim();
+      var contact = $("lead-contact").value.trim();
+      var consent = form.querySelector("input[name=consent]");
+      var planSel = $("lead-plan");
+      if (!name || !contact || !consent || !consent.checked) {
+        st.textContent = "Заполните имя, контакт и согласие на обработку данных.";
+        return;
+      }
+      st.textContent = "Отправляем заявку…";
+      var p = new URLSearchParams(location.search);
+      var body = new URLSearchParams();
+      body.set("offer_id", "svc-kartograf");
+      body.set("sub1", "kartograf");
+      body.set("utm_source", p.get("utm_source") || "site");
+      body.set("source", "landing");
+      body.set("task", "Подписка Картограф");
+      body.set("plan", planSel.value);
+      body.set("tariff", planSel.value);
+      body.set("name", name);
+      body.set("phone", contact);
+      body.set("consent", "1");
+      fetch(TRACKER, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: body.toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      }).then(function () {
+        st.textContent = "Заявка принята. Напишу в Telegram в течение 2 часов в рабочее время — " +
+          "пришлю ссылку на оплату и доступ к тарифу «" + planSel.value.split(" —")[0] + "».";
+      }).catch(function () {
+        st.textContent = "Не удалось отправить заявку. Напишите в Telegram @Andrik4444 или " +
+          "попробуйте ещё раз через минуту.";
+      });
     });
+  }
+
+  /* Ключ доступа: ?access=КЛЮЧ — подтверждается на сервере (/api/kartograf-payment).
+     Пока сервер не настроен, тариф остаётся пробным. */
+  function applyAccess() {
+    var p = new URLSearchParams(location.search);
+    var key = p.get("access");
+    if (!key) return;
+    if (!window.KartografPayment || !window.KartografPayment.isConfigured()) {
+      setStatus("Приём оплаты и проверка ключей ещё не подключены — работает пробный тариф.");
+      return;
+    }
+    setStatus("Проверяю ключ доступа…");
+    fetch(API + "?action=access&key=" + encodeURIComponent(key), { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.ok && data.plan && PLANS[data.plan]) {
+          state.plan = data.plan;
+          save(); syncUI();
+          setStatus("Тариф «" + PLANS[data.plan].name + "» активирован.");
+          if (window.history && history.replaceState) {
+            history.replaceState({}, "", location.pathname + location.hash);
+          }
+        } else {
+          setStatus("Ключ не принят — тариф остаётся пробным.");
+        }
+      })
+      .catch(function () { setStatus("Приём оплаты и проверка ключей ещё не подключены — работает пробный тариф."); });
+  }
+
+  /* Статус модуля оплаты в интерфейсе + подтверждение возврата после оплаты. */
+  function initPayment() {
+    var note = $("pay-note");
+    var mod = window.KartografPayment;
+    if (note && mod) {
+      var st = mod.status();
+      if (st.configured) note.textContent = "Онлайн-оплата подключена: оплата картой, чек приходит в «Мой налог». Отмена — в любой момент.";
+    }
+    var p = new URLSearchParams(location.search);
+    if (p.get("pay") === "return" && mod && mod.isConfigured()) {
+      var paymentId = p.get("payment_id");
+      if (paymentId) {
+        mod.confirmReturn(paymentId).then(function (r) {
+          setStatus(r && r.paid ? "Оплата получена, тариф включён." : "Платёж ещё обрабатывается.");
+        }).catch(function () { setStatus("Платёж обрабатывается, статус уточню в Telegram."); });
+      }
+    }
   }
 
   function registerSW() {
@@ -470,7 +893,10 @@
     bindPlanButtons();
     bindLeadForm();
     render();
+    loadPhoto();
     registerSW();
+    initPayment();
+    applyAccess();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

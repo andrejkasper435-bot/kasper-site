@@ -99,6 +99,21 @@ body {
 .pal-btn { width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--line); cursor: pointer; }
 .pal-btn.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
 
+/* тариф и пакетная генерация */
+.plan-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+.plan-badge { display: inline-block; background: #eef3ff; color: var(--accent); border-radius: 999px;
+  padding: 4px 12px; font-size: 13px; font-weight: 700; }
+.batch-block { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.batch-block[hidden] { display: none; }
+
+/* доступность */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #14161c; color: #fff;
+  padding: 10px 16px; z-index: 100; border-radius: 0 0 10px 0; }
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button[disabled] { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
 /* лид-форма */
 .leadsec { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .lead-form { max-width: 460px; }
@@ -119,4 +134,9 @@ body {
 @media (max-width: 520px) {
   .tpl-pick { grid-template-columns: repeat(2, 1fr); }
   .hero-actions .cta, .hero-actions .cta-ghost { width: 100%; text-align: center; }
+  .app-form, .app-preview, .leadsec { padding: 14px 12px; }
+  .wrap { width: min(1120px, 100% - 20px); }
+  .btns .btn { width: 100%; text-align: center; }
+  .nav { font-size: 14px; gap: 12px; }
+  .card-mini { padding: 14px 12px; }
 }
