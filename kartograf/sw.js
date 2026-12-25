@@ -1,6 +1,8 @@
 /* Service worker Картографа: офлайн-режим для файлов приложения.
-   Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются. */
-var CACHE = "kartograf-v2";
+   Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются.
+   HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
+   статику — из кэша с обновлением в фоне. */
+var CACHE = "kartograf-v3";
 var ASSETS = [
   "./",
   "./index.html",
@@ -37,6 +39,11 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function isDocument(req) {
+  return req.mode === "navigate" ||
+    (req.headers.get("accept") || "").indexOf("text/html") !== -1;
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
@@ -45,6 +52,25 @@ self.addEventListener("fetch", function (event) {
   var scope = new URL("./", self.location.href).pathname;
   if (url.pathname.indexOf(scope) !== 0) return;
 
+  /* Страница: сеть вперёд, кэш — только офлайн-фолбэк */
+  if (isDocument(req)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200 && res.type === "basic") {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (cached) {
+          return cached || caches.match("./index.html");
+        });
+      })
+    );
+    return;
+  }
+
+  /* Статика: кэш вперёд, обновление в фоне */
   event.respondWith(
     caches.match(req).then(function (cached) {
       var network = fetch(req).then(function (res) {
@@ -54,8 +80,7 @@ self.addEventListener("fetch", function (event) {
         }
         return res;
       }).catch(function () {
-        /* офлайн: отдаём кэш, а для навигации — сохранённую страницу */
-        return cached || caches.match("./index.html");
+        return cached;
       });
       return cached || network;
     })
