@@ -193,7 +193,7 @@
     var badge = $("plan-badge"), usage = $("plan-usage"), paid = $("paid-note");
     if (!p) {
       if (badge) badge.textContent = "Подписка не оформлена";
-      if (usage) usage.textContent = "демо-режим: расчёты бесплатно, чеки ограничены";
+      if (usage) usage.textContent = "расчёты бесплатны; PDF и больше 3 сохранённых чеков в месяц — по подписке";
     } else {
       if (badge) badge.textContent = "Тариф «" + p.name + "» активен" +
         (state.until ? " — до " + untilText() : "");
@@ -592,7 +592,7 @@
       return;
     }
     if (!p && checksMonthCount() >= 3) {
-      if (st) st.textContent = "Без подписки доступно 3 чека в месяц (демо-режим). Тариф «Базовый» — 10 чеков в месяц, «Премиум» — без ограничений.";
+      if (st) st.textContent = "Без подписки можно сохранить 3 чека в месяц. Тариф «Базовый» — 10 чеков в месяц, «Премиум» — без ограничений.";
       return;
     }
     state.checks.unshift({
@@ -679,8 +679,18 @@
       var box = $("pay-box");
       var email = ($("lead-email") ? $("lead-email").value.trim() : "").toLowerCase();
       var planId = $("lead-plan").value;
+      var contact = ($("lead-contact") ? $("lead-contact").value.trim() : "");
+      if (!contact) {
+        if (st) st.textContent = "Укажите Telegram или телефон — через него я подтвержу оплату и выдам доступ.";
+        return;
+      }
+      var consent = form.querySelector('input[name="consent"]');
+      if (consent && !consent.checked) {
+        if (st) st.textContent = "Отметьте согласие на обработку персональных данных.";
+        return;
+      }
       if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
-        if (st) st.textContent = "Укажите почту — на неё придёт подтверждение оплаты и ключ.";
+        if (st) st.textContent = "Укажите почту — она нужна, чтобы выдать лицензионный ключ и привязать оплату к аккаунту.";
         return;
       }
       if (!PLANS[planId]) { if (st) st.textContent = "Выберите тариф."; return; }
@@ -692,7 +702,7 @@
         save();
         renderPayBox(data);
         if (st) st.textContent = "Готово. Оплатите по реквизитам ниже — и пришлите лицензионный ключ в Telegram @Andrik4444, я активирую доступ вручную.";
-        notifyTracker(email, planId);
+        notifyTracker(email, planId, contact);
       }).catch(function (err) {
         if (st) st.textContent = "Не удалось создать заявку (" + (err && err.message ? err.message : "ошибка") +
           "). Напишите в Telegram @Andrik4444 или попробуйте ещё раз через минуту.";
@@ -701,7 +711,7 @@
   }
 
   /* Дополнительное уведомление владельца (трекер). Ошибка не влияет на оплату. */
-  function notifyTracker(email, planId) {
+  function notifyTracker(email, planId, contact) {
     try {
       var body = new URLSearchParams();
       body.set("offer_id", "svc-npd");
@@ -710,6 +720,7 @@
       body.set("task", "Подписка НПД");
       body.set("email", email);
       body.set("plan", planId);
+      body.set("phone", contact || "");
       body.set("path", location.pathname);
       fetch(TRACKER, {
         method: "POST",
@@ -908,6 +919,7 @@
     bindLeadForm();
     calcTax();
     calcOrder();
+    renderMiniTable();
     renderSaved();
     renderReminders();
     drawReceipt();

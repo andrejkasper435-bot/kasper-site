@@ -2,7 +2,7 @@
    Область действия ограничена /npd/, остальные страницы сайта не затрагиваются.
    HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
    статику — из кэша с обновлением в фоне. */
-var CACHE = "npd-v1";
+var CACHE = "npd-v2";
 var ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,12 @@ var ASSETS = [
   "./img/icon-192.png",
   "./img/icon-512.png",
   "./img/icon-maskable-512.png",
-  "./img/apple-touch-icon.png"
+  "./img/apple-touch-icon.png",
+  "./img/illu-hero.webp",
+  "./img/illu-tax.webp",
+  "./img/illu-limit.webp",
+  "./img/illu-check.webp",
+  "./img/illu-remind.webp"
 ];
 
 self.addEventListener("install", function (event) {

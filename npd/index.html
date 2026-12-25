@@ -8,16 +8,17 @@
 <link rel="canonical" href="https://kasper-vercel.vercel.app/npd/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/npd/manifest.json">
-<meta name="theme-color" content="#0a0f1f">
+<meta name="theme-color" content="#FDF7EE">
 <link rel="apple-touch-icon" href="/npd/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Калькулятор НПД">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Калькулятор НПД — налог и чеки самозанятого">
 <meta property="og:description" content="Налог 4 % и 6 %, лимит 2,4 млн ₽, расчёт ставки, чек самозанятого в PDF и PNG, напоминания о сроках. Тарифы: 199 ₽/мес и 299 ₽/мес.">
 <meta property="og:url" content="https://kasper-vercel.vercel.app/npd/">
+<link rel="preload" as="image" href="/npd/img/illu-hero.webp">
 <link rel="stylesheet" href="/npd/style.css">
 <script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-npd",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
 <script type="application/ld+json">
@@ -56,8 +57,8 @@
 <main>
   <section class="hero wrap">
     <div>
-      <p class="eyebrow">Новогодняя версия · 2026</p>
-      <h1>Налог НПД и чеки самозанятого — за минуту в браузере</h1>
+      <p class="eyebrow">Обновление 2026 · всё в браузере</p>
+      <h1>Налог НПД и чеки самозанятого — за минуту</h1>
       <p class="lead">Считайте налог 4 % и 6 %, следите за лимитом 2,4 млн ₽ в год, считайте ставку и цену заказа и выпускайте чеки по 54-ФЗ в PDF и PNG. Всё считается у вас в браузере — данные никуда не отправляются.</p>
       <p class="price">Базовый — 199 ₽/мес · Премиум — 299 ₽/мес · год — со скидкой 20 %</p>
       <div class="hero-actions">
@@ -71,13 +72,43 @@
         <li><b>Работает офлайн:</b> можно установить на телефон как приложение (PWA) и считать без интернета</li>
       </ul>
     </div>
-    <aside class="card-mini">
-      <h2>Налог НПД</h2>
-      <div class="mini-table" id="mini-table">
-        <p class="muted">Считаем…</p>
+    <aside>
+      <img class="hero-art" src="/npd/img/illu-hero.webp" width="1400" height="1050" alt="Самозанятый считает налог НПД в телефоне: расчёт налога и монеты" fetchpriority="high">
+      <div class="card-mini" style="margin-top:18px">
+        <h2 style="font-size:20px">Налог НПД</h2>
+        <div class="mini-table" id="mini-table">
+          <p class="muted">Считаем…</p>
+        </div>
+        <p class="muted">Ставка 4 % — с физлиц, 6 % — с юрлиц. Лимит дохода — 2,4 млн ₽ в год, дальше нужна другая система налогообложения.</p>
       </div>
-      <p class="muted">Ставка 4 % — с физлиц, 6 % — с юрлиц. Лимит дохода — 2,4 млн ₽ в год, дальше нужна другая система налогообложения.</p>
     </aside>
+  </section>
+
+  <section class="wrap section">
+    <h2>Что внутри</h2>
+    <p class="section-sub">Четыре рабочих сценария самозанятого: расчёт налога, контроль лимита, чек для клиента и сроки уплаты.</p>
+    <div class="feats">
+      <article class="feat">
+        <img src="/npd/img/illu-tax.webp" width="1400" height="1050" alt="Калькулятор налога и монеты: расчёт НПД 4 % и 6 %" loading="lazy">
+        <h3>Налог 4 % и 6 %</h3>
+        <p>Доход за месяц, квартал или год — налог, сумма на руки и напоминание, когда пора платить.</p>
+      </article>
+      <article class="feat">
+        <img src="/npd/img/illu-limit.webp" width="1400" height="1050" alt="Банка с монетами: лимит дохода 2,4 млн ₽ в год" loading="lazy">
+        <h3>Лимит 2,4 млн ₽</h3>
+        <p>Приложение считает остаток лимита и предупреждает заранее, когда пора переходить на УСН.</p>
+      </article>
+      <article class="feat">
+        <img src="/npd/img/illu-check.webp" width="1400" height="1050" alt="Чек самозанятого 54-ФЗ и телефон с подтверждением оплаты" loading="lazy">
+        <h3>Чек по 54-ФЗ</h3>
+        <p>Форма чека самозанятого: НПД, без НДС. Готовый файл в PDF или PNG — для «Мой налог» и для клиента.</p>
+      </article>
+      <article class="feat">
+        <img src="/npd/img/illu-remind.webp" width="1400" height="1050" alt="Календарь с напоминанием о сроке уплаты налога" loading="lazy">
+        <h3>Сроки уплаты</h3>
+        <p>Налог — до 28-го числа, декларация — до 25-го. Приложение хранит даты и показывает, сколько дней осталось.</p>
+      </article>
+    </div>
   </section>
 
   <section id="calc" class="wrap section">
@@ -99,8 +130,8 @@
 
         <label>Кто платит</label>
         <div class="pal-pick" id="rate-pick" role="group" aria-label="Ставка налога">
-          <button type="button" class="pal-btn rate-btn is-active" data-rate="4" style="background:linear-gradient(135deg,#e6c065,#c99b3a)">4 %</button>
-          <button type="button" class="pal-btn rate-btn" data-rate="6" style="background:linear-gradient(135deg,#e0453a,#a1261d)">6 %</button>
+          <button type="button" class="pal-btn rate-btn is-active" data-rate="4" style="background:linear-gradient(135deg,#16A398,#0D837A)">4 %</button>
+          <button type="button" class="pal-btn rate-btn" data-rate="6" style="background:linear-gradient(135deg,#FF8564,#E86A4A)">6 %</button>
         </div>
         <p class="muted" id="rate-hint">4 % — работа с физлицами (физическими лицами).</p>
 
@@ -258,13 +289,30 @@
     <p class="muted">Возврат — по первому запросу в течение 7 дней.</p>
   </section>
 
+  <section id="apk" class="wrap section">
+    <h2>Приложение для Android</h2>
+    <p class="section-sub">Тот же калькулятор отдельным файлом: ставится как обычное приложение, работает офлайн, без Google Play.</p>
+    <div class="apk-card">
+      <img src="/npd/img/icon-512.png" width="512" height="512" alt="Иконка приложения Калькулятор НПД">
+      <div class="apk-txt">
+        <h3>Картограф НПД 1.0 — APK</h3>
+        <p>Подписанный релизный файл для Android: калькулятор налога, лимит 2,4 млн ₽, чек 54-ФЗ, напоминания. Установка: скачать файл, разрешить установку из этого источника, открыть.</p>
+        <p class="muted">Версия 1.0 · размер около 4 МБ · данные никуда не отправляются.</p>
+      </div>
+      <a class="btn" href="/downloads/Kartograf-NPD-1.0.apk" download>Скачать APK</a>
+    </div>
+  </section>
+
   <section id="lead" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
-    <p class="section-sub">Укажите почту и тариф — покажем реквизиты и выдадим лицензионный ключ. Оплата на карту, активируем вручную.</p>
+    <p class="section-sub">Укажите почту, Telegram или телефон и тариф — покажем реквизиты и выдадим лицензионный ключ. Оплата на карту, активируем вручную.</p>
     <p class="muted" id="pay-note" role="note">Оплата картой напрямую: без магазина приложений, без комиссии. Чек 54-ФЗ формируете сами в приложении.</p>
     <form class="lead-form" id="lead-form" novalidate>
       <label for="lead-email">Почта</label>
       <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="lead-contact">Telegram или телефон для связи</label>
+      <input id="lead-contact" name="phone" type="text" autocomplete="tel" placeholder="@nickname или +7 900 000-00-00" required>
+      <p class="muted">Нужен, чтобы я подтвердил оплату и прислал доступ. Через него же придёт ключ.</p>
       <label for="lead-plan">Тариф</label>
       <select id="lead-plan" name="plan">
         <option value="npd_basic">Базовый — 199 ₽/мес</option>
@@ -299,7 +347,7 @@
     <ol class="steps">
       <li>Откройте <a href="https://kasper-vercel.vercel.app/npd/">kasper-vercel.vercel.app/npd</a> в Safari.</li>
       <li>Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) внизу экрана.</li>
-      <li>Выберите «На экран „Домой“» — появится иконка со снежинкой.</li>
+      <li>Выберите «На экран „Домой“» — появится иконка приложения.</li>
       <li>Откройте приложение с иконки: оно запустится без адресной строки и будет работать офлайн.</li>
     </ol>
     <p class="muted">Подписку можно отключить в любой момент: написать в Telegram @Andrik4444.</p>
@@ -308,14 +356,14 @@
   <section id="faq" class="wrap section">
     <h2>Частые вопросы</h2>
     <div class="faq">
-      <details><summary>Есть ли бесплатный тариф?</summary><p>Нет. Тарифы платные: 199 ₽/мес (базовый) и 299 ₽/мес (премиум), годовой — 1 910 ₽ и 2 870 ₽ со скидкой 20 %. Посмотреть, как всё работает, можно без подписки — это демо-режим: расчёты и напоминания работают полностью, чек можно сохранить 3 раза в месяц. Постоянный доступ без оплаты не выдаётся. Экспорт чека в PDF — с тарифа «Базовый», брендированная шапка в PDF и неограниченное число чеков — в «Премиуме».</p></details>
+      <details><summary>Есть ли бесплатный тариф?</summary><p>Нет. Тарифы платные: 199 ₽/мес (базовый) и 299 ₽/мес (премиум), годовой — 1 910 ₽ и 2 870 ₽ со скидкой 20 %. Посмотреть, как всё работает, можно без подписки: расчёты, лимит и напоминания доступны полностью и бесплатно, чек можно сохранить 3 раза в месяц. Экспорт чека в PDF — с тарифа «Базовый», брендированная шапка в PDF и неограниченное число чеков — в «Премиуме».</p></details>
       <details><summary>Что означает лимит 2,4 млн ₽?</summary><p>Это максимум дохода самозанятого за календарный год. Если доход за год превысит 2 400 000 ₽, НПД больше не применяется — нужно перейти на УСН или другую систему. Приложение считает остаток лимита и предупреждает заранее.</p></details>
       <details><summary>Какие ставки налога?</summary><p>4 % с физических лиц и 6 % с юридических лиц и ИП. Это ставки НПД по 422-ФЗ, дополнительный вычет для физлиц применяется на стороне налоговой — в расчёте он не нужен.</p></details>
-      <details><summary>Куда уходят мои данные?</summary><p>Никуда. Расчёты, чеки и напоминания хранятся в localStorage вашего браузера. На сервер уходит только заявка на подписку: почта и выбранный тариф — чтобы выдать лицензионный ключ и реквизиты для оплаты.</p></details>
+      <details><summary>Куда уходят мои данные?</summary><p>Никуда. Расчёты, чеки и напоминания хранятся в localStorage вашего браузера. На сервер уходит только заявка на подписку: почта, Telegram или телефон и выбранный тариф — чтобы выдать лицензионный ключ, реквизиты для оплаты и подтвердить перевод.</p></details>
       <details><summary>Чеки из этого приложения попадут в «Мой налог»?</summary><p>Нет, чеки формируются локально: это файл PDF или PNG по форме чека 54-ФЗ (НПД, без НДС). Он подходит для «Мой налог» как подтверждение расчёта и для клиента как подтверждение оплаты — отправьте его файл вручную.</p></details>
       <details><summary>Когда платить налог и когда сдавать декларацию?</summary><p>Налог — до 28-го числа месяца, следующего за расчётным. Декларация — до 25-го числа месяца после квартала. Приложение хранит эти даты и показывает, сколько дней осталось.</p></details>
-      <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: всё работает в обычном браузере. На телефон можно добавить приложение на главный экран (PWA) — тогда оно откроется без панели браузера и сможет работать офлайн.</p></details>
-      <details><summary>Как оплатить?</summary><p>Укажите почту, выберите тариф и нажмите «Получить реквизиты для оплаты» — покажем карту, ИНН и сумму. Оплатите переводом на карту Т-Банка, чек 54-ФЗ сформируйте сами в приложении, затем пришлите лицензионный ключ в Telegram @Andrik4444 — я подтвержу оплату и включу доступ. Ввод ключа и почты активирует подписку.</p></details>
+      <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: всё работает в обычном браузере. На телефон можно добавить приложение на главный экран (PWA) — тогда оно откроется без панели браузера и сможет работать офлайн. Для Android есть и отдельный файл APK.</p></details>
+      <details><summary>Как оплатить?</summary><p>Укажите почту, Telegram или телефон, выберите тариф и нажмите «Получить реквизиты для оплаты» — покажем карту, ИНН и сумму. Оплатите переводом на карту Т-Банка, чек 54-ФЗ сформируйте сами в приложении, затем пришлите лицензионный ключ в Telegram @Andrik4444 — я подтвержу оплату и включу доступ. Ввод ключа и почты активирует подписку.</p></details>
       <details><summary>Когда подписка активна?</summary><p>Сразу после подтверждения оплаты. Ключ и почта сохраняются в браузере, поэтому после перезагрузки страницы подписка остаётся. Срок: 30 дней на месячном тарифе, 365 дней на годовом.</p></details>
       <details><summary>Можно ли вернуть оплату?</summary><p>Да — возврат по первому запросу в течение 7 дней. Напишите в Telegram @Andrik4444 с почтой и ключом.</p></details>
     </div>
