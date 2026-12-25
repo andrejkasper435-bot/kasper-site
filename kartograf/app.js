@@ -895,7 +895,7 @@
     var mod = window.KartografPayment;
     if (note && mod) {
       var st = mod.status();
-      if (st.configured) note.textContent = "Онлайн-оплата подключена: оплата картой, чек приходит в «Мой налог». Отмена — в любой момент.";
+      if (st.configured) note.textContent = "Онлайн-оплата подключена: оплата картой. Чек НПД продавец выдаёт вручную и присылает по почте. Отмена — в любой момент.";
     }
     var p = new URLSearchParams(location.search);
     if (p.get("pay") === "return" && mod && mod.isConfigured()) {
