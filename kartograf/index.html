@@ -132,7 +132,7 @@
 
   <section id="pricing" class="wrap section">
     <h2>Тарифы</h2>
-    <p class="section-sub">Оплата — картой, приём оплаты подключается владельцем проекта через ЮKassa. Отключить можно в любой момент, оплаченный период доработается.</p>
+    <p class="section-sub">Оплата картой прямо в приложении, без Google Play. Приём оплаты — ЮKassa (самозанятый, НПД, чек приходит в «Мой налог»). Отключить можно в любой момент, оплаченный период доработается.</p>
     <div class="cards">
       <article class="card">
         <h3>Пробный</h3>
@@ -154,7 +154,7 @@
           <li>Экспорт в PNG и PDF</li>
           <li>История шаблонов в браузере</li>
         </ul>
-        <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес">Оформить</button>
+        <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес" data-plan-key="basic">Оформить</button>
       </article>
       <article class="card card-accent">
         <h3>Максимальный</h3>
@@ -166,7 +166,7 @@
           <li>Экспорт в PNG и PDF</li>
           <li>Приоритетная поддержка в Telegram</li>
         </ul>
-        <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес">Оформить</button>
+        <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес" data-plan-key="max">Оформить</button>
       </article>
     </div>
     <p class="muted">Онлайн-оплата в приложении ещё не подключена: сейчас тариф активируется вручную по заявке. При 20 подписчиках это 19 800 ₽ в месяц.</p>
@@ -174,8 +174,8 @@
 
   <section id="lead" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
-    <p class="section-sub">Оставьте контакт — пришлю ссылку на оплату и доступ к редактору. Оплата подключается ЮKassa (самозанятый, НПД, чек в «Мой налог»).</p>
-    <p class="muted" id="pay-note" role="note">Приём оплаты онлайн пока не подключён — заявка ниже попадает в мою таблицу, я отвечаю в Telegram в течение 2 часов в рабочее время.</p>
+    <p class="section-sub">Оставьте контакт и почту — оплата картой откроется сразу, либо я пришлю ссылку и доступ к редактору. Приём оплаты — ЮKassa (самозанятый, НПД, чек в «Мой налог»).</p>
+    <p class="muted" id="pay-note" role="note">Оплата картой прямо здесь, чек — в «Мой налог». Если что-то не открылось, заявка ниже попадает в мою таблицу, отвечаю в Telegram в течение 2 часов в рабочее время.</p>
     <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-kartograf">
       <input type="hidden" name="sub1" value="kartograf">
@@ -185,6 +185,8 @@
       <input id="lead-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
       <label for="lead-contact">Телефон или Telegram</label>
       <input id="lead-contact" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
+      <label for="lead-email">Почта для оплаты и чека</label>
+      <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="lead-plan">Тариф</label>
       <select id="lead-plan" name="plan">
         <option value="Пробный — 0 ₽/мес">Пробный — 0 ₽/мес</option>
@@ -192,7 +194,7 @@
         <option value="Максимальный — 1 500 ₽/мес">Максимальный — 1 500 ₽/мес</option>
       </select>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Оформить подписку</button>
+      <button type="submit">Оплатить подписку</button>
       <p class="muted" id="lead-status" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -200,17 +202,17 @@
   <section id="download" class="wrap section">
     <h2>Установка на Android</h2>
     <p class="section-sub">Отдельный установочный файл: 21 КБ, Android 7.0+. Фото и тексты по-прежнему остаются на устройстве.</p>
-    <p><a class="btn" href="/downloads/Kartograf-1.0.apk" download>Скачать Картограф APK</a> <a class="btn ghost" href="/downloads/">Как установить</a></p>
+    <p><a class="btn" href="../downloads/Kartograf-1.0.apk" download>Скачать Картограф APK</a> <a class="btn ghost" href="../downloads/index.html">Как установить</a></p>
   </section>
 
   <section id="faq" class="wrap section">
     <h2>Частые вопросы</h2>
     <div class="faq">
-      <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: Картограф работает в обычном браузере. Для Android есть отдельная сборка — <a href="/downloads/">скачать APK (21 КБ)</a>, приложение открывается в полноэкранном режиме. На телефоне его можно добавить на главный экран как приложение (PWA) — тогда он откроется без браузерной панели и сможет работать офлайн.</p></details>
+      <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: Картограф работает в обычном браузере. Для Android есть отдельная сборка — <a href="../downloads/index.html">скачать APK (21 КБ)</a>, приложение открывается в полноэкранном режиме. На телефоне его можно добавить на главный экран как приложение (PWA) — тогда он откроется без браузерной панели и сможет работать офлайн.</p></details>
       <details><summary>Куда уходят мои фото и тексты?</summary><p>Никуда. Всё рисуется в браузере на вашем устройстве, настройки и фото хранятся в localStorage. На сервер уходят только заявки на подписку: имя, контакт и выбранный тариф.</p></details>
       <details><summary>Какой размер картинки?</summary><p>900×1200 пикселей — вертикальный формат, который подходит для карточек Wildberries и Ozon. Через «Экспорт в PDF» можно получить версию для печати.</p></details>
       <details><summary>Что входит в подписку и чем отличаются тарифы?</summary><p>Пробный тариф бесплатный: 3 карточки в неделю и экспорт в PNG. «Базовый» за 990 ₽/мес — безлимит карточек и экспорт в PDF. «Максимальный» за 1 500 ₽/мес — всё из базового плюс пакетная генерация до 20 карточек за раз и приоритетная поддержка.</p></details>
-      <details><summary>Как оплатить?</summary><p>Онлайн-оплата картой в приложении пока не подключена. Оставьте заявку в форме выше — я пришлю ссылку на оплату и включу выбранный тариф. Чек приходит в «Мой налог».</p></details>
+      <details><summary>Как оплатить?</summary><p>Оплата картой прямо на этой странице: укажите почту в форме, выберите тариф и нажмите «Оформить» — откроется защищённая страница ЮKassa. Чек приходит в «Мой налог». Оплата идёт мимо Google Play, цены те же. Если оплата не открылась, оставьте заявку в форме — я вышлю ссылку вручную.</p></details>
       <details><summary>Это заменяет дизайнера?</summary><p>Нет. Картограф закрывает задачу «быстро сделать нормальный слайд под товар». Если нужна авторская инфографика под конкретную нишу, я делаю её вручную — от 4 900 ₽ за товар.</p></details>
       <details><summary>Как отменить подписку?</summary><p>Напишите в Telegram @Andrik4444 или на почту — отключу в текущем периоде, повторных списаний не будет.</p></details>
     </div>
@@ -219,7 +221,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© 2026 Каспер · <a href="index.html">Картограф</a> · <a href="../index.html">Рекламные услуги</a> · <a href="/policy.html">Политика данных</a></p>
+    <p>© 2026 Каспер · <a href="index.html">Картограф</a> · <a href="../index.html">Рекламные услуги</a> · <a href="../policy.html">Политика данных</a></p>
   </div>
 </footer>
 

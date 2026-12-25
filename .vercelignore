@@ -1,0 +1,4 @@
+# Каталог с обработчиком оплаты пока не публикуется.
+# Чтобы включить приём оплаты: удалите строку "api/" и задайте
+# переменные YOOKASSA_SHOP_ID, YOOKASSA_SHOP_SECRET, KARTIOGRAF_ACCESS_KEYS.
+api/
