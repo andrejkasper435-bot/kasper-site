@@ -6,6 +6,13 @@
   <lastBuildDate>Fri, 25 Dec 2026 23:59:00 +0300</lastBuildDate>
   <description>Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта.</description>
   <item>
+    <title>Калькулятор НПД: налог, лимит 2,4 млн ₽ и чеки 54-ФЗ</title>
+    <link>https://kasper-vercel.vercel.app/npd/</link>
+    <pubDate>Sat, 26 Dec 2026 10:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/npd/</guid>
+    <description>Приложение для самозанятых: расчёт налога НПД 4 % и 6 %, контроль лимита 2,4 млн ₽, напоминания о сроках и чек 54-ФЗ в PDF и PNG для «Мой налог».</description>
+  </item>
+  <item>
     <title>Картограф — генератор инфографики для карточек WB и Ozon</title>
     <link>https://kasper-vercel.vercel.app/kartograf/</link>
     <pubDate>Fri, 25 Dec 2026 12:00:00 +0300</pubDate>

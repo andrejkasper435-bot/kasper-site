@@ -71,6 +71,13 @@
       .then(function (res) { return res.json(); });
   }
 
+  /* 5. Обходной путь: заявка на оплату без подключённого магазина ЮKassa.
+     Владелец видит её в списке ожидающих, подтверждает перевод и включает доступ. */
+  function requestManualPayment(planKey, email) {
+    if (!CONFIG.PLANS[planKey]) return Promise.reject(new Error("Неизвестный тариф: " + planKey));
+    return post("/pay/manual", { plan: planKey, email: email || "" });
+  }
+
   function status() {
     return fetch(CONFIG.ENDPOINT + "/health")
       .then(function (res) { return res.json(); })
@@ -101,6 +108,7 @@
     confirmReturn: confirmReturn,
     cancelSubscription: cancelSubscription,
     checkStatus: checkStatus,
+    requestManualPayment: requestManualPayment,
     status: status
   };
 })(window);
