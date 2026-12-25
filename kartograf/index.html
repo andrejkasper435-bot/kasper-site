@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Картограф — генератор инфографики для карточек WB и Ozon</title>
-<meta name="description" content="Картограф — PWA-генератор инфографики для карточек товаров Wildberries и Ozon: загрузите фото, выберите шаблон, введите заголовок и буллеты, экспортируйте PNG или PDF. Работает в браузере, данные никуда не уходят.">
+<meta name="description" content="Картограф — PWA-генератор инфографики для карточек товаров Wildberries и Ozon: загрузите фото, выберите шаблон, введите заголовок и буллеты, экспортируйте PNG или PDF. Тарифы: Базовый 990 ₽/мес, Максимальный 1 500 ₽/мес, Премиум 2 490 ₽/мес. Работает в браузере, данные никуда не уходят.">
 <link rel="canonical" href="https://kasper-vercel.vercel.app/kartograf/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/kartograf/manifest.json">
-<meta name="theme-color" content="#14161c">
+<meta name="theme-color" content="#0a0f1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Картограф — генератор инфографики для WB и Ozon">
-<meta property="og:description" content="Шаблоны инфографики, заголовок, буллеты и экспорт в PNG/PDF прямо в браузере. Тарифы: 990 ₽/мес и максимальный 1 500 ₽/мес.">
+<meta property="og:description" content="Шаблоны инфографики, заголовок, буллеты и экспорт в PNG/PDF прямо в браузере. Тарифы: 990 ₽, 1 500 ₽ и премиум 2 490 ₽/мес.">
 <meta property="og:url" content="https://kasper-vercel.vercel.app/kartograf/">
 <link rel="stylesheet" href="/kartograf/style.css">
 <script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-kartograf",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
@@ -24,9 +24,9 @@
   "operatingSystem": "Web, Android, iOS",
   "url": "https://kasper-vercel.vercel.app/kartograf/",
   "offers": [
-    {"@type": "Offer", "name": "Пробный тариф", "price": "0", "priceCurrency": "RUB"},
     {"@type": "Offer", "name": "Базовый тариф", "price": "990", "priceCurrency": "RUB"},
-    {"@type": "Offer", "name": "Максимальный тариф", "price": "1500", "priceCurrency": "RUB"}
+    {"@type": "Offer", "name": "Максимальный тариф", "price": "1500", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Премиум тариф", "price": "2490", "priceCurrency": "RUB"}
   ],
   "description": "Генератор инфографики для карточек товаров Wildberries и Ozon: загрузка фото, шаблоны, заголовок и буллеты, экспорт в PNG и PDF."
 }
@@ -49,9 +49,10 @@
 <main>
   <section class="hero wrap">
     <div>
+      <p class="eyebrow">Новогодняя версия · 2026</p>
       <h1>Инфографика для карточек WB и Ozon — за 2 минуты в браузере</h1>
       <p class="lead">Загрузите фото товара, выберите шаблон, впишите заголовок и буллеты — и скачайте готовый PNG или PDF. Фото не уходит на сервер: всё рисуется у вас в браузере.</p>
-      <p class="price">Пробный — 0 ₽/мес · Базовый — 990 ₽/мес · Максимальный — 1 500 ₽/мес</p>
+      <p class="price">Базовый — 990 ₽/мес · Максимальный — 1 500 ₽/мес · Премиум — 2 490 ₽/мес</p>
       <div class="hero-actions">
         <a class="cta" href="/kartograf/#app">Открыть редактор</a>
         <a class="cta-ghost" href="/kartograf/#pricing">Смотреть тарифы</a>
@@ -60,7 +61,7 @@
         <li><b>Полностью офлайн:</b> работает как PWA, можно установить на телефон и пользоваться без интернета</li>
         <li><b>Приватность:</b> фото и тексты хранятся только в вашем браузере (localStorage), на сервер не отправляются</li>
         <li><b>Экспорт:</b> PNG 900×1200 для WB/Ozon и печать в PDF</li>
-        <li><b>Без подписки:</b> пробный тариф — 3 карточки в неделю</li>
+        <li><b>Тарифы:</b> 990, 1 500 и 2 490 ₽/мес — оплата картой прямо в приложении</li>
       </ul>
     </div>
     <aside class="card-mini">
@@ -75,7 +76,7 @@
     <p class="section-sub">Всё считается на вашем устройстве. Ничего не загружается на сторонние сервисы.</p>
     <div class="app-grid">
       <div class="app-form">
-        <p class="plan-line"><span class="plan-badge" id="plan-badge">Пробный</span> <span class="muted" id="plan-usage"></span></p>
+        <p class="plan-line"><span class="plan-badge" id="plan-badge">Подписка не оформлена</span> <span class="muted" id="plan-usage"></span></p>
         <p class="muted" id="paid-note" hidden>Оплата подключена — экспорты без ограничений.</p>
 
         <label for="photo">Фото товара</label>
@@ -108,7 +109,7 @@
         <p class="muted" id="status" role="status" aria-live="polite"></p>
 
         <div class="batch-block" id="batch-block" hidden>
-          <label for="batch-list">Пакетная генерация (до 20 товаров). Формат строки: Заголовок | Подзаголовок | буллет1;буллет2</label>
+          <label for="batch-list" id="batch-label">Пакетная генерация. Формат строки: Заголовок | Подзаголовок | буллет1;буллет2</label>
           <textarea id="batch-list" rows="5" placeholder="Кроссовки мужские | Лёгкие, дышащие | Амортизация;Не скользит&#10;Кроссовки женские | Сезон: весна | Браслетки нет"></textarea>
           <button type="button" class="btn" id="batch-export">Сгенерировать PNG пачкой</button>
         </div>
@@ -135,17 +136,6 @@
     <p class="section-sub">Оплата картой прямо в приложении, без Google Play. Приём оплаты — ЮKassa (самозанятый, НПД, чек приходит в «Мой налог»). Отключить можно в любой момент, оплаченный период доработается.</p>
     <div class="cards">
       <article class="card">
-        <h3>Пробный</h3>
-        <p class="price">0 ₽</p>
-        <ul class="ticks">
-          <li>3 карточки в неделю</li>
-          <li>4 шаблона инфографики</li>
-          <li>Экспорт в PNG</li>
-          <li>Фото и тексты сохраняются в браузере</li>
-        </ul>
-        <button type="button" class="btn ghost" data-plan="Пробный — 0 ₽/мес">Попробовать</button>
-      </article>
-      <article class="card">
         <h3>Базовый</h3>
         <p class="price">990 ₽ / мес</p>
         <ul class="ticks">
@@ -156,17 +146,30 @@
         </ul>
         <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес" data-plan-key="basic">Оформить</button>
       </article>
-      <article class="card card-accent">
+      <article class="card">
         <h3>Максимальный</h3>
         <p class="price">1 500 ₽ / мес</p>
         <ul class="ticks">
           <li>Всё из базового</li>
           <li>Безлимит карточек и экспортов</li>
           <li>Экспорт в PNG и PDF</li>
-          <li>Пакетная генерация карточек (до 20 за раз)</li>
+          <li>Пакетная генерация карточек (до 10 за раз)</li>
           <li>Приоритетная поддержка в Telegram</li>
         </ul>
         <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес" data-plan-key="max">Оформить</button>
+      </article>
+      <article class="card card-accent">
+        <span class="ribbon">ТОП</span>
+        <h3>Премиум</h3>
+        <p class="price">2 490 ₽ / мес</p>
+        <ul class="ticks">
+          <li>Всё из максимального</li>
+          <li>Экспорт в PDF и PNG</li>
+          <li>Пакетная генерация карточек (до 20 за раз)</li>
+          <li>Все шаблоны инфографики</li>
+          <li>Приоритетная поддержка в Telegram</li>
+        </ul>
+        <button type="button" class="btn" data-plan="Премиум — 2 490 ₽/мес" data-plan-key="ultra">Оформить</button>
       </article>
     </div>
     <p class="muted">Оплата картой прямо в приложении, без Google Play; если модуль ещё не подключён, тариф активируется вручную по заявке. При 20 подписчиках это 30 000 ₽ в месяц.</p>
@@ -189,9 +192,9 @@
       <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="lead-plan">Тариф</label>
       <select id="lead-plan" name="plan">
-        <option value="Пробный — 0 ₽/мес">Пробный — 0 ₽/мес</option>
         <option value="Базовый — 990 ₽/мес">Базовый — 990 ₽/мес</option>
         <option value="Максимальный — 1 500 ₽/мес">Максимальный — 1 500 ₽/мес</option>
+        <option value="Премиум — 2 490 ₽/мес">Премиум — 2 490 ₽/мес</option>
       </select>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
       <button type="submit">Оплатить подписку</button>
@@ -209,9 +212,10 @@
     <h2>Частые вопросы</h2>
     <div class="faq">
       <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: Картограф работает в обычном браузере. Для Android есть отдельная сборка — <a href="/downloads/">скачать APK (21 КБ)</a>, приложение открывается в полноэкранном режиме. На телефоне его можно добавить на главный экран как приложение (PWA) — тогда он откроется без браузерной панели и сможет работать офлайн.</p></details>
+      <details><summary>Есть ли бесплатный тариф?</summary><p>Нет. Все тарифы платные: 990, 1 500 и 2 490 ₽/мес. Редактировать и смотреть предпросмотр можно без подписки, экспорт PNG и PDF открывается после оплаты выбранного тарифа.</p></details>
       <details><summary>Куда уходят мои фото и тексты?</summary><p>Никуда. Всё рисуется в браузере на вашем устройстве, настройки и фото хранятся в localStorage. На сервер уходят только заявки на подписку: имя, контакт и выбранный тариф.</p></details>
       <details><summary>Какой размер картинки?</summary><p>900×1200 пикселей — вертикальный формат, который подходит для карточек Wildberries и Ozon. Через «Экспорт в PDF» можно получить версию для печати.</p></details>
-      <details><summary>Что входит в подписку и чем отличаются тарифы?</summary><p>Пробный тариф бесплатный: 3 карточки в неделю и экспорт в PNG. «Базовый» за 990 ₽/мес — безлимит карточек и экспорт в PNG, все четыре шаблона. «Максимальный» за 1 500 ₽/мес — всё из базового плюс экспорт в PDF, пакетная генерация до 20 карточек за раз и приоритетная поддержка.</p></details>
+      <details><summary>Что входит в подписку и чем отличаются тарифы?</summary><p>Все три тарифа платные. «Базовый» за 990 ₽/мес — безлимит карточек, экспорт в PNG и все четыре шаблона. «Максимальный» за 1 500 ₽/мес — всё из базового плюс экспорт в PDF и пакетная генерация до 10 карточек за раз. «Премиум» за 2 490 ₽/мес — всё из максимального, пакетная генерация до 20 карточек, все шаблоны и приоритетная поддержка.</p></details>
       <details><summary>Как оплатить?</summary><p>Оплата картой прямо на этой странице: укажите почту в форме, выберите тариф и нажмите «Оплатить подписку» — откроется защищённая страница ЮKassa. Чек приходит в «Мой налог». Оплата идёт мимо Google Play, цены те же. Если оплата не открылась, оставьте заявку в форме — я вышлю ссылку вручную.</p></details>
       <details><summary>Это заменяет дизайнера?</summary><p>Нет. Картограф закрывает задачу «быстро сделать нормальный слайд под товар». Если нужна авторская инфографика под конкретную нишу, я делаю её вручную — от 4 900 ₽ за товар.</p></details>
       <details><summary>Как отменить подписку?</summary><p>Напишите в Telegram @Andrik4444 или на почту — отключу в текущем периоде, повторных списаний не будет.</p></details>

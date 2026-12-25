@@ -33,9 +33,9 @@
   /* Тарифы. Платный тариф включается только после заявки и подтверждения
      ключа доступа (см. /api/kartograf-payment и payment/config.js). */
   var PLANS = {
-    trial:  { id: "trial",  name: "Пробный",      price: 0,    cards: 3,  pdf: false, batch: false },
-    basic:  { id: "basic",  name: "Базовый",      price: 990,  cards: Infinity, pdf: false, batch: false },
-    max:    { id: "max",    name: "Максимальный", price: 1500, cards: Infinity, pdf: true,  batch: true }
+    basic: { id: "basic", name: "Базовый",      price: 990,  cards: Infinity, pdf: false, batch: false, batchLimit: 0,  templates: "4 шаблона" },
+    max:   { id: "max",   name: "Максимальный", price: 1500, cards: Infinity, pdf: true,  batch: true,  batchLimit: 10, templates: "4 шаблона" },
+    ultra: { id: "ultra", name: "Премиум",      price: 2490, cards: Infinity, pdf: true,  batch: true,  batchLimit: 20, templates: "все шаблоны" }
   };
 
   var state = {
@@ -45,7 +45,7 @@
     subtitle: "Короткое описание",
     bullets: "Первое преимущество\nВторое преимущество",
     badge: "",
-    plan: "trial"
+    plan: ""
   };
 
   var image = null;          // загруженное фото
@@ -54,7 +54,7 @@
   function $(id) { return document.getElementById(id); }
 
   function plan() {
-    return PLANS[state.plan] || PLANS.trial;
+    return PLANS[state.plan] || null;
   }
 
   function pal() {
@@ -141,6 +141,7 @@
 
   function limitReached() {
     var p = plan();
+    if (!p) return false;
     return isFinite(p.cards) && exportsUsed() >= p.cards;
   }
 
@@ -540,22 +541,26 @@
   function syncPlanUI() {
     var p = plan();
     var badge = $("plan-badge");
-    if (badge) badge.textContent = p.name + (p.price ? " · " + p.price + " ₽/мес" : " · бесплатно");
+    if (badge) badge.textContent = p ? (p.name + " · " + p.price + " ₽/мес") : "Подписка не оформлена";
     var used = $("plan-usage");
     if (used) {
-      used.textContent = isFinite(p.cards)
-        ? "Экспортов на этой неделе: " + exportsUsed() + " из " + p.cards
-        : "Экспорты без ограничений";
+      used.textContent = p
+        ? "Экспорты без ограничений · " + p.templates
+        : "Предпросмотр бесплатный, экспорт — после оплаты тарифа";
     }
     var pdfBtn = $("export-pdf");
     if (pdfBtn) {
-      pdfBtn.disabled = !p.pdf;
-      pdfBtn.title = p.pdf ? "" : "Экспорт в PDF доступен на тарифе «Максимальный» — оформите подписку";
+      pdfBtn.disabled = !(p && p.pdf);
+      pdfBtn.title = (p && p.pdf) ? "" : "Экспорт в PDF доступен на тарифе «Максимальный» и выше — оформите подписку";
     }
     var batch = $("batch-block");
-    if (batch) batch.hidden = !p.batch;
+    if (batch) batch.hidden = !(p && p.batch);
+    var batchLabel = $("batch-label");
+    if (batchLabel && p && p.batch) {
+      batchLabel.textContent = "Пакетная генерация (до " + p.batchLimit + " товаров за раз). Формат строки: Заголовок | Подзаголовок | буллет1;буллет2";
+    }
     var paid = $("paid-note");
-    if (paid) paid.hidden = (p.id === "trial");
+    if (paid) paid.hidden = !p;
   }
 
   function bindInputs() {
@@ -624,9 +629,13 @@
   function setStatus(text) { $("status").textContent = text; }
 
   function exportPNG() {
+    if (!plan()) {
+      setStatus("Экспорт доступен после оплаты подписки: Базовый — 990 ₽/мес, Максимальный — 1 500 ₽/мес, Премиум — 2 490 ₽/мес.");
+      goToLead(null);
+      return;
+    }
     if (limitReached()) {
-      setStatus("Пробный тариф: " + exportsUsed() + " из " + plan().cards +
-        " карточек на этой неделе. Оформите подписку, чтобы снимать ограничение.");
+      setStatus("Лимит экспортов на этой неделе исчерпан. Оформите подписку, чтобы снимать ограничение.");
       goToLead(plan().name);
       return;
     }
@@ -648,13 +657,18 @@
 
   /* Экспорт в PDF без всплывающих окон: печатаем из скрытого iframe. */
   function exportPDF() {
+    if (!plan()) {
+      setStatus("Экспорт в PDF — на тарифе «Максимальный» (1 500 ₽/мес) и «Премиум» (2 490 ₽/мес). Оформите подписку.");
+      goToLead("Максимальный — 1 500 ₽/мес");
+      return;
+    }
     if (!plan().pdf) {
-      setStatus("Экспорт в PDF доступен на тарифе «Базовый» и выше. Оформите подписку.");
-      goToLead("Базовый — 990 ₽/мес");
+      setStatus("Экспорт в PDF доступен на тарифе «Максимальный» и выше. Оформите подписку.");
+      goToLead("Максимальный — 1 500 ₽/мес");
       return;
     }
     if (limitReached()) {
-      setStatus("Пробный тариф исчерпан. Оформите подписку, чтобы снимать ограничение.");
+      setStatus("Лимит экспортов на этой неделе исчерпан. Оформите подписку, чтобы снимать ограничение.");
       goToLead(plan().name);
       return;
     }
@@ -693,10 +707,15 @@
   /* Пакетная генерация (тариф «Максимальный»): строки вида
      Заголовок | Подзаголовок | буллет1;буллет2 */
   function batchExport() {
+    if (!plan() || !plan().batch) {
+      setStatus("Пакетная генерация доступна на тарифе «Максимальный» (до 10 карточек) и «Премиум» (до 20 карточек).");
+      goToLead("Максимальный — 1 500 ₽/мес");
+      return;
+    }
     var raw = ($("batch-list").value || "").trim();
     if (!raw) { setStatus("Добавьте хотя бы одну строку с товаром."); return; }
     var rows = raw.split("\n").map(function (s) { return s.trim(); })
-      .filter(Boolean).slice(0, 20);
+      .filter(Boolean).slice(0, plan().batchLimit);
     if (!rows.length) { setStatus("Добавьте хотя бы одну строку с товаром."); return; }
     var saved = { title: state.title, subtitle: state.subtitle, bullets: state.bullets };
     var i = 0;
@@ -797,8 +816,9 @@
         return;
       }
       var email = ($("lead-email") ? $("lead-email").value.trim() : "");
-      var planKey = planSel.value.indexOf("Максимальный") === 0 ? "max"
-        : (planSel.value.indexOf("Базовый") === 0 ? "basic" : "");
+      var planKey = planSel.value.indexOf("Премиум") === 0 ? "ultra"
+        : (planSel.value.indexOf("Максимальный") === 0 ? "max"
+        : (planSel.value.indexOf("Базовый") === 0 ? "basic" : ""));
       /* Платный тариф: сначала пробуем оплату картой прямо в приложении. */
       if (planKey && email && window.KartografPayment) {
         st.textContent = "Готовим ссылку на оплату…";
@@ -815,7 +835,7 @@
     });
   }
 
-  /* Заявка в трекер (запасной путь и бесплатный тариф). */
+  /* Заявка в трекер (запасной путь, если онлайн-оплата ещё не подключена). */
   function sendLead(name, contact, email, planSel, st) {
       st.textContent = "Отправляем заявку…";
       var p = new URLSearchParams(location.search);
@@ -853,12 +873,12 @@
     try { email = localStorage.getItem("kartograf_email") || ""; } catch (e) {}
     if (!email || !window.KartografPayment || !window.KartografPayment.checkStatus) return;
     window.KartografPayment.checkStatus(email).then(function (data) {
-      if (data && data.active && data.plan && PLANS[data.plan] && data.plan !== "trial") {
+      if (data && data.active && data.plan && PLANS[data.plan]) {
         state.plan = data.plan;
         save(); syncUI();
         setStatus("Тариф «" + PLANS[data.plan].name + "» активен.");
       }
-    }).catch(function () { /* тихо: тариф остаётся пробным */ });
+    }).catch(function () { /* тихо: тариф не подтверждён */ });
   }
 
   /* Статус модуля оплаты в интерфейсе + подтверждение возврата после оплаты. */
