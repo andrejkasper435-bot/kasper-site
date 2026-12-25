@@ -796,6 +796,27 @@
         st.textContent = "Заполните имя, контакт и согласие на обработку данных.";
         return;
       }
+      var email = ($("lead-email") ? $("lead-email").value.trim() : "");
+      var planKey = planSel.value.indexOf("Максимальный") === 0 ? "max"
+        : (planSel.value.indexOf("Базовый") === 0 ? "basic" : "");
+      /* Платный тариф: сначала пробуем оплату картой прямо в приложении. */
+      if (planKey && email && window.KartografPayment) {
+        st.textContent = "Готовим ссылку на оплату…";
+        window.KartografPayment.createSubscriptionPayment(planKey, email).then(function (r) {
+          if (!r || !r.confirmation_url) throw new Error("no_url");
+          try { localStorage.setItem("kartograf_email", email); } catch (e) {}
+          window.location.href = r.confirmation_url;
+        }).catch(function () {
+          sendLead(name, contact, email, planSel, st);
+        });
+        return;
+      }
+      sendLead(name, contact, email, planSel, st);
+    });
+  }
+
+  /* Заявка в трекер (запасной путь и бесплатный тариф). */
+  function sendLead(name, contact, email, planSel, st) {
       st.textContent = "Отправляем заявку…";
       var p = new URLSearchParams(location.search);
       var body = new URLSearchParams();
@@ -808,6 +829,7 @@
       body.set("tariff", planSel.value);
       body.set("name", name);
       body.set("phone", contact);
+      if (email) body.set("email", email);
       body.set("consent", "1");
       fetch(TRACKER, {
         method: "POST",
@@ -823,35 +845,20 @@
         st.textContent = "Не удалось отправить заявку. Напишите в Telegram @Andrik4444 или " +
           "попробуйте ещё раз через минуту.";
       });
-    });
   }
 
-  /* Ключ доступа: ?access=КЛЮЧ — подтверждается на сервере (/api/kartograf-payment).
-     Пока сервер не настроен, тариф остаётся пробным. */
+  /* Активный тариф: подтверждается на сервере оплаты по почте покупателя. */
   function applyAccess() {
-    var p = new URLSearchParams(location.search);
-    var key = p.get("access");
-    if (!key) return;
-    if (!window.KartografPayment || !window.KartografPayment.isConfigured()) {
-      setStatus("Приём оплаты и проверка ключей ещё не подключены — работает пробный тариф.");
-      return;
-    }
-    setStatus("Проверяю ключ доступа…");
-    fetch(API + "?action=access&key=" + encodeURIComponent(key), { method: "GET" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (data && data.ok && data.plan && PLANS[data.plan]) {
-          state.plan = data.plan;
-          save(); syncUI();
-          setStatus("Тариф «" + PLANS[data.plan].name + "» активирован.");
-          if (window.history && history.replaceState) {
-            history.replaceState({}, "", location.pathname + location.hash);
-          }
-        } else {
-          setStatus("Ключ не принят — тариф остаётся пробным.");
-        }
-      })
-      .catch(function () { setStatus("Приём оплаты и проверка ключей ещё не подключены — работает пробный тариф."); });
+    var email = "";
+    try { email = localStorage.getItem("kartograf_email") || ""; } catch (e) {}
+    if (!email || !window.KartografPayment || !window.KartografPayment.checkStatus) return;
+    window.KartografPayment.checkStatus(email).then(function (data) {
+      if (data && data.active && data.plan && PLANS[data.plan] && data.plan !== "trial") {
+        state.plan = data.plan;
+        save(); syncUI();
+        setStatus("Тариф «" + PLANS[data.plan].name + "» активен.");
+      }
+    }).catch(function () { /* тихо: тариф остаётся пробным */ });
   }
 
   /* Статус модуля оплаты в интерфейсе + подтверждение возврата после оплаты. */
@@ -865,9 +872,16 @@
     var p = new URLSearchParams(location.search);
     if (p.get("pay") === "return" && mod && mod.isConfigured()) {
       var paymentId = p.get("payment_id");
+      var email = "";
+      try { email = localStorage.getItem("kartograf_email") || ""; } catch (e) {}
       if (paymentId) {
-        mod.confirmReturn(paymentId).then(function (r) {
-          setStatus(r && r.paid ? "Оплата получена, тариф включён." : "Платёж ещё обрабатывается.");
+        mod.confirmReturn(paymentId, email).then(function (r) {
+          if (r && r.status === "succeeded" && r.plan && PLANS[r.plan]) {
+            state.plan = r.plan; save(); syncUI();
+            setStatus("Оплата получена, тариф «" + PLANS[r.plan].name + "» включён.");
+          } else {
+            setStatus("Платёж ещё обрабатывается, статус уточню в Telegram.");
+          }
         }).catch(function () { setStatus("Платёж обрабатывается, статус уточню в Telegram."); });
       }
     }

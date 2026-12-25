@@ -154,7 +154,7 @@
           <li>Экспорт в PNG и PDF</li>
           <li>История шаблонов в браузере</li>
         </ul>
-        <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес">Оформить</button>
+        <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес" data-plan-key="basic">Оформить</button>
       </article>
       <article class="card card-accent">
         <h3>Максимальный</h3>
@@ -166,7 +166,7 @@
           <li>Экспорт в PNG и PDF</li>
           <li>Приоритетная поддержка в Telegram</li>
         </ul>
-        <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес">Оформить</button>
+        <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес" data-plan-key="max">Оформить</button>
       </article>
     </div>
     <p class="muted">Онлайн-оплата в приложении ещё не подключена: сейчас тариф активируется вручную по заявке. При 20 подписчиках это 19 800 ₽ в месяц.</p>
@@ -185,6 +185,8 @@
       <input id="lead-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
       <label for="lead-contact">Телефон или Telegram</label>
       <input id="lead-contact" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
+      <label for="lead-email">Почта для оплаты и чека</label>
+      <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="lead-plan">Тариф</label>
       <select id="lead-plan" name="plan">
         <option value="Пробный — 0 ₽/мес">Пробный — 0 ₽/мес</option>
