@@ -35,7 +35,7 @@
   var PLANS = {
     basic: { id: "basic", name: "Базовый",      price: 990,  cards: Infinity, pdf: false, batch: false, batchLimit: 0,  templates: "4 шаблона" },
     max:   { id: "max",   name: "Максимальный", price: 1500, cards: Infinity, pdf: true,  batch: true,  batchLimit: 10, templates: "4 шаблона" },
-    ultra: { id: "ultra", name: "Премиум",      price: 2490, cards: Infinity, pdf: true,  batch: true,  batchLimit: 20, templates: "все шаблоны" }
+    ultra: { id: "ultra", name: "Премиум",      price: 2200, cards: Infinity, pdf: true,  batch: true,  batchLimit: 20, templates: "все шаблоны" }
   };
 
   var state = {
@@ -630,7 +630,7 @@
 
   function exportPNG() {
     if (!plan()) {
-      setStatus("Экспорт доступен после оплаты подписки: Базовый — 990 ₽/мес, Максимальный — 1 500 ₽/мес, Премиум — 2 490 ₽/мес.");
+      setStatus("Экспорт доступен после оплаты подписки: Базовый — 990 ₽/мес, Максимальный — 1 500 ₽/мес, Премиум — 2 200 ₽/мес.");
       goToLead(null);
       return;
     }
@@ -658,7 +658,7 @@
   /* Экспорт в PDF без всплывающих окон: печатаем из скрытого iframe. */
   function exportPDF() {
     if (!plan()) {
-      setStatus("Экспорт в PDF — на тарифе «Максимальный» (1 500 ₽/мес) и «Премиум» (2 490 ₽/мес). Оформите подписку.");
+      setStatus("Экспорт в PDF — на тарифе «Максимальный» (1 500 ₽/мес) и «Премиум» (2 200 ₽/мес). Оформите подписку.");
       goToLead("Максимальный — 1 500 ₽/мес");
       return;
     }

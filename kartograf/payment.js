@@ -19,7 +19,7 @@
     PLANS: {
       basic: 990,
       max: 1500,
-      ultra: 2490
+      ultra: 2200
     },
     RECURRING_DAYS: 30
   };
