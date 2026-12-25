@@ -2,7 +2,7 @@
    Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются.
    HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
    статику — из кэша с обновлением в фоне. */
-var CACHE = "kartograf-v3";
+var CACHE = "kartograf-v4";
 var ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,10 @@ var ASSETS = [
   "./payment.js",
   "./style.css",
   "./manifest.json",
+  "./fonts/manrope-cyrillic.woff2",
+  "./fonts/manrope-latin.woff2",
+  "./fonts/unbounded-cyrillic.woff2",
+  "./fonts/unbounded-latin.woff2",
   "./img/tpl-vygoda.png",
   "./img/tpl-spec.png",
   "./img/tpl-skidka.png",
