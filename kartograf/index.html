@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#14161c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Картограф — генератор инфографики для WB и Ozon">
-<meta property="og:description" content="Шаблоны инфографики, заголовок, буллеты и экспорт в PNG/PDF прямо в браузере. Подписка 990 ₽/мес, про 2 490 ₽/мес.">
+<meta property="og:description" content="Шаблоны инфографики, заголовок, буллеты и экспорт в PNG/PDF прямо в браузере. Тарифы: 990 ₽/мес и максимальный 1 500 ₽/мес.">
 <meta property="og:url" content="https://kasper-vercel.vercel.app/kartograf/">
 <link rel="stylesheet" href="style.css">
 <script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-kartograf",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
@@ -24,18 +24,20 @@
   "operatingSystem": "Web, Android, iOS",
   "url": "https://kasper-vercel.vercel.app/kartograf/",
   "offers": [
+    {"@type": "Offer", "name": "Пробный тариф", "price": "0", "priceCurrency": "RUB"},
     {"@type": "Offer", "name": "Базовый тариф", "price": "990", "priceCurrency": "RUB"},
-    {"@type": "Offer", "name": "Про тариф", "price": "2490", "priceCurrency": "RUB"}
+    {"@type": "Offer", "name": "Максимальный тариф", "price": "1500", "priceCurrency": "RUB"}
   ],
   "description": "Генератор инфографики для карточек товаров Wildberries и Ozon: загрузка фото, шаблоны, заголовок и буллеты, экспорт в PNG и PDF."
 }
 </script>
 </head>
 <body>
+<a class="skip-link" href="#app">Перейти к редактору</a>
 <header class="top">
   <div class="wrap top-in">
     <span class="brand">Картограф</span>
-    <nav class="nav">
+    <nav class="nav" aria-label="Основная навигация">
       <a href="index.html#how">Как работает</a>
       <a href="index.html#pricing">Тарифы</a>
       <a href="index.html#faq">Вопросы</a>
@@ -49,7 +51,7 @@
     <div>
       <h1>Инфографика для карточек WB и Ozon — за 2 минуты в браузере</h1>
       <p class="lead">Загрузите фото товара, выберите шаблон, впишите заголовок и буллеты — и скачайте готовый PNG или PDF. Фото не уходит на сервер: всё рисуется у вас в браузере.</p>
-      <p class="price">Подписка: 990 ₽/мес · Про 2 490 ₽/мес</p>
+      <p class="price">Пробный — 0 ₽/мес · Базовый — 990 ₽/мес · Максимальный — 1 500 ₽/мес</p>
       <div class="hero-actions">
         <a class="cta" href="index.html#app">Открыть редактор</a>
         <a class="cta-ghost" href="index.html#pricing">Смотреть тарифы</a>
@@ -58,7 +60,7 @@
         <li><b>Полностью офлайн:</b> работает как PWA, можно установить на телефон и пользоваться без интернета</li>
         <li><b>Приватность:</b> фото и тексты хранятся только в вашем браузере (localStorage), на сервер не отправляются</li>
         <li><b>Экспорт:</b> PNG 900×1200 для WB/Ozon и печать в PDF</li>
-        <li><b>Без подписки:</b> бесплатный пробный тариф — 3 карточки в неделю</li>
+        <li><b>Без подписки:</b> пробный тариф — 3 карточки в неделю</li>
       </ul>
     </div>
     <aside class="card-mini">
@@ -73,12 +75,15 @@
     <p class="section-sub">Всё считается на вашем устройстве. Ничего не загружается на сторонние сервисы.</p>
     <div class="app-grid">
       <div class="app-form">
+        <p class="plan-line"><span class="plan-badge" id="plan-badge">Пробный</span> <span class="muted" id="plan-usage"></span></p>
+        <p class="muted" id="paid-note" hidden>Оплата подключена — экспорты без ограничений.</p>
+
         <label for="photo">Фото товара</label>
         <input id="photo" type="file" accept="image/*">
         <div class="row"><button type="button" class="btn ghost" id="photo-clear">Убрать фото</button></div>
 
         <label>Шаблон</label>
-        <div class="tpl-pick" id="tpl-pick"></div>
+        <div class="tpl-pick" id="tpl-pick" role="group" aria-label="Выбор шаблона инфографики"></div>
 
         <label for="title">Заголовок</label>
         <input id="title" type="text" maxlength="90" placeholder="Например: Кроссовки мужские, базовые, лето">
@@ -90,20 +95,26 @@
         <textarea id="bullets" rows="4" placeholder="Лёгкая амортизация&#10;Не скользит подошва&#10;Три цвета"></textarea>
 
         <label>Цветовая схема</label>
-        <div class="pal-pick" id="pal-pick"></div>
+        <div class="pal-pick" id="pal-pick" role="group" aria-label="Выбор цветовой схемы"></div>
 
         <label for="badge">Бейдж (необязательно)</label>
-        <input id="badge" type="text" maxlength="24" placeholder="−30 %, Хит, Новинка">
+        <input id="badge" type="text" maxlength="24" placeholder="например: −30 %">
 
         <div class="row btns">
           <button type="button" class="btn" id="export-png">Скачать PNG</button>
           <button type="button" class="btn ghost" id="export-pdf">Экспорт в PDF / печать</button>
           <button type="button" class="btn ghost" id="reset">Сбросить</button>
         </div>
-        <p class="muted" id="status"></p>
+        <p class="muted" id="status" role="status" aria-live="polite"></p>
+
+        <div class="batch-block" id="batch-block" hidden>
+          <label for="batch-list">Пакетная генерация (до 20 товаров). Формат строки: Заголовок | Подзаголовок | буллет1;буллет2</label>
+          <textarea id="batch-list" rows="5" placeholder="Кроссовки мужские | Лёгкие, дышащие | Амортизация;Не скользит&#10;Кроссовки женские | Сезон: весна | Браслетки нет"></textarea>
+          <button type="button" class="btn" id="batch-export">Сгенерировать PNG пачкой</button>
+        </div>
       </div>
       <div class="app-preview">
-        <canvas id="preview" width="900" height="1200" aria-label="Предпросмотр инфографики"></canvas>
+        <canvas id="preview" width="900" height="1200" role="img" aria-label="Предпросмотр инфографики 900 на 1200 пикселей"></canvas>
         <p class="muted">Предпросмотр 900×1200 — готовый размер для карточки WB/Ozon.</p>
       </div>
     </div>
@@ -113,16 +124,27 @@
     <h2>Как работает</h2>
     <div class="cards">
       <article class="card"><h3>1. Фото</h3><p>Загружаете снимок товара с телефона или компьютера. Он рисуется в шаблоне и остаётся в вашем браузере.</p></article>
-      <article class="card"><h3>2. Текст</h3><p>Заголовок, подзаголовок и до четырёх буллетов. Шрифт и размер подбираются под шаблон автоматически.</p></article>
+      <article class="card"><h3>2. Текст</h3><p>Заголовок, подзаголовок и до четырёх буллетов. Шрифт и размер подбираются под шаблон автоматически, текст не вылезает за края.</p></article>
       <article class="card"><h3>3. Цвет</h3><p>Четыре схемы: светлая, тёмная, зелёная (для товаров и ЗОЖ) и красная (для скидок).</p></article>
-      <article class="card"><h3>4. Экспорт</h3><p>PNG для загрузки в карточку или печать в PDF через системный диалог. Никаких ограничений по размеру.</p></article>
+      <article class="card"><h3>4. Экспорт</h3><p>PNG для загрузки в карточку или печать в PDF через системный диалог. Размер картинки — 900×1200.</p></article>
     </div>
   </section>
 
   <section id="pricing" class="wrap section">
     <h2>Тарифы</h2>
-    <p class="section-sub">Оплата — картой на сайте. Отключить можно в любой момент, оплаченный период доработается.</p>
+    <p class="section-sub">Оплата — картой, приём оплаты подключается владельцем проекта через ЮKassa. Отключить можно в любой момент, оплаченный период доработается.</p>
     <div class="cards">
+      <article class="card">
+        <h3>Пробный</h3>
+        <p class="price">0 ₽</p>
+        <ul class="ticks">
+          <li>3 карточки в неделю</li>
+          <li>4 шаблона инфографики</li>
+          <li>Экспорт в PNG</li>
+          <li>Фото и тексты сохраняются в браузере</li>
+        </ul>
+        <button type="button" class="btn ghost" data-plan="Пробный — 0 ₽/мес">Попробовать</button>
+      </article>
       <article class="card">
         <h3>Базовый</h3>
         <p class="price">990 ₽ / мес</p>
@@ -135,25 +157,26 @@
         <button type="button" class="btn" data-plan="Базовый — 990 ₽/мес">Оформить</button>
       </article>
       <article class="card card-accent">
-        <h3>Про</h3>
-        <p class="price">2 490 ₽ / мес</p>
+        <h3>Максимальный</h3>
+        <p class="price">1 500 ₽ / мес</p>
         <ul class="ticks">
           <li>Всё из базового</li>
-          <li>8 шаблонов + свои шрифты и цвета</li>
-          <li>Экспорт в PNG и PDF без ограничений</li>
-          <li>Пакетная генерация карточек</li>
+          <li>Безлимит карточек и экспортов</li>
+          <li>Пакетная генерация карточек (до 20 за раз)</li>
+          <li>Экспорт в PNG и PDF</li>
           <li>Приоритетная поддержка в Telegram</li>
         </ul>
-        <button type="button" class="btn" data-plan="Про — 2 490 ₽/мес">Оформить</button>
+        <button type="button" class="btn" data-plan="Максимальный — 1 500 ₽/мес">Оформить</button>
       </article>
     </div>
-    <p class="muted">При 20 подписчиках это 19 800 ₽ в месяц. Оплата подключается владельцем проекта через ЮKassa — в ближайшее время.</p>
+    <p class="muted">Онлайн-оплата в приложении ещё не подключена: сейчас тариф активируется вручную по заявке. При 20 подписчиках это 19 800 ₽ в месяц.</p>
   </section>
 
   <section id="lead" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
     <p class="section-sub">Оставьте контакт — пришлю ссылку на оплату и доступ к редактору. Оплата подключается ЮKassa (самозанятый, НПД, чек в «Мой налог»).</p>
-    <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post" target="_blank">
+    <p class="muted" id="pay-note" role="note">Приём оплаты онлайн пока не подключён — заявка ниже попадает в мою таблицу, я отвечаю в Telegram в течение 2 часов в рабочее время.</p>
+    <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-kartograf">
       <input type="hidden" name="sub1" value="kartograf">
       <input type="hidden" name="source" value="landing">
@@ -164,21 +187,30 @@
       <input id="lead-contact" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
       <label for="lead-plan">Тариф</label>
       <select id="lead-plan" name="plan">
+        <option value="Пробный — 0 ₽/мес">Пробный — 0 ₽/мес</option>
         <option value="Базовый — 990 ₽/мес">Базовый — 990 ₽/мес</option>
-        <option value="Про — 2 490 ₽/мес">Про — 2 490 ₽/мес</option>
+        <option value="Максимальный — 1 500 ₽/мес">Максимальный — 1 500 ₽/мес</option>
       </select>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
       <button type="submit">Оформить подписку</button>
-      <p class="muted" id="lead-status"></p>
+      <p class="muted" id="lead-status" role="status" aria-live="polite"></p>
     </form>
+  </section>
+
+  <section id="download" class="wrap section">
+    <h2>Установка на Android</h2>
+    <p class="section-sub">Отдельный установочный файл: 21 КБ, Android 7.0+. Фото и тексты по-прежнему остаются на устройстве.</p>
+    <p><a class="btn" href="/downloads/Kartograf-1.0.apk" download>Скачать Картограф APK</a> <a class="btn ghost" href="/downloads/">Как установить</a></p>
   </section>
 
   <section id="faq" class="wrap section">
     <h2>Частые вопросы</h2>
     <div class="faq">
-      <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Картограф работает в обычном браузере. На телефоне его можно добавить на главный экран как приложение (PWA) — тогда он откроется без браузерной панели и сможет работать офлайн.</p></details>
-      <details><summary>Куда уходят мои фото и тексты?</summary><p>Никуда. Всё рисуется в браузере на вашем устройстве, настройки хранятся в localStorage. На сервер уходят только заявки на подписку: имя, контакт и выбранный тариф.</p></details>
+      <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: Картограф работает в обычном браузере. Для Android есть отдельная сборка — <a href="/downloads/">скачать APK (21 КБ)</a>, приложение открывается в полноэкранном режиме. На телефоне его можно добавить на главный экран как приложение (PWA) — тогда он откроется без браузерной панели и сможет работать офлайн.</p></details>
+      <details><summary>Куда уходят мои фото и тексты?</summary><p>Никуда. Всё рисуется в браузере на вашем устройстве, настройки и фото хранятся в localStorage. На сервер уходят только заявки на подписку: имя, контакт и выбранный тариф.</p></details>
       <details><summary>Какой размер картинки?</summary><p>900×1200 пикселей — вертикальный формат, который подходит для карточек Wildberries и Ozon. Через «Экспорт в PDF» можно получить версию для печати.</p></details>
+      <details><summary>Что входит в подписку и чем отличаются тарифы?</summary><p>Пробный тариф бесплатный: 3 карточки в неделю и экспорт в PNG. «Базовый» за 990 ₽/мес — безлимит карточек и экспорт в PDF. «Максимальный» за 1 500 ₽/мес — всё из базового плюс пакетная генерация до 20 карточек за раз и приоритетная поддержка.</p></details>
+      <details><summary>Как оплатить?</summary><p>Онлайн-оплата картой в приложении пока не подключена. Оставьте заявку в форме выше — я пришлю ссылку на оплату и включу выбранный тариф. Чек приходит в «Мой налог».</p></details>
       <details><summary>Это заменяет дизайнера?</summary><p>Нет. Картограф закрывает задачу «быстро сделать нормальный слайд под товар». Если нужна авторская инфографика под конкретную нишу, я делаю её вручную — от 4 900 ₽ за товар.</p></details>
       <details><summary>Как отменить подписку?</summary><p>Напишите в Telegram @Andrik4444 или на почту — отключу в текущем периоде, повторных списаний не будет.</p></details>
     </div>
@@ -191,6 +223,7 @@
   </div>
 </footer>
 
+<script src="payment.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

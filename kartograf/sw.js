@@ -1,10 +1,11 @@
 /* Service worker Картографа: офлайн-режим для файлов приложения.
    Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются. */
-var CACHE = "kartograf-v1";
+var CACHE = "kartograf-v2";
 var ASSETS = [
   "./",
   "./index.html",
   "./app.js",
+  "./payment.js",
   "./style.css",
   "./manifest.json",
   "./img/tpl-vygoda.png",
@@ -18,7 +19,10 @@ var ASSETS = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS).catch(function () { /* часть файлов могла не загрузиться */ });
+      /* Кэшируем по одному: одна отсутствующая картинка не должна ломать установку */
+      return Promise.all(ASSETS.map(function (url) {
+        return cache.add(new Request(url, { cache: "reload" })).catch(function () { return null; });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -50,6 +54,7 @@ self.addEventListener("fetch", function (event) {
         }
         return res;
       }).catch(function () {
+        /* офлайн: отдаём кэш, а для навигации — сохранённую страницу */
         return cached || caches.match("./index.html");
       });
       return cached || network;
