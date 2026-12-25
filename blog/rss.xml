@@ -3,8 +3,15 @@
 <channel>
   <title>Каспер — блог о рекламе</title>
   <link>https://kasper-vercel.vercel.app/blog</link>
-  <lastBuildDate>Thu, 24 Dec 2026 23:59:27 +0300</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 23:59:00 +0300</lastBuildDate>
   <description>Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта.</description>
+  <item>
+    <title>Картограф — генератор инфографики для карточек WB и Ozon</title>
+    <link>https://kasper-vercel.vercel.app/kartograf/</link>
+    <pubDate>Fri, 25 Dec 2026 12:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/kartograf/</guid>
+    <description>Приложение в браузере: шаблоны инфографики, заголовок и буллеты, экспорт в PNG и PDF. Подписка 990 ₽/мес, про 2 490 ₽/мес.</description>
+  </item>
   <item>
     <title>Маржа на беспроводных наушниках: 203 ₽ с продажи и почему она хрупкая</title>
     <link>https://kasper-vercel.vercel.app/blog/reseyling-marga-na-naushnikov</link>
