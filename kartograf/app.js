@@ -851,6 +851,14 @@
       body.set("phone", contact);
       if (email) body.set("email", email);
       body.set("consent", "1");
+      /* Дублируем заявку на сервер оплаты: владелец видит её в списке ожидающих
+         и включает доступ вручную после оплаты (обходной путь без ключей ЮKassa). */
+      var planKey2 = planSel.value.indexOf("Премиум") === 0 ? "ultra"
+        : (planSel.value.indexOf("Максимальный") === 0 ? "max"
+        : (planSel.value.indexOf("Базовый") === 0 ? "basic" : "basic"));
+      if (email && window.KartografPayment && window.KartografPayment.requestManualPayment) {
+        try { window.KartografPayment.requestManualPayment(planKey2, email); } catch (e) {}
+      }
       fetch(TRACKER, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },

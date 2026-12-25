@@ -313,3 +313,9 @@ button[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
   .nav { font-size: 16px; gap: 14px; }
   .lead { font-size: 18px; }
 }
+
+.steps{counter-reset:step;list-style:none;padding:0;margin:18px 0 0}
+.steps li{counter-increment:step;position:relative;padding:0 0 14px 46px;font-size:17px;line-height:1.5}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#e6c065,#c9973f);color:#0a0f1f;font-weight:800;font-size:16px;
+  display:flex;align-items:center;justify-content:center}
