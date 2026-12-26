@@ -69,7 +69,7 @@
   function load() {
     try {
       var raw = localStorage.getItem(STORE);
-      if (!raw) return;
+      if (!raw) { ensureMonths(); return; }
       var data = JSON.parse(raw);
       if (Array.isArray(data.months)) state.months = data.months.slice(0, 12);
       if (Array.isArray(data.reminders)) state.reminders = data.reminders.slice(0, 100);
@@ -78,7 +78,15 @@
       if (data.fio) state.fio = data.fio;
       if (data.inn) state.inn = data.inn;
     } catch (e) {}
+    ensureMonths();
+  }
+  function ensureMonths() {
     while (state.months.length < 12) state.months.push({ fiz: "", legal: "" });
+    state.months = state.months.slice(0, 12);
+    for (var i = 0; i < state.months.length; i++) {
+      var m = state.months[i] || {};
+      state.months[i] = { fiz: m.fiz || "", legal: m.legal || "" };
+    }
   }
 
   /* ================= 7. Тёмная тема ================= */
@@ -185,6 +193,14 @@
     }).then(function (w) { ocrWorker = w; return w; });
   }
 
+  /* Проверка контрольной суммы ИНН (12 знаков, физлицо/ИП) */
+  function innOk(d) {
+    if (!/^\d{12}$/.test(d)) return false;
+    var w = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8], sum = 0;
+    for (var i = 0; i < 10; i++) sum += +d[i] * w[i];
+    return (sum % 11) % 10 === +d[10];
+  }
+
   /* Разбор распознанного текста: ИНН, дата, сумма, услуга, номер чека. */
   function parseReceiptText(text) {
     var out = { inn: "", date: "", sum: NaN, service: "", num: "", raw: text };
@@ -192,9 +208,21 @@
     var norm = text.replace(/ /g, " ");
     var lines = norm.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
 
-    /* ИНН — 12 цифр подряд */
-    var innM = norm.match(/\b(\d{12})\b/);
-    if (innM) out.inn = innM[1];
+    /* ИНН — 12 цифр: ищем строку со словом «ИНН», проверяем контрольную сумму */
+    var cands = [];
+    var re = /(?:^|[^\w])(?:ИНН|ИНН\/КПП|ФН)[^0-9]{0,8}(\d{11,14})/gim;
+    var mm2;
+    while ((mm2 = re.exec(norm)) !== null) cands.push(mm2[1]);
+    var bare = norm.match(/\d{12,14}/g);
+    if (bare) cands = cands.concat(bare);
+    var valid = null, first = null;
+    for (var ci = 0; ci < cands.length; ci++) {
+      var cand12 = cands[ci].replace(/\D/g, "").slice(0, 12);
+      if (cand12.length !== 12) continue;
+      if (!first) first = cand12;
+      if (innOk(cand12)) { valid = cand12; break; }
+    }
+    out.inn = valid || first || "";
 
     /* дата: dd.mm.yyyy или yyyy-mm-dd */
     var dM = norm.match(/\b(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})\b/);
@@ -228,12 +256,12 @@
     if (nM) out.num = nM[1];
 
     /* услуга: строка после слов «услуга/товар/наименование/работы» или самая длинная строка */
-    var keywords = /услуг|товар|наименован|работ|заказ|оплата за|предмет/i;
+    var kwRe = /услуг[аи]?|товар[аы]?|наименовани\w*|работ[аы]?|заказ\w*|оплата за|предмет\w*|услуги/i;
     for (var i = 0; i < lines.length; i++) {
-      if (keywords.test(lines[i])) {
-        var cand = lines[i].replace(keywords, "").replace(/^[:\-–—,.\s]+/, "").trim();
-        if (cand.length >= 3 && cand.length <= 90 && !/^[\d\s.,₽]+$/.test(cand)) { out.service = cand; break; }
-      }
+      if (!kwRe.test(lines[i])) continue;
+      var cand = lines[i].replace(/^[\s\S]*?(?:услуг[аи]?|товар[аы]?|наименовани\w*|работ[аы]?|заказ\w*|оплата за|предмет\w*)/i, "");
+      cand = cand.replace(/^[:\-–—,.\s]+/, "").replace(/\s{2,}/g, " ").trim();
+      if (cand.length >= 3 && cand.length <= 90 && !/^[\d\s.,₽]+$/.test(cand)) { out.service = cand; break; }
     }
     if (!out.service) {
       var best = "";
@@ -291,7 +319,7 @@
           out.innerHTML =
             '<p class="out-sub">Что удалось распознать</p>' +
             '<ul class="res-list">' +
-            row("ИНН", parsed.inn || "не найден") +
+            row("ИНН", parsed.inn ? (innOk(parsed.inn) ? parsed.inn : parsed.inn + " (сверьте цифры)") : "не найден") +
             row("Дата", parsed.date ? dateFromIso(parsed.date) : "не найдена") +
             row("Сумма", isFinite(parsed.sum) ? money(parsed.sum) : "не найдена") +
             row("Услуга", parsed.service || "не найдена") +
@@ -315,8 +343,10 @@
         if (parsed.date) bits.push("дата");
         if (isFinite(parsed.sum)) bits.push("сумма");
         if (parsed.service) bits.push("услуга");
+        var warnInn = parsed.inn && !innOk(parsed.inn);
         setStatus(bits.length
           ? "Распознано: " + bits.join(", ") + ". Проверьте поля и нажмите «Заполнить форму чека»."
+              + (warnInn ? " ИНН распознан с ошибкой — сверьте цифры вручную." : "")
           : "Текст распознан, но реквизиты не найдены. Заполните поля вручную или попробуйте чёткое фото.");
       }).catch(function (err) {
         setStatus("Не удалось распознать: " + (err && err.message ? err.message : "ошибка") +
