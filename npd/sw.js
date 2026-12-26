@@ -2,11 +2,12 @@
    Область действия ограничена /npd/, остальные страницы сайта не затрагиваются.
    HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
    статику — из кэша с обновлением в фоне. */
-var CACHE = "npd-v2";
+var CACHE = "npd-v3";
 var ASSETS = [
   "./",
   "./index.html",
   "./app.js",
+  "./modern.js",
   "./style.css",
   "./manifest.json",
   "./fonts/manrope-cyrillic.woff2",
