@@ -223,7 +223,13 @@
   function drawLines(c, lines, x, y, lh, align, label) {
     c.textAlign = align || "left";
     lines.forEach(function (ln, i) { c.fillText(ln, x, y + i * lh); });
-    if (label) pushBox(label, x, y - lh * 0.78, W, lines.length * lh, DIAG.fonts[label] || 0);
+    if (label) {
+      /* ширина блока — реальная ширина наибольшей строки, а не вся ширина карточки */
+      var bw = 0;
+      lines.forEach(function (ln) { bw = Math.max(bw, c.measureText(ln).width); });
+      var bx = (align === "center") ? x - bw / 2 : (align === "right" ? x - bw : x);
+      pushBox(label, bx, y - lh * 0.78, bw, lines.length * lh, DIAG.fonts[label] || 0);
+    }
     return y + lines.length * lh;
   }
 

@@ -590,7 +590,7 @@
     var count = pages.length;
     /* 1 каталог, 2 страницы, затем по 3 объекта на страницу */
     var pageIds = [];
-    for (var i = 0; i < count; i++) pageIds.push(3 + i * 3);
+    for (var i = 0; i < count; i++) pageIds.push(5 + i * 3);
 
     startObj(1);
     push(enc.encode("<< /Type /Catalog /Pages 2 0 R >>\n"));
@@ -625,7 +625,7 @@
     });
 
     var xrefPos = length;
-    var total = 3 + count * 3;
+    var total = 3 + count * 3 - 1;
     var head = "xref\n0 " + (total + 1) + "\n0000000000 65535 f \n";
     push(enc.encode(head));
     for (var n = 1; n <= total; n++) {
