@@ -90,7 +90,7 @@
     if (!isFinite(pf) || pf < 0) pf = 0;
     if (!isFinite(pl) || pl < 0) pl = 0;
 
-    var cur = taxOf(rf, rl);
+    var cur = taxOf(pf + rf, pl + rl);
     var prior = taxOf(pf, pl);
     var tax = cur.tax - prior.tax;
     var total = rf + rl;
