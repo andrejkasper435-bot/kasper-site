@@ -759,6 +759,19 @@
     var em = $("pay-email"); if (em && state.email) em.value = state.email;
     var kl = $("key-license"); if (kl && state.license) kl.value = state.license;
     var ke = $("key-email"); if (ke && state.email) ke.value = state.email;
+    // Демо-режим: /video/?demo=1 — сразу подставляет пример фото товара.
+    try {
+      if (/[?&]demo=1/.test(location.search)) {
+        var demo = new Image();
+        demo.onload = function () {
+          img = demo;
+          drawPreviewFrame();
+          setStatus("Демо-фото загружено. Загрузите своё фото или нажмите «Собрать MP4».", "ok");
+        };
+        demo.onerror = function () {};
+        demo.src = "img/demo-product.jpg";
+      }
+    } catch (e) {}
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

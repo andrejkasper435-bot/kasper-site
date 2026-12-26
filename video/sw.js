@@ -12,6 +12,7 @@ var ASSETS = [
   "./fonts/manrope-latin.woff2",
   "./fonts/unbounded-cyrillic.woff2",
   "./fonts/unbounded-latin.woff2",
+  "./img/demo-product.jpg",
   "./img/icon-192.png",
   "./img/icon-512.png",
   "./img/icon-maskable-512.png",
