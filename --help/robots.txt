@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kasper-vercel.vercel.app/sitemap.xml

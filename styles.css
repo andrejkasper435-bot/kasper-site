@@ -243,3 +243,22 @@ main.wrap ul{padding-left:22px}
 .svc-page .demo-placeholder{background:#1c1a16;border:1px dashed #4a443a;border-radius:16px;padding:34px 22px;text-align:center}
 .svc-page .demo-placeholder b{color:#fff;font-size:20px;display:block;margin-bottom:8px}
 .svc-page .demo-placeholder p{margin:0;color:#a89f92}
+
+/* --- Блок «Напишите в Telegram @Andrik4444» --- */
+.tgc{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#eaf3ef;border:1px solid #cfe1d8;border-left:4px solid var(--accent);border-radius:var(--radius);padding:18px 22px;margin:28px 0}
+.tgc-text{display:flex;flex-direction:column;gap:4px;min-width:min(100%,320px)}
+.tgc-text b{font-size:19px;color:#2f5d50}
+.tgc-text span{color:#3b433e;font-size:15px}
+.tgc-btn{display:inline-block;background:#229ED9;color:#fff;padding:13px 24px;border-radius:var(--radius);font-weight:600;text-decoration:none;font-size:16px;white-space:nowrap}
+.tgc-btn:hover{background:#1b86bb}
+.tg-inline{margin:14px 0 0;font-size:15px}
+.tg-inline a{color:#1d7fb0;font-weight:600;text-decoration:none}
+.tg-inline a:hover{text-decoration:underline}
+
+/* --- Галерея слайдов карточки товара --- */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:26px}
+.shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.shots img{width:100%;height:auto;display:block;border-radius:8px;background:#f2f0ea}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.shot-single{max-width:340px}
+.shot-single img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
