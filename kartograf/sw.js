@@ -1,12 +1,13 @@
 /* Service worker Картографа: офлайн-режим для файлов приложения.
    Область действия ограничена /kartograf/, остальные страницы сайта не затрагиваются.
-   HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
-   статику — из кэша с обновлением в фоне. */
-var CACHE = "kartograf-v6";
+   HTML, JS и CSS отдаём сначала из сети (иначе пользователь видит устаревшие
+   тарифы или старые скрипты), остальную статику — из кэша с обновлением в фоне. */
+var CACHE = "kartograf-v7";
 var ASSETS = [
   "./",
   "./index.html",
   "./app.js",
+  "./ai.js",
   "./payment.js",
   "./style.css",
   "./manifest.json",
@@ -48,6 +49,11 @@ function isDocument(req) {
     (req.headers.get("accept") || "").indexOf("text/html") !== -1;
 }
 
+/* Скрипты и стили: сеть вперёд, кэш — только офлайн-фолбэк */
+function isCode(req) {
+  return /\.(?:js|css)$/.test(new URL(req.url).pathname);
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
@@ -56,8 +62,8 @@ self.addEventListener("fetch", function (event) {
   var scope = new URL("./", self.location.href).pathname;
   if (url.pathname.indexOf(scope) !== 0) return;
 
-  /* Страница: сеть вперёд, кэш — только офлайн-фолбэк */
-  if (isDocument(req)) {
+  /* Страница и код: сеть вперёд, кэш — офлайн-фолбэк */
+  if (isDocument(req) || isCode(req)) {
     event.respondWith(
       fetch(req).then(function (res) {
         if (res && res.status === 200 && res.type === "basic") {
@@ -67,14 +73,16 @@ self.addEventListener("fetch", function (event) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (cached) {
-          return cached || caches.match("./index.html");
+          if (cached) return cached;
+          if (isDocument(req)) return caches.match("./index.html");
+          return Response.error();
         });
       })
     );
     return;
   }
 
-  /* Статика: кэш вперёд, обновление в фоне */
+  /* Остальная статика: кэш вперёд, обновление в фоне */
   event.respondWith(
     caches.match(req).then(function (cached) {
       var network = fetch(req).then(function (res) {

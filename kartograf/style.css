@@ -332,3 +332,93 @@ button[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
 .keyform label { display: block; font-weight: 700; font-size: 18px; margin: 18px 0 8px; color: var(--gold-soft); }
 .keyform input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-soft); background: #eceff3; color: #14161c; font-size: 17px; }
 .out-sub { font-size: 22px; }
+
+/* ---------- умные функции: блоки интерфейса ---------- */
+.ai-block {
+  margin-top: 22px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 18px;
+}
+.ai-block label { display: block; font-weight: 700; font-size: 17px; margin: 16px 0 8px; color: var(--gold-soft); }
+.ai-block select, .ai-block input[type=range] { width: 100%; }
+.ai-block select {
+  padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 12px;
+  font: inherit; font-size: 17px; background: rgba(255,255,255,.05); color: var(--ink);
+}
+.ai-block input[type=range] { accent-color: var(--gold); }
+.ai-tpl-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ai-tpl-btn { padding: 10px 16px; font-size: 16px; }
+.ai-reason { margin-top: 12px; }
+.ai-reason-head { font-weight: 800; color: var(--gold-soft); margin: 0 0 6px; font-size: 17px; }
+.ai-reason-item { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
+.ai-checks { margin-top: 12px; }
+.ai-checks p { margin: 0 0 8px; font-size: 16px; }
+.ai-ok { color: #7fd6a8; }
+.ai-warn { color: #ffb4a8; }
+.ai-note { color: var(--muted); }
+.theme-btn { padding: 9px 16px; font-size: 15px; border-radius: 10px; }
+
+/* ---------- светлая тема ---------- */
+html[data-theme="light"] {
+  --bg: #f4f6fb;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --card-2: #f7f9fd;
+  --ink: #12172a;
+  --muted: #4d5872;
+  --gold: #b6862c;
+  --gold-soft: #8a6316;
+  --red: #c9362b;
+  --green: #2f6b52;
+  --line: rgba(184, 134, 44, .38);
+  --line-soft: rgba(18, 23, 42, .12);
+}
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(201, 54, 43, .10), transparent 62%),
+    radial-gradient(1000px 620px at 88% 4%, rgba(184, 134, 44, .12), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(47, 107, 82, .10), transparent 62%);
+}
+html[data-theme="light"] body::before { opacity: .12; }
+html[data-theme="light"] .top { background: rgba(255, 255, 255, .92); }
+html[data-theme="light"] .brand { color: var(--gold-soft); }
+html[data-theme="light"] .nav a { color: var(--muted); }
+html[data-theme="light"] .section h2,
+html[data-theme="light"] .faq summary { color: #12172a; }
+html[data-theme="light"] .hero .eyebrow { color: #8f2119; }
+html[data-theme="light"] .facts li,
+html[data-theme="light"] .ticks li { color: #2b3348; }
+html[data-theme="light"] .card,
+html[data-theme="light"] .card-mini,
+html[data-theme="light"] .app-form,
+html[data-theme="light"] .app-preview,
+html[data-theme="light"] .leadsec {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
+  box-shadow: 0 14px 34px rgba(18, 23, 42, .10);
+}
+html[data-theme="light"] .app-form input[type=text],
+html[data-theme="light"] .app-form textarea,
+html[data-theme="light"] .app-form select,
+html[data-theme="light"] .ai-block select,
+html[data-theme="light"] .lead-form input,
+html[data-theme="light"] .lead-form select {
+  background: #ffffff;
+  color: #12172a;
+  border-color: rgba(18, 23, 42, .16);
+}
+html[data-theme="light"] .keyform input { background: #ffffff; color: #12172a; }
+html[data-theme="light"] .app-form label,
+html[data-theme="light"] .ai-block label,
+html[data-theme="light"] .lead-form label { color: var(--gold-soft); }
+html[data-theme="light"] .app-preview canvas { background: #eceff3; }
+html[data-theme="light"] .btn.ghost,
+html[data-theme="light"] .cta-ghost { color: var(--gold-soft); }
+html[data-theme="light"] .btn.ghost:hover { color: #12172a; }
+html[data-theme="light"] .faq details { background: rgba(255, 255, 255, .75); }
+html[data-theme="light"] .tpl-btn,
+html[data-theme="light"] .pal-btn { background: rgba(18, 23, 42, .04); }
+html[data-theme="light"] .plan-badge { background: rgba(184, 134, 44, .12); }
+html[data-theme="light"] .ai-ok { color: #1f7a4d; }
+html[data-theme="light"] .ai-warn { color: #b03024; }
+html[data-theme="light"] .card-accent .price,
+html[data-theme="light"] .card .price { color: var(--gold-soft); }
