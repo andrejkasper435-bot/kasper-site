@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Каспер — блог о рекламе</title>
+  <link>https://kasper-vercel.vercel.app/blog</link>
+  <lastBuildDate>Fri, 25 Dec 2026 23:59:00 +0300</lastBuildDate>
+  <description>Практические статьи о Яндекс Директе, лендингах, заявках и индексации сайта.</description>
+  <item>
+    <title>Калькулятор НПД: налог, лимит 2,4 млн ₽ и чеки 54-ФЗ</title>
+    <link>https://kasper-vercel.vercel.app/npd/</link>
+    <pubDate>Sat, 26 Dec 2026 10:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/npd/</guid>
+    <description>Приложение для самозанятых: расчёт налога НПД 4 % и 6 %, контроль лимита 2,4 млн ₽, напоминания о сроках и чек 54-ФЗ в PDF и PNG для «Мой налог».</description>
+  </item>
+  <item>
+    <title>Карточка в Telegram — Mini App для селлеров WB и Ozon</title>
+    <link>https://kasper-vercel.vercel.app/tgmini/</link>
+    <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/tgmini/</guid>
+    <description>Telegram Mini App: генератор инфографики для карточек Wildberries и Ozon прямо в мессенджере. Шаблоны, экспорт PNG 900×1200 и PDF. Тарифы: 299 ₽/мес (10 карточек) и 699 ₽/мес (40 карточек).</description>
+  </item>
+  <item>
+    <title>Картограф — генератор инфографики для карточек WB и Ozon</title>
+    <link>https://kasper-vercel.vercel.app/kartograf/</link>
+    <pubDate>Fri, 25 Dec 2026 12:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/kartograf/</guid>
+    <description>Приложение в браузере: шаблоны инфографики, заголовок и буллеты, экспорт в PNG и PDF. Подписка: Базовый 990 ₽/мес, Максимальный 1 500 ₽/мес, Премиум 2 200 ₽/мес.</description>
+  </item>
+  <item>
+    <title>Маржа на беспроводных наушниках: 203 ₽ с продажи и почему она хрупкая</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-marga-na-naushnikov</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-marga-na-naushnikov</guid>
+    <description>Разбор юнит-экономики ниши беспроводных наушников до 2 000 ₽ на Ozon и Wildberries: прибыль 203 ₽ с продажи, маржа 10,2% и три сценария.</description>
+  </item>
+  <item>
+    <title>Точка безубыточности 1 588 ₽: как посчитать и не уйти в минус</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-tochka-bezubytocnosti</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-tochka-bezubytocnosti</guid>
+    <description>Как посчитать минимальную цену продажи на маркетплейсе на примере наушников: комиссия, логистика с возвратом, хранение, ДРР и налог.</description>
+  </item>
+  <item>
+    <title>Комиссии Ozon и Wildberries: 47% против 25,5%</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-komissii-ozon-wb</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-komissii-ozon-wb</guid>
+    <description>Действующие ставки комиссии Ozon и Wildberries в 2026 году и что они означают для маржи ресейлера в нише электроники.</description>
+  </item>
+  <item>
+    <title>7 ошибок новичка в ресейлинге на маркетплейсах</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-oshibki-novichkov</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-oshibki-novichkov</guid>
+    <description>Ошибки, которые съедают маржу новичка: неверная логистика, ДРР по умолчанию, закупка дороже нужного, брак, хранение и остатки.</description>
+  </item>
+  <item>
+    <title>Как посчитать ДРР до старта продаж и не слить бюджет</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-drr-do-starta</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-drr-do-starta</guid>
+    <description>Формула ДРР, допустимый ДРР по марже и три сценария: базовый, пессимистичный и оптимистичный на примере ниши наушников.</description>
+  </item>
+  <item>
+    <title>Выкуп, возвраты и обратная логистика: цена одного процента</title>
+    <link>https://kasper-vercel.vercel.app/blog/reseyling-vykup-i-vozvraty</link>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reseyling-vykup-i-vozvraty</guid>
+    <description>Почему процент выкупа важнее цены в карточке: формула логистики на продажу и разбор трёх сценариев прибыли.</description>
+  </item>
+  <item>
+    <title>Чем аудит рекламы отличается от настройки: что вы получаете на самом деле</title>
+    <link>https://kasper-vercel.vercel.app/blog/chem-audit-otlichaetsya-ot-nastroiki</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/chem-audit-otlichaetsya-ot-nastroiki</guid>
+    <description>Аудит и настройка — разные работы с разным результатом: аудит находит разрывы в рекламном потоке, настройка собирает кампании. Разбираем, что входит в каждую и как отличить одно от другого.</description>
+  </item>
+  <item>
+    <title>Заявка с сайта: почему их приходит мало и что с этим делать</title>
+    <link>https://kasper-vercel.vercel.app/blog/zayavka-s-sayta-pochemu-ih-malo</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/zayavka-s-sayta-pochemu-ih-malo</guid>
+    <description>Сайт есть, реклама идёт, а заявок почти нет: разбираем, что происходит между кликом, страницей и формой — и что проверить в первую очередь.</description>
+  </item>
+  <item>
+    <title>Реклама с нуля: с чего начать, чтобы не слить бюджет в первый месяц</title>
+    <link>https://kasper-vercel.vercel.app/blog/reklama-s-nulya-s-chego-nachat</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/reklama-s-nulya-s-chego-nachat</guid>
+    <description>Первый месяц рекламы — самый дорогой способ разобраться, что работает: описать предложение, посчитать стоимость заявки, выбрать один канал и собрать посадочную страницу до запуска.</description>
+  </item>
+  <item>
+    <title>Как открыть расчётный счёт для ИП онлайн: 7 шагов, которые экономят время</title>
+    <link>https://kasper-vercel.vercel.app/blog/otkryt-rschet-dlya-ip-onlayn</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/otkryt-rschet-dlya-ip-onlayn</guid>
+    <description>Счёт для бизнеса кажется делом на полчаса, но почти все отказы приходятся из-за расхождения данных в заявке и документах: 7 шагов, тарифы, документы и проверка входящих платежей.</description>
+  </item>
+  <item>
+    <title>Онлайн-займы без визита в офис: как оформить заём за 10 минут и не переплатить</title>
+    <link>https://kasper-vercel.vercel.app/blog/onlayn-zaymy-bez-vizita-v-ofis</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/onlayn-zaymy-bez-vizita-v-ofis</guid>
+    <description>Онлайн-займы оформляют за 10 минут, но переплата зависит от суммы, срока и полной стоимости кредита: как сравнивать предложения и считать реальный процент, а не рекламный ноль процентов.</description>
+  </item>
+  <item>
+    <title>Как выбрать онлайн-курс по Data Science и не потратить деньги впустую: 5 критериев</title>
+    <link>https://kasper-vercel.vercel.app/blog/vybrat-kurs-po-data-science</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/vybrat-kurs-po-data-science</guid>
+    <description>Пять критериев проверки онлайн-курса по Data Science: практика, наставник, проекты, обратная связь и соответствие вашей цели — иначе деньги уйдут на красивые лекции.</description>
+  </item>
+  <item>
+    <title>Кредитная карта с оплатой частями: как выбрать карту с отсрочкой платежа и без переплат</title>
+    <link>https://kasper-vercel.vercel.app/blog/kreditnaya-karta-s-otkatom-platezhey</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kreditnaya-karta-s-otkatom-platezhey</guid>
+    <description>Льготный период, полная стоимость кредита, стоимость обслуживания и комиссии за операции: как выбрать карту с рассрочкой так, чтобы ноль процентов действительно оставался нулём.</description>
+  </item>
+  <item>
+    <title>Канал «Финобзоры»: разборы по расчётным счетам, эквайрингу и окупаемости рекламы</title>
+    <link>https://kasper-vercel.vercel.app/blog/kanal-finobzory</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kanal-finobzory</guid>
+    <description>Разборы по расчётным счетам, эквайрингу и окупаемости рекламы: как считать деньги в кабинете и как связать расходы с заявками и заказами.</description>
+  </item>
+  <item>
+    <title>20 ошибок в рекламе: чек-лист, который показывает, где уходят заявки</title>
+    <link>https://kasper-vercel.vercel.app/blog/20-oshibok-v-reklame-chek-list</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/20-oshibok-v-reklame-chek-list</guid>
+    <description>20 конкретных ошибок в объявлениях, посадочной странице и аналитике — каждая стоит денег прямо сейчас. Проверьте лендинг или профиль за 15 минут.</description>
+  </item>
+  <item>
+    <title>Лендинг под ключ: тексты, дизайн, форма заявки и трекер — что входит и сколько стоит</title>
+    <link>https://kasper-vercel.vercel.app/blog/lending-pod-klyuch</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/lending-pod-klyuch</guid>
+    <description>Что входит в лендинг под ключ: тексты, дизайн, форма заявки, трекер и проверка на телефоне, из чего складывается цена и срок.</description>
+  </item>
+  <item>
+    <title>20 ошибок в воронке: почему клики есть, а заявок нет</title>
+    <link>https://kasper-vercel.vercel.app/blog/20-oshibok-v-voronke</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/20-oshibok-v-voronke</guid>
+    <description>Клики есть, а заявок нет: 20 разрывов между рекламой, страницей и формой — от неясного оффера до недоступной кнопки.</description>
+  </item>
+  <item>
+    <title>Что должно быть на лендинге, чтобы он продавал, а не просто висел в интернете</title>
+    <link>https://kasper-vercel.vercel.app/blog/chto-dolzhno-byt-na-lendinge</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/chto-dolzhno-byt-na-lendinge</guid>
+    <description>Проверка лендинга по пунктам: первый экран, выгода, доказательства, форма, стоимость и сроки — что обязательно должно быть на странице до запуска рекламы.</description>
+  </item>
+  <item>
+    <title>Юнит-экономика рекламы: 4 числа, которые решают, окупается ли она вообще</title>
+    <link>https://kasper-vercel.vercel.app/blog/unit-ekonomika-reklamy</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/unit-ekonomika-reklamy</guid>
+    <description>Четыре числа — маржа, допустимая стоимость заявки, конверсия и срок окупаемости — по которым считается, работает реклама или сливает бюджет.</description>
+  </item>
+  <item>
+    <title>Ведение рекламы: что входит в ежемесячную работу и как проверить, что её вообще делают</title>
+    <link>https://kasper-vercel.vercel.app/blog/vedenie-reklamy-chto-vhodit</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/vedenie-reklamy-chto-vhodit</guid>
+    <description>Из чего складывается ведение рекламы каждый месяц: кабинет, объявления, поисковые запросы, отчётность и восемь вопросов, которые стоит задать подрядчику.</description>
+  </item>
+  <item>
+    <title>Как читать отчёт Яндекс Директ и не обманываться красивыми цифрами</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-chitat-otchet-yandex-direct</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-chitat-otchet-yandex-direct</guid>
+    <description>Клики, расход, цели и микроконверсии: как читать отчёт Яндекс Директ так, чтобы видеть реальную окупаемость, а не красивые графики.</description>
+  </item>
+  <item>
+    <title>Чек-лист SEO-аудита: 30 проверок, которые находят блокировки индексации</title>
+    <link>https://kasper-vercel.vercel.app/checklist-seo</link>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/checklist-seo</guid>
+    <description>Бесплатный чек-лист: индексация, скорость, мета-теги, структура сайта и внутренние ссылки — 30 проверок с формулировкой, что делать, если пункт не пройден.</description>
+  </item>
+  <item>
+    <title>Чек-лист настройки Метрики и целей: 20 пунктов</title>
+    <link>https://kasper-vercel.vercel.app/checklist-analitika</link>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/checklist-analitika</guid>
+    <description>Бесплатный чек-лист настройки Яндекс.Метрики: где ставить счётчик, какие цели заводить, как проверить, что данные не теряются, и что смотреть в отчёте.</description>
+  </item>
+  <item>
+    <title>План контента на месяц: как собрать 8 постов, не сжигая неделю</title>
+    <link>https://kasper-vercel.vercel.app/checklist-kontent</link>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/checklist-kontent</guid>
+    <description>Порядок тем, шаблон текста и график публикаций: как собрать 8 постов на месяц, не выписывая каждую неделю.</description>
+  </item>
+  <item>
+    <title>Как выбрать подрядчика по рекламе: 8 вопросов до договора</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-vybrat-podryadchika-po-reklame</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-vybrat-podryadchika-po-reklame</guid>
+    <description>Восемь вопросов рекламному подрядчику до договора: чужой или свой кабинет, отчётность, цена клика, выход из сделки.</description>
+  </item>
+  <item>
+    <title>Куда уходят деньги в Директе: 5 мест, где бюджет течёт</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-svesti-byudzhet-v-direkte</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-svesti-byudzhet-v-direkte</guid>
+    <description>Разбираем, где именно чаще всего сливается бюджет в Яндекс Директе, и как это проверить за 20 минут без новых сервисов.</description>
+  </item>
+  <item>
+    <title>Лендинг за час: что реально можно сделать без дизайнера</title>
+    <link>https://kasper-vercel.vercel.app/blog/lending-za-chas</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/lending-za-chas</guid>
+    <description>Разбираю, какой минимум нужен на лендинге, чтобы он не выглядел как пустая страница и приносил заявки, а не просто существовал.</description>
+  </item>
+  <item>
+    <title>Как посчитать, сколько заявок нужно, чтобы работать в плюс</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-sdat-zayavku-budu</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-sdat-zayavku-budu</guid>
+    <description>Простая арифметика предпринимателя: сколько заявок в месяц нужно при вашей марже, чтобы реклама окупалась.</description>
+  </item>
+  <item>
+    <title>Как проверить рекламу самому за 15 минут: порядок действий</title>
+    <link>https://kasper-vercel.vercel.app/blog/chek-list-proverka</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/chek-list-proverka</guid>
+    <description>Пошаговый порядок самопроверки: что открыть, что посмотреть и в какой последовательности, чтобы понять, где теряются заявки.</description>
+  </item>
+  <item>
+    <title>20 ошибок в рекламе, из-за которых вы теряете заявки</title>
+    <link>https://kasper-vercel.vercel.app/blog/20-oshibok-v-reklame</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/20-oshibok-v-reklame</guid>
+    <description>Практический чек-лист: пометки «Реклама», ERID, минус-слова, аналитика, ссылки в коде, цели и скорость страницы. Список с объяснением, почему каждая ошибка съедает бюджет.</description>
+  </item>
+  <item>
+    <title>Сколько стоит заявка и почему она не считается</title>
+    <link>https://kasper-vercel.vercel.app/blog/cena-zayavki</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/cena-zayavki</guid>
+    <description>Почему в кабинете бывает 30 заявок по 800 рублей, а потом ноль. Разбираем метрики, которые реально показывают деньги.</description>
+  </item>
+  <item>
+    <title>Лендинг после рекламы: 12 правок, которые поднимают конверсию</title>
+    <link>https://kasper-vercel.vercel.app/blog/lending-posle-lda</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/lending-posle-lda</guid>
+    <description>Чек-лист для страницы, на которую уже идёт трафик. Проверяли на реальных нишах: от 2 400 ₽ за аудит.</description>
+  </item>
+  <item>
+    <title>Самозанятый исполнитель: как оформить заказ без договора</title>
+    <link>https://kasper-vercel.vercel.app/blog/samozanyatyy-i-zakaz</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/samozanyatyy-i-zakaz</guid>
+    <description>Как выглядит работа с самозанятым по шагам, сколько стоит и что входит, если вы работаете с фрилансером впервые.</description>
+  </item>
+  <item>
+    <title>Настройка Яндекс Директа: 7 шагов, которые решают всё</title>
+    <link>https://kasper-vercel.vercel.app/blog/yandex-direct-nastroyka</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/yandex-direct-nastroyka</guid>
+    <description>Как собрать кампании, которые не сливают бюджет: структура, ключи, минус-слова, объявления, цели, аналитика, запуск и первые правки.</description>
+  </item>
+  <item>
+    <title>Как сайт попадает в Яндекс и Гугл: индексация, карта сайта, ссылки</title>
+    <link>https://kasper-vercel.vercel.app/blog/yandex-i-google</link>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/yandex-i-google</guid>
+    <description>Почему сайт не находится в поиске и что с этим делать по шагам. Без платных сервисов.</description>
+  </item>
+  <item>
+    <title>Как проверить SEO-аудит, который реально принесёт деньги, а не отчёт ради отчёта</title>
+    <link>https://kasper-vercel.vercel.app/blog/seo-audit</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/seo-audit</guid>
+    <description>Три признака полезного SEO-аудита: цифры по деньгам, приоритет правок и проверяемость каждого пункта. Плюс порядок проверки за 30 минут.</description>
+  </item>
+  <item>
+    <title>Настройка Яндекс Метрики, чтобы видеть не клики, а деньги</title>
+    <link>https://kasper-vercel.vercel.app/blog/nastroyka-metriki</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/nastroyka-metriki</guid>
+    <description>Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.</description>
+  </item>
+  <item>
+    <title>Лендинг, который продаёт, а не просто страница: 7 проверок до запуска рекламы</title>
+    <link>https://kasper-vercel.vercel.app/blog/landing-7-proverok</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/landing-7-proverok</guid>
+    <description>Семь проверок лендинга, которые делаю до запуска рекламы: один призыв, первый экран на телефоне, доверительный блок, короткая форма и рабочее событие.</description>
+  </item>
+  <item>
+    <title>Как связать рекламу с продажами: 4 вопроса, которые задают до запуска</title>
+    <link>https://kasper-vercel.vercel.app/blog/svyazat-reklamu-s-prodazhami</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/svyazat-reklamu-s-prodazhami</guid>
+    <description>Что считать заявкой, сколько стоит заказ, какая маржа и кто перезвонит: 4 вопроса, которые стоит закрыть до запуска рекламы.</description>
+  </item>
+  <item>
+    <title>3D-визуализация товара для карточек WB/Ozon: цены 2026 и чек-лист подготовки</title>
+    <link>https://kasper-vercel.vercel.app/uslugi/vizualizaciya</link>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/uslugi/vizualizaciya</guid>
+    <description>Сколько стоит 3D-рендер товара и видеообложка карточки для маркетплейсов в 2026 году: цены студий и фрилансеров, наши пакеты от 3 900 ₽ и чек-лист из 12 шагов подготовки товара к рендеру.</description>
+  </item>
+  <item>
+    <title>Кредитка с кешбэком: как читать кешбэк, льготные дни и полную ставку</title>
+    <link>https://kasper-vercel.vercel.app/blog/kreditka-s-kechbehom-tbank</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kreditka-s-kechbehom-tbank</guid>
+    <description>Кредитка Т-Банка с кешбэком: как считать льготный период, полную ставку и стоимость кредита, чтобы сравнивать предложения между банками.</description>
+  </item>
+  <item>
+    <title>Как открыть расчётный счёт для бизнеса и не платить дважды</title>
+    <link>https://kasper-vercel.vercel.app/blog/kak-otkryt-raschetnyj-schet-dlya-biznesa</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kak-otkryt-raschetnyj-schet-dlya-biznesa</guid>
+    <description>7 пунктов, которые стоит проверить до подписания договора на расчётный счёт: стоимость открытия, обслуживание, лимиты и эквайринг.</description>
+  </item>
+  <item>
+    <title>Расчётный счёт для бизнеса: из чего складывается стоимость</title>
+    <link>https://kasper-vercel.vercel.app/blog/raschetnyj-schet-dlya-biznesa-stoimost</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/raschetnyj-schet-dlya-biznesa-stoimost</guid>
+    <description>Из чего складывается стоимость расчётного счёта для бизнеса: обслуживание, лимиты операций, эквайринг и платежи — и где прячется переплата.</description>
+  </item>
+  <item>
+    <title>Кредитка под зарплату: как читать условия и не переплатить</title>
+    <link>https://kasper-vercel.vercel.app/blog/kreditka-pod-zarplatu-usloviya</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kreditka-pod-zarplatu-usloviya</guid>
+    <description>Кредитка под зарплату: льготный период, полная ставка, ПСК и график платежей — как читать условия, чтобы не переплатить.</description>
+  </item>
+  <item>
+    <title>Расчётный счёт для бизнеса: за что на самом деле платят</title>
+    <link>https://kasper-vercel.vercel.app/blog/raschetnyj-schet-loko-biznes</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/raschetnyj-schet-loko-biznes</guid>
+    <description>Расчётный счёт для бизнеса: цена открытия и цена обслуживания — разные вещи. Разбираем тарифы и то, где прячется переплата.</description>
+  </item>
+  <item>
+    <title>РКО для бизнеса на старте: когда счёт действительно нужен</title>
+    <link>https://kasper-vercel.vercel.app/blog/rko-dlya-biznesa-na-starte</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/rko-dlya-biznesa-na-starte</guid>
+    <description>Когда бизнесу на старте нужен расчётный счёт с РКО, а когда можно обойтись без него — разбираем по цифрам и рискам.</description>
+  </item>
+  <item>
+    <title>Онлайн-заём: как посчитать реальную переплату</title>
+    <link>https://kasper-vercel.vercel.app/blog/onlayn-zayom-realnaya-pereplata</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/onlayn-zayom-realnaya-pereplata</guid>
+    <description>Онлайн-заём: как посчитать реальную переплату по ПСК, не попасть на скрытые комиссии и сравнить предложения по цифрам.</description>
+  </item>
+  <item>
+    <title>Интернет-эквайринг без сюрпризов: 6 вопросов до подключения</title>
+    <link>https://kasper-vercel.vercel.app/blog/internet-ekvajring-6-voprosov</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/internet-ekvajring-6-voprosov</guid>
+    <description>Шесть вопросов, которые стоит задать до подключения интернет-эквайринга: комиссия, задержка, лимиты, документы и стоимость терминала.</description>
+  </item>
+  <item>
+    <title>Дебетовая карта с кешбэком: как выбрать карту под свои траты</title>
+    <link>https://kasper-vercel.vercel.app/blog/debetovaya-karta-s-kechbekom</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/debetovaya-karta-s-kechbekom</guid>
+    <description>Как выбрать дебетовую карту с кешбэком под свои реальные траты: категории, лимиты, стоимость обслуживания и подвох в кешбэке.</description>
+  </item>
+  <item>
+    <title>5 ошибок при оформлении онлайн-займа</title>
+    <link>https://kasper-vercel.vercel.app/blog/5-oshibok-pri-oformlenii-onlajn-zayma</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/5-oshibok-pri-oformlenii-onlajn-zayma</guid>
+    <description>Пять ошибок при оформлении онлайн-займа, из-за которых отказывают или дают дороже: ПСК, срок, лимиты и скрытые комиссии.</description>
+  </item>
+  <item>
+    <title>Кредитка с кешбэком: 5 пунктов, которые решают</title>
+    <link>https://kasper-vercel.vercel.app/blog/kreditka-s-kechbekom-vtb</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kreditka-s-kechbekom-vtb</guid>
+    <description>Кредитка с кешбэком: 5 пунктов, которые решают, выгодна карта или нет — кешбэк, ставка, льготный период, обслуживание и лимиты.</description>
+  </item>
+  <item>
+    <title>Кредитная карта с рассрочкой: 5 критериев выбора</title>
+    <link>https://kasper-vercel.vercel.app/blog/kreditnaya-karta-s-rassrochkoy</link>
+    <pubDate>Fri, 25 Dec 2026 02:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/blog/kreditnaya-karta-s-rassrochkoy</guid>
+    <description>Кредитная карта с рассрочкой: длина льготного периода, ставка, стоимость обслуживания и реальная выгода от «плати потом».</description>
+  </item>
+  <item>
+    <title>Презентация для бизнеса под ключ: цены 2026 и чек-лист структуры</title>
+    <link>https://kasper-vercel.vercel.app/uslugi/prezentaciya</link>
+    <pubDate>Fri, 25 Dec 2026 11:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/uslugi/prezentaciya</guid>
+    <description>Сколько стоит дизайн презентации в 2026 году: 300–2 000 ₽ за слайд по тексту, 3 000–7 000 ₽ за колоду новичка, 7 000–20 000 ₽ у опытного фрилансера, от 25 000 ₽ в студии. Наши пакеты: 5 900 / 14 900 / 24 900 ₽.</description>
+  </item>
+  <item>
+    <title>Видео-обложки — вертикальное видео 9:16 для карточек WB и Ozon</title>
+    <link>https://kasper-vercel.vercel.app/video/</link>
+    <pubDate>Sat, 26 Dec 2026 14:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/video/</guid>
+    <description>Генератор видео-обложек для маркетплейсов: фото товара превращается в вертикальный ролик 1080×1920 с движением, переходами, текстом и ценой. Шаблоны WB/Ozon, экспорт MP4 и PNG-превью. Тарифы: 1 490 ₽/мес и 12 900 ₽/год.</description>
+  </item>
+  <item>
+    <title>Reels-редактор — вертикальные ролики для Reels, Shorts и TikTok</title>
+    <link>https://kasper-vercel.vercel.app/reels/</link>
+    <pubDate>Sat, 26 Dec 2026 16:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/reels/</guid>
+    <description>Редактор вертикального видео 1080×1920: нарезка по движению, крючок в первые 3 секунды, каптионы с акцентом, музыка и нормализация звука, шаблоны WB/Ozon/TikTok, экспорт MP4. Тарифы: 990 ₽/мес и 8 900 ₽/год.</description>
+  </item>
+  <item>
+    <title>Презентации и КП — конструктор слайдов 16:9 и 9:16 в браузере</title>
+    <link>https://kasper-vercel.vercel.app/deck/</link>
+    <pubDate>Sat, 26 Dec 2026 18:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/deck/</guid>
+    <description>Конструктор презентаций и коммерческих предложений: 7 шаблонов под услугу или товар, форматы 1920×1080 и 1080×1920, светлая и тёмная тема, авто-подгонка текста, фото товара, логотип и водяной знак, экспорт PNG, единый PDF и ZIP. Тарифы: 990 ₽/мес и 8 900 ₽/год.</description>
+  </item>
+</channel>
+</rss>

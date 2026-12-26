@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Презентации и КП — конструктор слайдов 16:9 и 9:16 в браузере</title>
+<meta name="description" content="Конструктор презентаций и коммерческих предложений: 7 шаблонов под услуги и товар, форматы 16:9 и 9:16, светлая и тёмная тема, фото товара, логотип, водяной знак, авто-подгонка текста. Экспорт PNG 1920×1080, PDF и ZIP — всё в браузере.">
+<link rel="manifest" href="../../deck/manifest.json">
+<meta name="theme-color" content="#14171C">
+<meta name="icon" href="../../deck/img/icon-192.png">
+<meta name="apple-touch-icon" href="../../deck/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../deck/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../deck/index.html"><span class="mark"></span><b>Презентации</b></a>
+    <nav class="nav">
+      <a href="../../apps/index.html">Приложения</a>
+      <a href="../../downloads/index.html">Скачать</a>
+      <a href="#plans">Тарифы</a>
+    </nav>
+    <div id="license-badge" class="license-badge off">Без лицензии</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Презентации и КП — собираются за пять минут</h1>
+    <p class="lede">Выберите шаблон под услугу или товар, впишите заголовок, цену, список услуг и подставьте фото. Текст сам подгоняется под блок и никогда не уезжает за край. Экспорт: PNG 1920×1080 и 1080×1920, единый PDF и ZIP. Всё считается на устройстве — ни один файл не уходит на сервер.</p>
+  </section>
+
+  <div class="editor">
+    <aside class="panel">
+      <div class="block">
+        <h2>1. Формат и тема</h2>
+        <label class="lab" for="format">Формат слайда</label>
+        <select id="format">
+          <option value="landscape">16:9 — презентация (1920×1080)</option>
+          <option value="portrait">9:16 — вертикальный (1080×1920)</option>
+        </select>
+        <label class="lab" for="theme">Тема</label>
+        <select id="theme">
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+        </select>
+      </div>
+
+      <div class="block">
+        <h2>2. Шаблон слайда</h2>
+        <div id="templates" class="templates"></div>
+      </div>
+
+      <div class="block">
+        <h2>3. Содержимое слайда</h2>
+        <label class="lab" for="s-title">Заголовок</label>
+        <input type="text" id="s-title" maxlength="120" placeholder="Например: Разработка сайта за 14 дней">
+        <label class="lab" for="s-sub">Подзаголовок</label>
+        <textarea id="s-sub" rows="2" maxlength="300" placeholder="Что получает клиент и за какую цену"></textarea>
+        <label class="lab" for="s-price">Цена</label>
+        <input type="text" id="s-price" maxlength="40" placeholder="49 900 ₽">
+        <label class="lab" for="s-bullets">Список услуг или выгод (по строке на пункт)</label>
+        <textarea id="s-bullets" rows="5" placeholder="Дизайн 5 экранов&#10;Вёрстка и адаптив&#10;Запуск за 3 дня"></textarea>
+        <label class="lab" for="s-note">Подпись внизу слайда</label>
+        <input type="text" id="s-note" maxlength="120" placeholder="Каспер · студия · +7 900 000-00-00">
+        <label class="lab" for="s-photo">Фото товара или проекта</label>
+        <input type="file" id="s-photo" accept="image/png,image/jpeg,image/webp">
+        <label class="lab" for="s-logo">Логотип (PNG)</label>
+        <input type="file" id="s-logo" accept="image/png,image/jpeg,image/webp">
+        <label class="lab" for="s-wm">Водяной знак (текст)</label>
+        <input type="text" id="s-wm" maxlength="40" placeholder="@kasper">
+        <button class="btn ghost" id="btn-clear" type="button">Очистить фото и логотип</button>
+      </div>
+
+      <div class="block">
+        <h2>4. Экспорт</h2>
+        <div class="row">
+          <button class="btn" id="btn-png" type="button">Скачать PNG</button>
+          <button class="btn ghost" id="btn-pdf" type="button">Единый PDF</button>
+        </div>
+        <div class="row">
+          <button class="btn ghost" id="btn-zip" type="button">ZIP со всеми слайдами</button>
+        </div>
+        <p class="meta" id="export-meta">PNG — 1920×1080 или 1080×1920. PDF — все слайды страницами. ZIP — PNG всех слайдов.</p>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="preview" id="preview">
+        <canvas id="canvas" width="960" height="540"></canvas>
+      </div>
+      <div class="controls">
+        <button class="btn ghost" id="btn-prev" type="button">←</button>
+        <span class="meta" id="slide-meta">Слайд 1 / 1</span>
+        <button class="btn ghost" id="btn-next" type="button">→</button>
+        <button class="btn ghost" id="btn-add" type="button">+ Слайд</button>
+        <button class="btn ghost" id="btn-dup" type="button">Дублировать</button>
+        <button class="btn ghost" id="btn-del" type="button">Удалить</button>
+      </div>
+      <div class="strip" id="strip" aria-label="Обзор слайдов"></div>
+    </section>
+  </div>
+
+  <section id="plans" class="section">
+    <h2>Тарифы</h2>
+    <div class="plans">
+      <div class="plan">
+        <b>Презентации — 30 дней</b>
+        <div class="price">990 ₽</div>
+        <p>Все шаблоны, оба формата, обе темы, экспорт PNG, PDF и ZIP без водяного знака.</p>
+        <button class="btn" data-buy="deck" type="button">Оплатить 990 ₽</button>
+      </div>
+      <div class="plan">
+        <b>Презентации — 365 дней</b>
+        <div class="price">8 900 ₽</div>
+        <p>То же самое на год: 245 ₽ в месяц. Одна лицензия на все устройства.</p>
+        <button class="btn" data-buy="deck_year" type="button">Оплатить 8 900 ₽</button>
+      </div>
+    </div>
+    <p class="meta">Оплата картой на Т-Банк, ключ приходит сразу. Без подписки на сервисы и без платных API — сборка идёт в вашем браузере.</p>
+  </section>
+
+  <section id="pay" class="section" hidden>
+    <h2>Оплата и активация</h2>
+    <div class="paybox" id="pay-box">
+      <div class="row">
+        <label class="lab" for="pay-plan">Тариф</label>
+        <select id="pay-plan">
+          <option value="deck">Презентации — 30 дней (990 ₽)</option>
+          <option value="deck_year">Презентации — 365 дней (8 900 ₽)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="lab" for="pay-email">Почта для ключа</label>
+        <input type="email" id="pay-email" placeholder="you@example.ru" autocomplete="email">
+      </div>
+      <div class="row">
+        <label class="lab" for="pay-contact">Telegram или телефон</label>
+        <input type="text" id="pay-contact" placeholder="@nickname или +7 900 000-00-00">
+      </div>
+      <label class="check"><input type="checkbox" id="pay-consent"> Согласен на обработку данных для выдачи ключа</label>
+      <button class="btn" id="btn-pay" type="button">Получить ключ</button>
+      <p class="meta" id="pay-status"></p>
+      <div id="pay-details" hidden></div>
+    </div>
+    <div class="paybox">
+      <h3>Уже есть ключ?</h3>
+      <div class="row">
+        <label class="lab" for="key-email">Почта</label>
+        <input type="email" id="key-email" placeholder="you@example.ru" autocomplete="email">
+      </div>
+      <div class="row">
+        <label class="lab" for="key-license">Ключ</label>
+        <input type="text" id="key-license" placeholder="KSP-XXXX-XXXX">
+      </div>
+      <button class="btn" id="btn-key" type="button">Активировать</button>
+      <p class="meta" id="key-status"></p>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2>Вопросы</h2>
+    <h3>Файлы уходят на сервер?</h3>
+    <p>Нет. Фото, логотип и тексты остаются в браузере, сборка слайдов и экспорт идут на устройстве. Интернет нужен один раз — чтобы открыть страницу и скачать приложение.</p>
+    <h3>Что такое авто-подгонка текста?</h3>
+    <p>Если текст не влезает в блок, кегль уменьшается автоматически — до 24 px в формате 16:9 и 28 px в 9:16. Дальше текст обрезается по строкам, но за границы блока не выходит.</p>
+    <h3>Можно ли делать КП и презентации?</h3>
+    <p>Да. Шаблоны универсальные: обложка услуги, список услуг, цена и выгода, результаты в цифрах, большое фото товара, гарантии и финальный слайд с контактами.</p>
+    <h3>Нужен ли зелёный свет на публикацию?</h3>
+    <p>Нет, всё локально. Тариф снимает водяной знак с экспорта и открывает сохранение проектов в браузере.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>© Презентации · <a href="../../apps/index.html">все приложения</a> · <a href="../../downloads/index.html">APK для Android</a> · <a href="../../policy.html">политика</a></p>
+</footer>
+
+<script src="../../deck/app.js"></script>
+</body>
+</html>

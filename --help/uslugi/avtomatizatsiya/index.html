@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="canonical" href="https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоматизация рутины через n8n и Google Apps Script | Каспер</title>
+<meta name="description" content="Автоматизирую рутину бизнеса: аудит процессов, схема, сборка в n8n (вебхуки, триггеры, расписание, связки Google Таблиц, Drive, Почты, Telegram), скрипты Google Apps Script, инструкция и обучение, поддержка 14 дней. Простая автоматизация от 12 000 ₽, связка из 2–3 сервисов — 18 000–28 000 ₽.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Автоматизация рутины через n8n и Google Apps Script">
+<meta property="og:description" content="Аудит рутины, схема автоматизации, сборка в n8n и Apps Script, инструкция и обучение, поддержка 14 дней. От 12 000 ₽.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Автоматизация рутины через n8n и Google Apps Script">
+<meta name="twitter:description" content="Аудит рутины, схема автоматизации, сборка в n8n и Apps Script, инструкция и обучение, поддержка 14 дней. От 12 000 ₽.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya#service",
+      "name": "Автоматизация рутины через n8n и Google Apps Script",
+      "serviceType": "Автоматизация процессов бизнеса",
+      "description": "Аудит рутины, схема автоматизации, сборка сценариев в n8n (вебхуки, триггеры, расписание, связки Google Таблиц, Google Drive, Почты и Telegram), скрипты Google Apps Script, инструкция и обучение, поддержка 14 дней.",
+      "url": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya",
+      "provider": { "@id": "https://kasper-vercel.vercel.app/#business" },
+      "areaServed": { "@type": "Country", "name": "Россия" },
+      "inLanguage": "ru-RU",
+      "offers": [
+        { "@type": "Offer", "name": "Простая автоматизация одной задачи", "price": "12000", "priceCurrency": "RUB", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Связка из 2–3 сервисов", "price": "18000", "priceCurrency": "RUB", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Связка из 2–3 сервисов — максимум", "price": "28000", "priceCurrency": "RUB", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Комплексный сценарий с поддержкой", "price": "35000", "priceCurrency": "RUB", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Сопровождение", "price": "7000", "priceCurrency": "RUB", "availability": "https://schema.org/InStock" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya#webpage",
+      "url": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya",
+      "name": "Автоматизация рутины через n8n и Google Apps Script",
+      "inLanguage": "ru-RU",
+      "isPartOf": { "@id": "https://kasper-vercel.vercel.app/#website" },
+      "breadcrumb": { "@id": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://kasper-vercel.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://kasper-vercel.vercel.app/#services" },
+        { "@type": "ListItem", "position": 3, "name": "Автоматизация n8n и Apps Script", "item": "https://kasper-vercel.vercel.app/uslugi/avtomatizatsiya" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Что входит в автоматизацию?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Аудит рутины, схема автоматизации, сборка в n8n (вебхуки, триггеры, расписание, связки Google Таблиц, Drive, Почты и Telegram), скрипты Apps Script, инструкция и обучение, поддержка 14 дней." } },
+        { "@type": "Question", "name": "Сколько стоит простая автоматизация?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Простая автоматизация одной задачи — от 12 000 ₽. Связка из 2–3 сервисов — 18 000–28 000 ₽. Комплексный сценарий с поддержкой — от 35 000 ₽." } },
+        { "@type": "Question", "name": "Что нужно от вас для начала?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Описание процесса, доступы к сервисам и пример того, как сейчас выглядит результат. Описание процесса, доступы к сервисам и пример того, как сейчас выглядит результат. Работа начинается после предоплаты 50 %." } },
+        { "@type": "Question", "name": "Как быстро будет готово?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Простая задача — 2–4 дня, связка из 2–3 сервисов — 5–8 дней, комплексный сценарий — 10–15 дней после согласования схемы и предоплаты 50 %." } },
+        { "@type": "Question", "name": "Что с поддержкой после сдачи?",
+          "acceptedAnswer": { "@type": "Answer", "text": "14 дней поддержки входят в комплексный сценарий: правки, подстройка под изменившиеся процессы и мелкие доработки. Дальше — сопровождение от 7 000 ₽ в месяц." } },
+        { "@type": "Question", "name": "Как происходит оплата?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Работаю как самозанятый (НПД): оплата переводом на карту, выдаю чек. 50 % предоплата, остаток — после приёмки." } }
+      ]
+    }
+  ]
+}
+</script>
+<script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-marketing",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
+</head>
+<body class="reels-page svc-page" data-offer="svc-n8n" data-sub1="uslugi-n8n">
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand">Каспер · рекламные услуги</span>
+    <nav class="nav">
+      <a href="index.html">Услуга и цены</a>
+      <a href="demo/index.html">Примеры</a>
+      <a href="../telegram-kanal/index.html">Telegram-канал</a>
+      <a href="../reels/index.html">Reels-пакет</a>
+      <a href="../../index.html#services">Все услуги</a>
+      <a href="index.html#lead" data-cta="cta-n8n">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Автоматизация рутины: n8n и Google Apps Script</h1>
+      <p class="lead">Снимаю с команды и с вас ручную рутину: заявки, отчёты, рассылки, таблицы, уведомления. Сначала аудит и схема, потом сборка сценария в n8n или скрипт в Apps Script, инструкция, обучение и 14 дней поддержки.</p>
+      <ul class="facts">
+        <li>Аудит рутины: какие задачи повторяются и сколько времени они съедают</li>
+        <li>Схема автоматизации до начала сборки — видно, что и как будет работать</li>
+        <li>Сборка в n8n: вебхуки, триггеры, расписание, связки Google Таблиц, Google Drive, Почты и Telegram</li>
+        <li>Скрипты Google Apps Script: таблицы, документы, папки, уведомления</li>
+        <li>Инструкция и обучение: ваш сотрудник повторит сценарий сам</li>
+        <li>Поддержка 14 дней после сдачи — правки и подстройка под изменившиеся процессы</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="cta" href="index.html#lead" data-cta="cta-n8n-form">Оставить заявку</a>
+        <a class="cta-ghost" href="https://t.me/Andrik4444" data-cta="cta-n8n-tg" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+
+    <aside class="leadcard" id="lead">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Опишите, что автоматизировать — назову срок и стоимость</p>
+      <form class="lead-form" data-offer="svc-n8n" data-sub1="uslugi-n8n" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <input type="hidden" name="offer_id" value="svc-n8n">
+        <input type="hidden" name="sub1" value="uslugi-n8n">
+        <label for="a-name">Как вас зовут</label>
+        <input id="a-name" name="name" type="text" required autocomplete="name">
+        <label for="a-phone">Телефон или Telegram</label>
+        <input id="a-phone" name="phone" type="text" required autocomplete="tel">
+        <label for="a-process">Что нужно автоматизировать</label>
+        <input id="a-process" name="process" type="text" data-label="Что автоматизировать" placeholder="Например: заявки с сайта в таблицу и уведомление в Telegram">
+        <label for="a-services">Какие сервисы уже используете</label>
+        <input id="a-services" name="services" type="text" data-label="Сервисы" placeholder="Например: Google Таблицы, Drive, Почта, Telegram, 1С">
+        <label for="a-deadline">Сроки</label>
+        <input id="a-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 7 дней">
+        <label for="a-budget">Бюджет</label>
+        <select id="a-budget" name="budget" data-label="Бюджет">
+          <option value="">Выберите вариант</option>
+          <option value="Простая автоматизация — от 12 000 ₽">Простая автоматизация — от 12 000 ₽</option>
+          <option value="Связка 2–3 сервисов — 18 000–28 000 ₽">Связка 2–3 сервисов — 18 000–28 000 ₽</option>
+          <option value="Комплексный сценарий — от 35 000 ₽">Комплексный сценарий — от 35 000 ₽</option>
+          <option value="Сопровождение — от 7 000 ₽/мес">Сопровождение — от 7 000 ₽/мес</option>
+          <option value="Обсудить">Обсудить</option>
+        </select>
+        <label for="a-task">Комментарий</label>
+        <textarea id="a-task" name="task" rows="3" placeholder="Что важно: объёмы, кто пользуется, доступа и ограничения"></textarea>
+        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+        <button type="submit">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+      </form>
+      <div class="lead-ok" hidden>
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость и пришлю схему автоматизации.</p>
+      </div>
+      <ul class="trust">
+        <li><b>Самозанятый (НПД)</b> — работаю официально, выдаю чек.</li>
+        <li><b>Оплата на карту</b> — перевод физлицу, без посредников.</li>
+        <li><b>50 % предоплата</b> — остаток после приёмки.</li>
+        <li><b>Предоплата 50 %</b> — после неё приступаю к работе, остаток — после приёмки.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="wrap section">
+    <h2>Состав и пакеты</h2>
+    <p>Цены фиксированные. Работа начинается после предоплаты 50 %, остаток — после приёмки.</p>
+    <div class="pack-grid">
+      <div class="pack-card">
+        <b>Простая автоматизация</b>
+        <div class="pack-price">от 12 000 ₽</div>
+        <p>Одна задача: сценарий в n8n или скрипт в Apps Script, настройка, инструкция, обучение.</p>
+        <p class="pack-note">Срок 2–4 дня.</p>
+      </div>
+      <div class="pack-card is-top">
+        <span class="badge-top">Чаще всего берут</span>
+        <b>Связка 2–3 сервисов</b>
+        <div class="pack-price">18 000 – 28 000 ₽</div>
+        <p>Сценарий на несколько сервисов: вебхуки, триггеры, расписание, связки Google Таблиц, Drive, Почты и Telegram.</p>
+        <p class="pack-note">Срок 5–8 дней.</p>
+      </div>
+      <div class="pack-card">
+        <b>Комплексный сценарий</b>
+        <div class="pack-price">от 35 000 ₽</div>
+        <p>Большой сценарий с ветвлениями, обработкой ошибок, поддержкой 14 дней и обучением сотрудника.</p>
+        <p class="pack-note">Срок 10–15 дней.</p>
+      </div>
+      <div class="pack-card">
+        <b>Сопровождение</b>
+        <div class="pack-price">от 7 000 ₽/мес</div>
+        <p>Поддержка работающих сценариев: правки, новые связки, консультации по работе с n8n и Apps Script.</p>
+        <p class="pack-note">Помесячно, можно взять после сдачи.</p>
+      </div>
+    </div>
+    <p class="reels-note" style="margin-top:14px">Оплата: 50 % предоплата, остаток после приёмки. Работаю как самозанятый (НПД), оплата переводом на карту, выдаю чек.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="guarantee">
+      <h2 style="margin-top:0">Гарантия: схема до сборки, оплата — после приёмки</h2>
+      <p>До начала сборки вы получаете схему автоматизации и понимаете, что будет работать. 50 % предоплата — только после согласования схемы, остаток — после приёмки: сценарий запущен, инструкция передана, сотрудник обучен. Если сценарий не решает задачу — дорабатываем в рамках поддержки 14 дней.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Как проходит работа</h2>
+    <ol class="steps">
+      <li><span>1</span><p>Заявка и аудит рутины: какие задачи повторяются, сколько времени съедают</p></li>
+      <li><span>2</span><p>Согласование схемы, сроков и цены, предоплата 50 %</p></li>
+      <li><span>3</span><p>Сборка в n8n или скрипты Apps Script, тесты на ваших данных, инструкция и обучение</p></li>
+      <li><span>4</span><p>Приёмка, остаток оплаты, 14 дней поддержки и план развития</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <h2>Примеры автоматизации</h2>
+    <p>Постеры и превью демо-сценариев: как выглядят собранные процессы в n8n и Apps Script.</p>
+    <p><a class="cta-ghost" href="demo/index.html" data-cta="cta-n8n-demo">Открыть галерею демо →</a></p>
+  </section>
+
+  <section class="wrap section">
+    <div class="pay-box">
+      <h3>Оплата: НПД, карта, чек, 50 % предоплата</h3>
+      <p>Работаю как самозанятый (НПД). Оплата переводом на карту, без посредников и без договоров с юрлицами. Чек самозанятого выдаю по факту оплаты. 50 % — предоплата до старта, остаток — после приёмки работы.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Частые вопросы</h2>
+    <div class="faq-item"><h3>Что входит в автоматизацию?</h3><p>Аудит рутины, схема автоматизации, сборка в n8n (вебхуки, триггеры, расписание, связки Google Таблиц, Drive, Почты и Telegram), скрипты Apps Script, инструкция и обучение, поддержка 14 дней.</p></div>
+    <div class="faq-item"><h3>Сколько стоит простая автоматизация?</h3><p>Простая автоматизация одной задачи — от 12 000 ₽. Связка из 2–3 сервисов — 18 000–28 000 ₽. Комплексный сценарий с поддержкой — от 35 000 ₽.</p></div>
+    <div class="faq-item"><h3>Что нужно от вас для начала?</h3><p>Описание процесса, доступы к сервисам и пример того, как сейчас выглядит результат. Описание процесса, доступы к сервисам и пример того, как сейчас выглядит результат. Работа начинается после предоплаты 50 %.</p></div>
+    <div class="faq-item"><h3>Как быстро будет готово?</h3><p>Простая задача — 2–4 дня, связка из 2–3 сервисов — 5–8 дней, комплексный сценарий — 10–15 дней после согласования схемы и предоплаты 50 %.</p></div>
+    <div class="faq-item"><h3>Что с поддержкой после сдачи?</h3><p>14 дней поддержки входят в комплексный сценарий: правки, подстройка под изменившиеся процессы и мелкие доработки. Дальше — сопровождение от 7 000 ₽ в месяц.</p></div>
+    <div class="faq-item"><h3>Как происходит оплата?</h3><p>Работаю как самозанятый (НПД): оплата переводом на карту, выдаю чек. 50 % предоплата, остаток — после приёмки.</p></div>
+  </section>
+
+  <section class="wrap section" id="lead2">
+    <h2>Оставить заявку на автоматизацию</h2>
+    <p>Опишите, что автоматизировать — назову точный срок, стоимость и пришлю схему до начала сборки.</p>
+    <form class="lead-form" data-offer="svc-n8n" data-sub1="uslugi-n8n" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-n8n">
+      <input type="hidden" name="sub1" value="uslugi-n8n">
+      <label for="a2-name">Как вас зовут</label>
+      <input id="a2-name" name="name" type="text" required autocomplete="name">
+      <label for="a2-phone">Телефон или Telegram</label>
+      <input id="a2-phone" name="phone" type="text" required autocomplete="tel">
+      <label for="a2-process">Что нужно автоматизировать</label>
+      <input id="a2-process" name="process" type="text" data-label="Что автоматизировать" placeholder="Например: заявки с сайта в таблицу и уведомление в Telegram">
+      <label for="a2-services">Какие сервисы уже используете</label>
+      <input id="a2-services" name="services" type="text" data-label="Сервисы" placeholder="Например: Google Таблицы, Drive, Почта, Telegram, 1С">
+      <label for="a2-deadline">Сроки</label>
+      <input id="a2-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 7 дней">
+      <label for="a2-budget">Бюджет</label>
+      <select id="a2-budget" name="budget" data-label="Бюджет">
+        <option value="">Выберите вариант</option>
+        <option value="Простая автоматизация — от 12 000 ₽">Простая автоматизация — от 12 000 ₽</option>
+        <option value="Связка 2–3 сервисов — 18 000–28 000 ₽">Связка 2–3 сервисов — 18 000–28 000 ₽</option>
+        <option value="Комплексный сценарий — от 35 000 ₽">Комплексный сценарий — от 35 000 ₽</option>
+        <option value="Сопровождение — от 7 000 ₽/мес">Сопровождение — от 7 000 ₽/мес</option>
+        <option value="Обсудить">Обсудить</option>
+      </select>
+      <label for="a2-task">Комментарий</label>
+      <textarea id="a2-task" name="task" rows="3" placeholder="Что важно: объёмы, кто пользуется, ограничения"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+    <div class="lead-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Каспер · рекламные услуги · самозанятый (НПД), чек · оплата переводом на карту</span>
+    <span class="foot-links">
+      <a href="index.html">Услуга и цены</a>
+      <a href="demo/index.html">Демо-примеры</a>
+      <a href="../telegram-kanal/index.html">Telegram-канал</a>
+      <a href="../reels/index.html">Reels-пакет</a>
+      <a href="../../index.html#services">Все услуги</a>
+      <a href="../../policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+    </span>
+  </div>
+</footer>
+<script src="../svc-lead.js"></script>
+</body>
+</html>

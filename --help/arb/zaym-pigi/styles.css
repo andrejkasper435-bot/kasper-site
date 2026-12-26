@@ -1,0 +1,83 @@
+:root{
+  --bg:#F4F2ED;
+  --surface:#FFFFFF;
+  --fg:#14181C;
+  --muted:#5C6068;
+  --border:#E0DCD3;
+  --accent:#1C3F6E;
+  --accent-deep:#142E50;
+  --accent-soft:#E9EEF6;
+  --font-display:'Prata',Georgia,serif;
+  --font-body:'Manrope',-apple-system,'Segoe UI',sans-serif;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.62 var(--font-body)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+a:hover{color:var(--accent-deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{background:var(--surface);border-bottom:1px solid var(--border)}
+.top-in{display:flex;gap:10px 20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:15px 0}
+.brand{font-weight:600;font-size:15px;letter-spacing:.01em}
+.top-note{font-size:13px;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:76px}
+@media(min-width:940px){.hero{grid-template-columns:1.12fr .88fr;gap:56px;align-items:start}}
+
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.14;margin:0 0 18px;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);margin:0 0 38px;max-width:52ch}
+h2{font-family:var(--font-display);font-weight:400;font-size:22px;margin:42px 0 16px}
+h3{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0 0 18px}
+
+.facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--border)}
+.facts li{padding:12px 0 12px 26px;border-bottom:1px solid var(--border);position:relative;font-size:16px}
+.facts li::before{content:"";position:absolute;left:2px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:15px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--border)}
+.steps li:last-child{border-bottom:1px solid var(--border)}
+.steps span{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps p{margin:4px 0 0;font-size:16px}
+
+.hero-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+@media(min-width:940px){.hero-form{position:sticky;top:24px}}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}
+input[type=text],input[type=tel]{width:100%;padding:12px 14px;min-height:48px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:16px;background:var(--bg);color:var(--fg)}
+input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);background:var(--surface)}
+#phone{margin-bottom:20px}
+label.check{display:flex;gap:11px;align-items:flex-start;font-weight:500;font-size:16px;margin:0 0 10px;cursor:pointer}
+label.check input{width:20px;height:20px;min-width:20px;margin:3px 0 0;accent-color:var(--accent)}
+.consent-note{font-size:13px;color:var(--muted);margin:0 0 20px;max-width:44ch}
+button[type=submit]{width:100%;min-height:52px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:17px;cursor:pointer;transition:background-color .2s ease}
+button[type=submit]:hover{background:var(--accent-deep)}
+button[type=submit]:disabled{opacity:.65;cursor:default}
+.form-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.form-msg{font-size:15px;margin:14px 0 0}
+.form-msg.ok{color:var(--accent)}
+.form-msg.err{color:#9C2B1B}
+
+.next-step{margin-top:22px;padding:18px;background:var(--accent-soft);border-radius:var(--radius)}
+.next-title{font-family:var(--font-display);font-size:18px;margin:0 0 6px}
+.next-text{font-size:14px;color:var(--muted);margin:0 0 14px}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:15px 18px;border-radius:var(--radius);min-height:52px;display:flex;align-items:center;justify-content:center}
+.cta:hover{background:var(--accent-deep);color:#fff}
+
+.direct{margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+.direct p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.direct-link{display:inline-block;font-weight:600}
+.direct-note{font-size:13px;margin-top:9px}
+
+.foot{border-top:1px solid var(--border);background:var(--surface)}
+.foot .wrap{padding-top:22px;padding-bottom:32px}
+.foot p{margin:0 0 9px;font-size:13px;color:var(--muted);max-width:74ch}
+.foot-links{font-size:13px}
+
+/* Раскрытие рекламы: предупреждение о рисках, пометка «Реклама», ERID */
+.risk-note{background:#FDF3F3;border-bottom:1px solid #F0CCCC;color:#7C1A20;font-size:13px;padding:10px 0}
+.risk-note .wrap{padding:10px 16px}
+.ad-badge{border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 8px;text-transform:uppercase}
+.erid-bar{border-top:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:11px;padding:8px 0}
+.erid-bar .wrap{display:flex;gap:10px;justify-content:space-between}

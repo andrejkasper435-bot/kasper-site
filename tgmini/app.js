@@ -456,6 +456,25 @@
     c.restore();
   }
 
+  /* Отправляем факт создания карточки в бот (чтобы /cards показывал список).
+     Работает только внутри Telegram и только при успешной проверке initData. */
+  function saveToBot(title, subtitle) {
+    var auth = window.TG_AUTH || {};
+    if (auth.mode !== "telegram" || !auth.initData) return;
+    try {
+      fetch("https://kasper-card-studio.spru.run/api/cards/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          init_data: auth.initData,
+          title: title || "",
+          subtitle: subtitle || "",
+          plan: (license && license.plan) || ""
+        })
+      });
+    } catch (e) { }
+  }
+
   function exportPNG() {
     if (!canExport()) {
       status("Лимит ознакомительного режима исчерпан. Оформите подписку — и лимит снимется.");
@@ -474,6 +493,7 @@
     a.click();
     countExport();
     syncPlanUI();
+    saveToBot(state.title, state.subtitle);
     status("PNG 900×1200 сохранён. Готов к загрузке на WB и Ozon.");
   }
 
@@ -531,6 +551,7 @@
       a.href = out.toDataURL("image/png");
       setTimeout(function () { a.click(); }, idx * 350);
       countExport();
+      saveToBot(state.title, state.subtitle);
       done++;
     });
     state = saved; save(); syncUI(); render(); syncPlanUI();

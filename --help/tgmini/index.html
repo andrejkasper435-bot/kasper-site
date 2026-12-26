@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карточка в Telegram — генератор инфографики для WB и Ozon прямо в Telegram</title>
+<meta name="description" content="Telegram Mini App «Карточка в Telegram»: загрузите фото товара, выберите шаблон, получите готовую карточку 900×1200 в PNG или PDF прямо в Telegram. Тарифы: 299 ₽/мес (10 карточек), 699 ₽/мес (40 карточек), год 2 990 / 6 990 ₽.">
+<link rel="canonical" href="https://kasper-vercel.vercel.app/tgmini/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff9f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Карточка в TG">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Карточка в Telegram — инфографика для WB и Ozon прямо в Telegram">
+<meta property="og:description" content="Мини-приложение в Telegram: шаблоны инфографики, экспорт PNG 900×1200 и PDF, оплата картой. 299 ₽/мес и 699 ₽/мес.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/tgmini/">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+<script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-tgmini",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Карточка в Telegram",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Telegram, Web, Android, iOS",
+  "url": "https://kasper-vercel.vercel.app/tgmini/",
+  "offers": [
+    {"@type": "Offer", "name": "Старт — 299 ₽/мес", "price": "299", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Про — 699 ₽/мес", "price": "699", "priceCurrency": "RUB"}
+  ],
+  "description": "Telegram Mini App: генерация инфографики для карточек Wildberries и Ozon, экспорт PNG 900×1200 и PDF локально, без внешних нейросетей."
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#editor">Перейти к редактору</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand"><span class="brand-dot" aria-hidden="true"></span>Карточка в Telegram</span>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#editor">Редактор</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#how">Как работает</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button type="button" class="btn tiny" id="tg-open" hidden>Открыть в Telegram</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Telegram Mini App · для селлеров WB и Ozon</p>
+      <h1>Инфографика для карточки — прямо в Telegram</h1>
+      <p class="lead">Ничего не устанавливайте: откройте бота, нажмите кнопку — и рисуйте карточку товара прямо в чате. Фото остаётся на вашем устройстве, внешние нейросети не оплачиваются.</p>
+      <p class="price">Старт — 299 ₽/мес (10 карточек) · Про — 699 ₽/мес (40 карточек)</p>
+      <div class="hero-actions">
+        <a class="cta" href="#editor">Открыть редактор</a>
+        <a class="cta-ghost" href="#pricing">Смотреть тарифы</a>
+      </div>
+      <ul class="facts">
+        <li><b>Формат WB/Ozon:</b> PNG 900×1200, PDF для печати</li>
+        <li><b>Локальная генерация:</b> шаблоны рисуются на устройстве, без API и оплаты за картинку</li>
+        <li><b>Приватность:</b> фото не отправляются на сервер, хранятся в браузере</li>
+        <li><b>Оплата:</b> перевод на карту Т-Банка, доступ по ключу</li>
+      </ul>
+    </div>
+    <aside class="card-mini">
+      <h2>Шаблоны</h2>
+      <div class="tpl-gallery" id="tpl-gallery"></div>
+      <p class="muted">3 пресета: «Полка», «Плашка», «Круг скидки». Светлая палитра.</p>
+    </aside>
+  </section>
+
+  <section id="editor" class="wrap section">
+    <h2>Редактор</h2>
+    <p class="section-sub">Всё считается на вашем устройстве. Ничего не уходит на сторонние сервисы.</p>
+
+    <div class="auth-bar" id="auth-bar">
+      <span class="auth-dot" id="auth-dot" aria-hidden="true"></span>
+      <span id="auth-text">Вход через Telegram не подключён — войдите по почте.</span>
+      <input type="email" id="auth-email" placeholder="ваша@почта.ru" autocomplete="email" inputmode="email">
+    </div>
+
+    <div class="app-grid">
+      <div class="app-form">
+        <p class="plan-line">
+          <span class="plan-badge" id="plan-badge">Подписка не оформлена</span>
+          <span class="muted" id="plan-usage"></span>
+        </p>
+        <p class="muted" id="paid-note" hidden>Оплата подключена — экспорты без ограничений по числу карточек.</p>
+
+        <label for="photo">Фото товара</label>
+        <input id="photo" type="file" accept="image/*">
+        <div class="row"><button type="button" class="btn ghost small" id="photo-clear">Убрать фото</button></div>
+
+        <label>Шаблон</label>
+        <div class="tpl-pick" id="tpl-pick" role="group" aria-label="Выбор шаблона инфографики"></div>
+
+        <label for="title">Заголовок</label>
+        <input id="title" type="text" maxlength="90" placeholder="Например: Кроссовки мужские, базовые, лето">
+
+        <label for="subtitle">Подзаголовок</label>
+        <input id="subtitle" type="text" maxlength="90" placeholder="Например: дышащая сетка, амортизация, размеры 39–46">
+
+        <label for="bullets">Буллеты (по одному в строке, до 4 штук)</label>
+        <textarea id="bullets" rows="4" placeholder="Лёгкая амортизация&#10;Не скользит подошва&#10;Три цвета"></textarea>
+
+        <label>Цветовая схема</label>
+        <div class="pal-pick" id="pal-pick" role="group" aria-label="Выбор цветовой схемы"></div>
+
+        <label for="badge">Бейдж (необязательно)</label>
+        <input id="badge" type="text" maxlength="24" placeholder="например: −30 %">
+
+        <div class="row btns">
+          <button type="button" class="btn" id="export-png">Скачать PNG</button>
+          <button type="button" class="btn ghost" id="export-pdf">Экспорт в PDF / печать</button>
+          <button type="button" class="btn ghost" id="reset">Сбросить</button>
+        </div>
+        <p class="muted" id="status" role="status" aria-live="polite"></p>
+
+        <div class="batch-block" id="batch-block" hidden>
+          <label for="batch-list" id="batch-label">Пакетная генерация. Формат строки: Заголовок | Подзаголовок | буллет1;буллет2</label>
+          <textarea id="batch-list" rows="5" placeholder="Кроссовки мужские | Лёгкие, дышащие | Амортизация;Не скользит&#10;Кроссовки женские | Сезон: весна | Браслетки нет"></textarea>
+          <button type="button" class="btn" id="batch-export">Сгенерировать PNG пачкой</button>
+        </div>
+      </div>
+
+      <div class="app-preview">
+        <canvas id="preview" width="900" height="1200" role="img" aria-label="Предпросмотр инфографики"></canvas>
+        <p class="muted center">900 × 1200 px · 3:4 — как требуют WB и Ozon</p>
+      </div>
+    </div>
+
+    <div class="key-block">
+      <h3>Уже оплатили? Введите ключ</h3>
+      <div class="key-row">
+        <input id="key-email" type="email" placeholder="почта" autocomplete="email" inputmode="email">
+        <input id="key-input" type="text" placeholder="KSP-XXXX-XXXX" autocapitalize="characters">
+        <button type="button" class="btn" id="key-apply">Проверить ключ</button>
+      </div>
+      <p class="muted" id="key-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap section">
+    <h2>Тарифы</h2>
+    <p class="section-sub">Оплата переводом на карту Т-Банка (самозанятый, НПД). После оплаты пришлите ключ в Telegram — я активирую доступ вручную. Чек 54-ФЗ выдаю в «Мой налог».</p>
+    <div class="cards">
+      <article class="plan-card">
+        <h3>Старт</h3>
+        <p class="plan-price">299 ₽<span>/мес</span></p>
+        <p class="muted">10 карточек в месяц</p>
+        <ul class="list">
+          <li>3 шаблона, 4 цветовые схемы</li>
+          <li>Экспорт PNG 900×1200</li>
+          <li>Хранение фото только на устройстве</li>
+          <li>Годом — 2 990 ₽ (выгоднее на 590 ₽)</li>
+        </ul>
+        <button type="button" class="btn" data-plan="miniapp_10">Оформить «Старт»</button>
+      </article>
+      <article class="plan-card is-best">
+        <p class="plan-flag">Чаще выбирают</p>
+        <h3>Про</h3>
+        <p class="plan-price">699 ₽<span>/мес</span></p>
+        <p class="muted">40 карточек в месяц</p>
+        <ul class="list">
+          <li>Всё из «Старта»</li>
+          <li>Экспорт в PDF</li>
+          <li>Пакетная генерация до 20 карточек за раз</li>
+          <li>Год — 6 990 ₽</li>
+        </ul>
+        <button type="button" class="btn" data-plan="miniapp_40">Оформить «Про»</button>
+      </article>
+      <article class="plan-card">
+        <h3>Год</h3>
+        <p class="plan-price">2 990 ₽<span>/год</span></p>
+        <p class="muted">10 карточек в месяц, оплата один раз</p>
+        <ul class="list">
+          <li>Всё из «Старта»</li>
+          <li>Лицензия на 365 дней</li>
+          <li>Экономия 590 ₽ в год</li>
+        </ul>
+        <button type="button" class="btn ghost" data-plan="miniapp_10_year">Оформить «Старт» на год</button>
+      </article>
+    </div>
+
+    <div class="pay-box" id="pay-box" hidden></div>
+
+    <form id="lead-form" class="lead-form">
+      <h3>Заявка на подписку</h3>
+      <div class="field-row">
+        <input id="lead-name" type="text" placeholder="Имя" autocomplete="name">
+        <input id="lead-contact" type="text" placeholder="Telegram или телефон" autocomplete="tel">
+        <input id="lead-email" type="email" placeholder="Почта для ключа" autocomplete="email" inputmode="email">
+        <select id="lead-plan">
+          <option value="Старт — 299 ₽/мес (10 карточек)">Старт — 299 ₽/мес (10 карточек)</option>
+          <option value="Про — 699 ₽/мес (40 карточек)">Про — 699 ₽/мес (40 карточек)</option>
+          <option value="Старт — 2 990 ₽/год (10 карточек)">Старт — 2 990 ₽/год (10 карточек)</option>
+          <option value="Про — 6 990 ₽/год (40 карточек)">Про — 6 990 ₽/год (40 карточек)</option>
+        </select>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent"> Согласен на обработку данных</label>
+      <button type="submit" class="btn">Получить ключ и реквизиты</button>
+      <p class="muted" id="lead-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>Как работает</h2>
+    <div class="cards three">
+      <article class="card"><h3>1. Откройте бота</h3><p>Нажмите кнопку в Telegram — приложение откроется внутри чата, отдельная установка не нужна.</p></article>
+      <article class="card"><h3>2. Соберите карточку</h3><p>Загрузите фото товара, впишите заголовок и буллеты, выберите шаблон и цвет.</p></article>
+      <article class="card"><h3>3. Скачайте PNG или PDF</h3><p>Готовый файл 900×1200 уходит в ваш телефон — можно сразу грузить на WB и Ozon.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <h2>Вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужно ли ставить приложение?</summary><p>Нет. Это Mini App внутри Telegram: работает в Telegram Desktop, на телефоне и в браузере. Для тех, кто предпочитает обычное приложение, есть отдельный APK — <a href="../downloads/Kartograf-TGMini-1.0.apk">скачать версию 1.0</a>.</p></details>
+      <details><summary>Уходят ли мои фото на сервер?</summary><p>Нет. Карточка рисуется на устройстве (canvas), фото хранится в localStorage браузера. На сервер уходят только почта и тариф при оформлении подписки.</p></details>
+      <details><summary>Почему так дешевле, чем у конкурентов?</summary><p>Мы не платим за каждую картинку нейросети: шаблоны рисуются локально. Поэтому себестоимость карточки почти нулевая.</p></details>
+      <details><summary>Сколько карточек в месяц?</summary><p>На тарифе «Старт» — 10 карточек в месяц, на «Про» — 40. Счётчик обновляется каждый месяц, тариф можно продлить в любой момент.</p></details>
+      <details><summary>Как оплатить?</summary><p>Переводом на карту Т-Банка. После перевода пришлите лицензионный ключ владельцу в Telegram — доступ включается вручную, обычно в течение 2 часов.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>© 2026 Каспер · <a href="../index.html">Главная</a> · <a href="../policy.html">Политика и оферта</a> · <a href="../npd/index.html">Калькулятор НПД</a> · <a href="../kartograf/index.html">Картограф</a></p>
+</footer>
+
+<script src="payment.js"></script>
+<script src="tg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

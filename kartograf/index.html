@@ -48,6 +48,7 @@
       <a href="index.html#faq">Вопросы</a>
       <a href="index.html#lead">Оформить подписку</a>
     </nav>
+    <button type="button" class="btn ghost theme-btn" id="theme-toggle">☀ Светлая тема</button>
   </div>
 </header>
 
@@ -88,6 +89,19 @@
         <input id="photo" type="file" accept="image/*">
         <div class="row"><button type="button" class="btn ghost" id="photo-clear">Убрать фото</button></div>
 
+        <div class="ai-block">
+          <label for="ai-fit-mode">Как вписать фото</label>
+          <select id="ai-fit-mode">
+            <option value="cover">Заполнить кадр (обрезка по центру объекта)</option>
+            <option value="blur">Вписать целиком, фон размытый</option>
+          </select>
+          <div class="row btns">
+            <button type="button" class="btn ghost" id="ai-auto-template">Подобрать шаблон по фото</button>
+            <button type="button" class="btn ghost" id="ai-smart-crop">Обрезать по объекту</button>
+          </div>
+          <div id="ai-auto-reason" class="ai-reason"></div>
+        </div>
+
         <label>Шаблон</label>
         <div class="tpl-pick" id="tpl-pick" role="group" aria-label="Выбор шаблона инфографики"></div>
 
@@ -106,6 +120,34 @@
         <label for="badge">Бейдж (необязательно)</label>
         <input id="badge" type="text" maxlength="24" placeholder="например: −30 %">
 
+        <div class="ai-block">
+          <label for="ai-product">Название товара</label>
+          <input id="ai-product" type="text" maxlength="60" placeholder="например: Кроссовки мужские">
+          <label for="ai-benefits">Выгоды (по одной в строке)</label>
+          <textarea id="ai-benefits" rows="3" placeholder="Лёгкая амортизация&#10;Не скользит подошва&#10;Три цвета"></textarea>
+          <label>Умный текст для WB/Ozon</label>
+          <div class="ai-tpl-row" id="ai-smart-text"></div>
+          <p class="muted" id="ai-text-note">Впишите название товара и выгоды — заголовок и подзаголовок соберутся сами. Дальше текст можно править вручную.</p>
+        </div>
+
+        <div class="ai-block">
+          <label for="ai-logo">Логотип или водяной знак</label>
+          <input id="ai-logo" type="file" accept="image/png,image/jpeg">
+          <p class="muted">Файл: <span id="ai-logo-name">не загружен</span></p>
+          <label for="ai-logo-pos">Расположение</label>
+          <select id="ai-logo-pos">
+            <option value="br">Правый нижний угол</option>
+            <option value="bl">Левый нижний угол</option>
+            <option value="tr">Правый верхний угол</option>
+            <option value="tl">Левый верхний угол</option>
+          </select>
+          <label for="ai-logo-opacity">Прозрачность: <span id="ai-logo-opacity-val">75%</span></label>
+          <input id="ai-logo-opacity" type="range" min="30" max="100" value="75">
+          <label for="ai-logo-size">Размер: <span id="ai-logo-size-val">18%</span> ширины карточки</label>
+          <input id="ai-logo-size" type="range" min="6" max="40" value="18">
+          <div class="row"><button type="button" class="btn ghost" id="ai-logo-clear">Убрать логотип</button></div>
+        </div>
+
         <div class="row btns">
           <button type="button" class="btn" id="export-png">Скачать PNG</button>
           <button type="button" class="btn ghost" id="export-pdf">Экспорт в PDF / печать</button>
@@ -118,10 +160,27 @@
           <textarea id="batch-list" rows="5" placeholder="Кроссовки мужские | Лёгкие, дышащие | Амортизация;Не скользит&#10;Кроссовки женские | Сезон: весна | Браслетки нет"></textarea>
           <button type="button" class="btn" id="batch-export">Сгенерировать PNG пачкой</button>
         </div>
+
+        <div class="ai-block">
+          <label for="ai-photos">Несколько фото сразу</label>
+          <input id="ai-photos" type="file" accept="image/*" multiple>
+          <p class="muted">Загружено фото: <span id="ai-photos-count">0</span>. Каждое станет отдельным слайдом.</p>
+          <div class="row btns">
+            <button type="button" class="btn" id="ai-export-zip">Скачать ZIP со всеми карточками</button>
+            <button type="button" class="btn ghost" id="ai-export-pdf-all">Скачать PDF со всеми страницами</button>
+          </div>
+        </div>
+
+        <div class="ai-block">
+          <label>Проверка перед сохранением</label>
+          <div class="row"><button type="button" class="btn ghost" id="ai-check">Проверить карточку</button></div>
+          <div id="ai-checks" class="ai-checks"></div>
+        </div>
       </div>
       <div class="app-preview">
         <canvas id="preview" width="900" height="1200" role="img" aria-label="Предпросмотр инфографики 900 на 1200 пикселей"></canvas>
         <p class="muted">Предпросмотр 900×1200 — готовый размер для карточки WB/Ozon.</p>
+        <div class="row btns"><button type="button" class="btn ghost" id="theme-toggle-2">☀ Светлая тема</button></div>
       </div>
     </div>
   </section>
@@ -263,5 +322,6 @@
 
 <script src="payment.js"></script>
 <script src="app.js"></script>
+<script src="ai.js"></script>
 </body>
 </html>

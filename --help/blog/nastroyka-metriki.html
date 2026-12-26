@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="canonical" href="https://kasper-vercel.vercel.app/blog/nastroyka-metriki"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройка Яндекс Метрики, чтобы видеть не клики, а деньги — Каспер</title>
+<meta name="description" content="Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Настройка Яндекс Метрики, чтобы видеть не клики, а деньги">
+<meta property="og:description" content="Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/blog/nastroyka-metriki">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Настройка Яндекс Метрики, чтобы видеть не клики, а деньги">
+<meta name="twitter:description" content="Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.">
+<script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-marketing",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki#article",
+      "headline": "Настройка Яндекс Метрики, чтобы видеть не клики, а деньги",
+      "description": "Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.",
+      "image": "https://kasper-vercel.vercel.app/og.jpg",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "ru-RU",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki#webpage"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Каспер",
+        "url": "https://kasper-vercel.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Каспер",
+        "url": "https://kasper-vercel.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://kasper-vercel.vercel.app/og.jpg"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki#webpage",
+      "url": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki",
+      "name": "Настройка Яндекс Метрики, чтобы видеть не клики, а деньги — Каспер",
+      "description": "Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://kasper-vercel.vercel.app/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://kasper-vercel.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://kasper-vercel.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Настройка Яндекс Метрики, чтобы видеть не клики, а деньги",
+          "item": "https://kasper-vercel.vercel.app/blog/nastroyka-metriki"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand">Каспер · рекламные услуги</span>
+    <nav class="nav">
+      <a href="index.html">Блог</a>
+      <a href="../index.html#services">Услуги и цены</a>
+      <a href="../checklist.html">Чек-лист</a>
+      <a href="../index.html#lead">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Настройка Яндекс Метрики, чтобы видеть не клики, а деньги</h1>
+      <p class="lead">Почему Метрика показывает визиты, а заявок нет: отсевка внутренних переходов, цели на реальные действия, UTM-метки и развязка по источникам.</p>
+      <p class="note">Автор: Каспер, рекламные услуги, самозанятый (НПД). Статья бесплатная, можно использовать в своей работе.</p>
+    </div>
+    <aside class="leadcard">
+      <h2>Оставить заявку</h2>
+      <p class="leadcard-sub">Напишите, что нужно: настройка аналитики, аудит, лендинг или настройка. Отвечу в рабочее время и назову срок.</p>
+    <form class="lead-form" id="lead-form-blog" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="blog-nastroyka-metriki">
+      <label for="b-name">Как вас зовут</label>
+      <input id="b-name" name="name" type="text" required autocomplete="name">
+      <label for="b-phone">Телефон или Telegram</label>
+      <input id="b-phone" name="phone" type="text" required autocomplete="tel">
+      <label for="b-task">Что нужно сделать</label>
+      <textarea id="b-task" name="task" rows="2" placeholder="Например: настроить аналитику"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+<p class="note">Работа начинается после 50 % предоплаты, остаток — после приёмки. Работаю как самозанятый (НПД), выдаю чек, оплата переводом на карту.</p>
+    <div class="lead-ok" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
+    </div>
+    </aside>
+  </section>
+  <section class="wrap section">
+    <h2>Почему визиты есть, а заявок нет</h2>
+    <p>Почти на каждом аудите я встречаю одну и ту же картину: Метрика установлена, счётчик срабатывает, отчёт показывает визиты — и на этом всё. Владелец смотрит на график и не может ответить на главный вопрос: какая реклама приносит деньги, а какая просто шлёт людей на сайт.</p>
+    <p>Разбираю, что нужно настроить, чтобы статистика отвечала на вопрос про деньги, а не про активность. Ниже — четыре блока, которые обычно и дают основной эффект, и порядок, в котором их стоит закрывать.</p>
+    <h2>Проблема первая: счётчик считает всех, кто зашёл</h2>
+    <p>Голый счётчик без фильтров показывает и ботов, и случайных гостей с внутренних переходов, и тех, кто открыл страницу и ушёл. В отчёте «две тысячи визитов» — а заявок ноль.</p>
+    <p>Первое, что нужно сделать, — настроить отсевку внутренних переходов и цели на реальные действия. Не «достиг цели», а конкретные события: отправка формы, клик по номеру телефона, переход в мессенджер, скачивание файла, открытие карты. Пять целей на сайт — уже рабочая норма, больше десяти обычно никто не смотрит.</p>
+    <h2>Проблема вторая: нет развязки по источникам</h2>
+    <p>В Метрике по умолчанию UTM-метки не передаются в отчёт так, как хочется. Пока вы не вытащили метки в отдельную таблицу, вы видите «Директ — 900 визитов», но не видите, сколько из них пришло по конкретному объявлению.</p>
+    <p>Правильная схема: метки ставятся на каждое объявление и на каждую ссылку в посте или статье, в Метрике они разбираются в отчёт, а рядом живёт таблица со стоимостью клика по этому ключу. Тогда видно, какой из пятидесяти запросов приносит заявки, а какой просто съедает бюджет.</p>
+    <p>Отдельно проверьте, что метки не теряются на мобильном: если на площадке объявления ведут на сайт по короткой ссылке, а не на прямую, UTM обычно теряется, и вы снова видите обезличенный трафик.</p>
+    <h2>Проблема третья: нет события «заявка»</h2>
+    <p>Самый частый провал — на сайте стоит форма, но отправка формы не настроена как цель. В отчёте нет ни одной заявки, хотя заявки были. Владелец видит пустую воронку и решает, что «реклама не работает», и выключает её.</p>
+    <p>Настройка цели на отправку формы занимает пятнадцать минут и обычно сразу показывает реальную картину: оказывается, заявки были, просто они не считались. После этого работать с рекламой становится в разы спокойнее — видно, что именно нужно чинить.</p>
+    <h2>Как проверить, что цели работают</h2>
+    <p>После настройки делается простая проверка: отправьте тестовую заявку с формы, кликните по номеру телефона и перейдите в мессенджер. В Метрике должны появиться три цели. Если вместо них пусто, значит событие не сработало — чаще всего из-за того, что форма отправляется через скрипт и не вызывает стандартный обработчик.</p>
+    <p>Вторая проверка — сверка отчёта с реальностью. Возьмите несколько заявок из таблицы или из почты и посмотрите, видно ли по ним источник перехода в Метрике. Если источник теряется, разбираем, где именно: чаще всего на переходе между страницами, где теряется UTM-метка.</p>
+    <h2>Что входит в настройку</h2>
+    <p>Обычно я делаю это: счётчик и вебвизор, отсевка внутренних переходов и роботов, 4–6 целей на реальные действия, передача UTM-меток в отчёт, цели на заявку и на клик по телефону, настройка отчётов по источникам и связка с формой, чтобы в заявке было видно, откуда пришёл человек.</p>
+    <p>Срок — 4 рабочих дня, стоимость — 7 900 ₽. После настройки у вас появляется ответ на вопрос «куда смотрю, если бюджет не растёт», а не просто график.</p>
+    <h2>Итог</h2>
+    <p>Метрика — это не счётчик визитов, а отчёт о деньгах. Если в вашем отчёте нет цели на заявку, нет UTM-развязки и нет фильтра на внутренние переходы, вы принимаете решения по шуму. Настраивать нужно именно эти три вещи — остальное приходит потом.</p>
+  </section>
+  <section class="wrap section">
+    <h2>Итог</h2>
+    <p class="note">Подробнее об услуге: <a href="../uslugi/analitika.html">настройка аналитики</a> · <a href="../checklist-analitika.html">чек-лист по аналитике</a> · <a href="../kalkulyator/index.html">Калькулятор рекламного бюджета</a></p>
+    <p><a class="cta-ghost" href="../checklist-analitika.html">Открыть чек-лист по аналитике</a></p>
+    <p><a class="cta" href="../uslugi/analitika.html">Заказать: настройка аналитики</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Каспер · рекламные услуги · самозанятый (НПД)</span>
+    <a href="../policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Видео-обложки для WB и Ozon — генератор вертикальных роликов 9:16</title>
+<meta name="description" content="Онлайн-генератор вертикальных видео-обложек 1080×1920 для карточек Wildberries и Ozon: загрузите фото товара, добавьте текст, шаблон и водяной знак, скачайте MP4 или PNG-превью. Всё в браузере, без сервера.">
+<meta name="theme-color" content="#0E7C74">
+<link rel="canonical" href="https://kasper-vercel.vercel.app/video/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Видео-обложки для WB и Ozon",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, Android",
+  "url": "https://kasper-vercel.vercel.app/video/",
+  "description": "Генератор вертикальных видео-обложек 1080×1920 для карточек Wildberries и Ozon: зум-панорама, кинематографичные переходы, 3D-подобное вращение, текст, водяной знак, шаблоны WB и Ozon, экспорт MP4 и PNG.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "1490",
+    "highPrice": "12900",
+    "priceCurrency": "RUB",
+    "offerCount": "2"
+  },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "ratingCount": "1" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#editor">Перейти к редактору</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Каспер</a>
+    <nav class="nav">
+      <a href="../apps/index.html">Приложения</a>
+      <a href="../kartograf/index.html">Картограф</a>
+      <a href="../tgmini/index.html">Карточка в Telegram</a>
+      <a href="#editor">Редактор</a>
+      <a href="#plans">Тарифы</a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Переключить тему">Тема</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill-row">
+        <span class="pill">1080×1920 · 9:16</span>
+        <span class="pill coral">WB и Ozon</span>
+        <span class="pill">Всё в браузере</span>
+      </div>
+      <h1>Видео-обложки для карточек WB и Ozon</h1>
+      <p class="lead">Загрузите фото товара — приложение соберёт вертикальный ролик: плавный зум-панорама, кинематографичные переходы, «съёмка с вращением», текст, водяной знак и шаблон под площадку. Рендер идёт на вашем устройстве, без сервера и без подписки на сервисы.</p>
+      <div class="actions">
+        <a class="btn" href="#editor">Собрать обложку</a>
+        <a class="btn ghost" href="#plans">Тарифы 1490 ₽/мес</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="img/illu-hero.webp" alt="Смартфон с вертикальной видео-обложкой товара" width="720" height="960">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Как это работает</h2>
+      <p>Три шага, без регистрации и без загрузки ваших фото на чужой сервер.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Фото товара</h3>
+        <p>Перетащите снимок или выберите файл. Изображение остаётся в браузере — на сервер оно не уходит.</p>
+        <p class="muted">JPG, PNG, WEBP до 25 МБ.</p>
+      </div>
+      <div class="card">
+        <h3>2. Движение и шаблон</h3>
+        <p>Зум-панорама, вертикальная съёмка, 3D-подобное вращение. Шаблоны WB и Ozon, заголовок, цена, водяной знак.</p>
+        <p class="muted">Ролик без звука, 5–15 секунд.</p>
+      </div>
+      <div class="card">
+        <h3>3. Экспорт</h3>
+        <p>Скачайте MP4 (если браузер не умеет — WebM) и PNG-превью 900×1200 для карточки.</p>
+        <p class="muted">Файлы собираются на устройстве.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="editor">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Редактор обложки</h2>
+      <p>Загрузите фото, настройте движение и текст, посмотрите превью и скачайте ролик.</p>
+    </div>
+    <div class="editor">
+      <div class="panel" id="controls">
+        <h3>Настройки</h3>
+
+        <div class="field">
+          <label id="drop-label" for="file">Фото товара</label>
+          <div class="drop" id="drop" role="button" tabindex="0" aria-labelledby="drop-label">
+            <strong>Перетащите фото сюда</strong>
+            <span>или нажмите, чтобы выбрать файл</span>
+          </div>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+
+        <div class="field">
+          <label>Шаблон площадки</label>
+          <div class="chips" id="templates">
+            <button class="chip" type="button" data-tpl="wb" aria-pressed="true">WB — карточка</button>
+            <button class="chip coral" type="button" data-tpl="ozon" aria-pressed="false">Ozon — карточка</button>
+            <button class="chip" type="button" data-tpl="clean" aria-pressed="false">Чистый</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Движение камеры</label>
+          <div class="chips" id="motions">
+            <button class="chip" type="button" data-motion="kenburns" aria-pressed="true">Зум-панорама</button>
+            <button class="chip" type="button" data-motion="zoomout" aria-pressed="false">Отъезд</button>
+            <button class="chip" type="button" data-motion="vertical" aria-pressed="false">Вертикальный скан</button>
+            <button class="chip coral" type="button" data-motion="rotate" aria-pressed="false">Вращение 3D</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Заголовок</label>
+          <input type="text" id="title" maxlength="70" placeholder="Например: Нержавеющий термос 1 литр">
+        </div>
+
+        <div class="field">
+          <label for="price">Цена или плашка</label>
+          <input type="text" id="price" maxlength="24" placeholder="1 490 ₽">
+        </div>
+
+        <div class="field">
+          <label for="watermark">Водяной знак</label>
+          <input type="text" id="watermark" maxlength="28" placeholder="Ваш бренд или @канал">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="duration">Длительность, сек</label>
+            <input type="number" id="duration" min="3" max="15" step="1" value="8">
+          </div>
+          <div class="field">
+            <label for="quality">Качество</label>
+            <select id="quality">
+              <option value="1080">1080×1920 (рекомендуется)</option>
+              <option value="720">720×1280 (быстрее)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Переход</label>
+          <div class="chips" id="transitions">
+            <button class="chip" type="button" data-tr="fade" aria-pressed="true">Мягкий fade</button>
+            <button class="chip" type="button" data-tr="slide" aria-pressed="false">Сдвиг</button>
+            <button class="chip" type="button" data-tr="zoom" aria-pressed="false">Прыжок зума</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="logo">Логотип (PNG, до 2 МБ)</label>
+          <input type="file" id="logo" accept="image/png,image/webp">
+        </div>
+
+        <div class="actions">
+          <button class="btn small" id="btn-render" type="button">Собрать MP4</button>
+          <button class="btn ghost small" id="btn-png" type="button">Скачать PNG 900×1200</button>
+        </div>
+        <p class="status" id="status">Загрузите фото товара, чтобы начать.</p>
+        <div class="progress" id="progress-wrap" hidden><i id="progress"></i></div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-top">
+          <h3>Превью 9:16</h3>
+          <span class="license-badge off" id="badge">Подписка не оформлена</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="preview" width="1080" height="1920" aria-label="Превью вертикальной видео-обложки"></canvas>
+        </div>
+        <p class="muted" style="margin-top:10px">Превью показывает первый кадр. Ролик роликается на вашем устройстве: MP4 собирается в браузере, звука нет — так требуют WB и Ozon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Что внутри</h2>
+      <p>Всё считается локально в браузере — поэтому тарифы такие и сервис ничего не стоит.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Зум-панорама и «съёмка с вращением»</h3>
+        <p>Плавное движение по кадру, вертикальный скан и 3D-подобный поворот товара — имитация вращения камеры вокруг предмета.</p>
+      </div>
+      <div class="card">
+        <h3>Кинематографичные переходы</h3>
+        <p>Fade, сдвиг и скачок зума между сценами. Ролик собирается кадр за кадром в 1080×1920.</p>
+      </div>
+      <div class="card">
+        <h3>Шаблоны WB и Ozon</h3>
+        <p>Готовые пресеты под карточку: плашка цены, заголовок, место под логотип и водяной знак.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Тарифы</h2>
+      <p>Одна подписка на всё приложение. Без автопродления — продлеваете сами.</p>
+    </div>
+    <div class="grid-2" style="max-width:860px">
+      <div class="card plan">
+        <h3>Месяц</h3>
+        <div class="price">1 490 ₽ <small>/ мес</small></div>
+        <p class="muted">30 дней доступа</p>
+        <ul>
+          <li>Безлимит видео-обложек 1080×1920</li>
+          <li>Шаблоны WB и Ozon, текст, водяной знак</li>
+          <li>Экспорт MP4 и PNG-превью</li>
+        </ul>
+        <div class="actions"><button class="btn small" type="button" data-buy="video_cover">Оплатить 1 490 ₽</button></div>
+      </div>
+      <div class="card plan best">
+        <span class="tag">Выгодно</span>
+        <h3>Год</h3>
+        <div class="price">12 900 ₽ <small>/ год</small></div>
+        <p class="muted">365 дней доступа — в 12 раз дешевле месяца</p>
+        <ul>
+          <li>Всё из месячного тарифа</li>
+          <li>Экономия 5 880 ₽</li>
+          <li>Приоритетная поддержка в Telegram</li>
+        </ul>
+        <div class="actions"><button class="btn small coral" type="button" data-buy="video_cover_year">Оплатить 12 900 ₽</button></div>
+      </div>
+    </div>
+
+    <div class="panel" id="pay" style="margin-top:26px">
+      <h3>Оплата и активация</h3>
+      <form id="pay-form">
+        <div class="row-2">
+          <div class="field">
+            <label for="pay-email">Почта</label>
+            <input type="email" id="pay-email" required placeholder="you@example.ru">
+          </div>
+          <div class="field">
+            <label for="pay-plan">Тариф</label>
+            <select id="pay-plan">
+              <option value="video_cover">Месяц — 1 490 ₽ (30 дней)</option>
+              <option value="video_cover_year">Год — 12 900 ₽ (365 дней)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pay-contact">Telegram или телефон для связи</label>
+          <input type="text" id="pay-contact" placeholder="@ваш_ник или +7...">
+        </div>
+        <label class="muted" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:12px">
+          <input type="checkbox" id="pay-consent" style="width:auto;margin-top:4px">
+          <span>Согласен на обработку персональных данных для выдачи доступа.</span>
+        </label>
+        <div class="actions"><button class="btn" type="submit">Получить реквизиты и ключ</button></div>
+      </form>
+      <p class="status" id="pay-status"></p>
+      <div class="pay-box" id="pay-box" hidden></div>
+
+      <div style="margin-top:26px">
+        <h3>Уже есть ключ?</h3>
+        <form id="key-form" class="row-2" style="align-items:end">
+          <div class="field" style="margin:0">
+            <label for="key-email">Почта</label>
+            <input type="email" id="key-email" placeholder="you@example.ru">
+          </div>
+          <div class="field" style="margin:0">
+            <label for="key-license">Лицензионный ключ</label>
+            <input type="text" id="key-license" placeholder="KSP-XXXX-XXXX">
+          </div>
+          <div class="field" style="margin:0">
+            <button class="btn small" type="submit" id="key-apply">Активировать</button>
+          </div>
+        </form>
+        <p class="status" id="key-status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Вопросы</h2>
+    </div>
+    <details>
+      <summary>Нужен ли интернет?</summary>
+      <p>Для работы редактора интернет нужен только в первый раз: приложение сохраняется в браузере и работает офлайн. Рендер идёт на вашем устройстве, поэтому скорость зависит от телефона или компьютера.</p>
+    </details>
+    <details>
+      <summary>Почему видео без звука?</summary>
+      <p>Карточки WB и Ozon показывают обложку без звука, а ролик с музыкой добавляется отдельно в кабинете продавца. Наш ролик — визуальная обложка 9:16.</p>
+    </details>
+    <details>
+      <summary>Какой формат получится?</summary>
+      <p>Основной — MP4 1080×1920 без звука. Если браузер не умеет MP4, приложение отдаст WebM (поддерживается везде). Отдельно можно скачать PNG-превью 900×1200 — это размер карточки WB и Ozon.</p>
+    </details>
+    <details>
+      <summary>Мои фото куда-то отправляются?</summary>
+      <p>Нет. Фото, логотип и текст обрабатываются в браузере и никуда не отправляются.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>© 2026 Каспер · <a href="../apps/index.html">все приложения</a> · <a href="../index.html">главная</a></div>
+    <div>Самозанятый · ИНН 410225542401 · Telegram @Andrik4444</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

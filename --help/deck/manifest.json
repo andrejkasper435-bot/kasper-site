@@ -1,0 +1,17 @@
+{
+  "name": "Презентации — конструктор слайдов и КП",
+  "short_name": "Презентации",
+  "description": "Конструктор презентаций и коммерческих предложений: шаблоны 16:9 и 9:16, фото товара, логотип, экспорт PNG, PDF и ZIP. Всё в браузере.",
+  "start_url": "/deck/",
+  "scope": "/deck/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14171C",
+  "theme_color": "#14171C",
+  "lang": "ru",
+  "icons": [
+    { "src": "/deck/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/deck/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/deck/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

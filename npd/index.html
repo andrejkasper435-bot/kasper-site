@@ -52,6 +52,7 @@
       <a href="index.html#pricing">Тарифы</a>
       <a href="index.html#lead">Оформить подписку</a>
     </nav>
+    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">☾ Тёмная тема</button>
   </div>
 </header>
 
@@ -153,8 +154,10 @@
         <div class="btns">
           <button type="button" class="btn" id="calc-btn">Посчитать</button>
           <button type="button" class="btn ghost" id="calc-reset">Сбросить</button>
+          <button type="button" class="btn ghost" id="make-check-btn">Сделать чек</button>
         </div>
         <p class="muted" id="calc-status" role="status" aria-live="polite"></p>
+        <p class="muted" id="make-check-status" role="status" aria-live="polite"></p>
       </div>
       <div class="app-preview" id="calc-out">
         <h3 class="out-title">Результат</h3>
@@ -264,6 +267,35 @@
     </div>
   </section>
 
+  <section id="photo" class="wrap section">
+    <h2>Чек из фотографии</h2>
+    <p class="section-sub">Загрузите фото чека — приложение распознает реквизиты прямо в браузере (Tesseract.js, библиотека лежит в самом приложении, без внешних сервисов и без оплаты) и предложит заполнить форму чека: ИНН, дата, услуга, сумма и номер.</p>
+    <div class="app-grid">
+      <div class="app-form">
+        <label for="photo-file">Фото чека (jpg или png)</label>
+        <input id="photo-file" type="file" accept="image/png,image/jpeg,image/webp">
+
+        <img id="photo-preview" class="ai-photo-preview" alt="Загруженное фото чека" hidden>
+
+        <div class="btns">
+          <button type="button" class="btn" id="photo-run">Распознать и заполнить</button>
+        </div>
+        <p class="muted" id="photo-status" role="status" aria-live="polite"></p>
+        <div id="photo-fields" class="ai-photo-fields" hidden></div>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Как это работает</h3>
+        <ul class="res-list">
+          <li><span>Что делается</span><b>Распознавание текста локально</b></li>
+          <li><span>Куда уходят данные</span><b>Никуда — фото не покидает устройство</b></li>
+          <li><span>Что распознаётся</span><b>ИНН, дата, сумма, услуга, номер чека</b></li>
+          <li><span>Если не распозналось</span><b>Заполните поля вручную</b></li>
+        </ul>
+        <p class="muted">Первый запуск подгружает локальную библиотеку распознавания (несколько мегабайт) — дальше она берётся из кэша и работает офлайн.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="check" class="wrap section">
     <h2>Чек самозанятого</h2>
     <p class="section-sub">Формат чека по 54-ФЗ: НПД, без НДС. Данные вводите сами, на сервер они не уходят. Чек нужен для «Мой налог» и для подтверждения оплаты.</p>
@@ -301,6 +333,110 @@
       <div class="app-preview">
         <canvas id="ch-canvas" width="760" height="1080" role="img" aria-label="Предпросмотр чека самозанятого"></canvas>
         <p class="muted">Так чек выглядит при печати или загрузке в «Мой налог».</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="graph" class="wrap section">
+    <h2>График дохода и налога по месяцам</h2>
+    <p class="section-sub">Введите доход по месяцам отдельно для физлиц и юрлиц — приложение посчитает налог, эффективную ставку, остаток лимита 2,4 млн ₽ и нарисует столбчатый график с экспортом в PNG.</p>
+    <div class="app-grid">
+      <div class="app-form">
+        <div id="ai-months" class="ai-months"></div>
+        <div class="btns">
+          <button type="button" class="btn" id="ai-chart-btn">Построить график</button>
+          <button type="button" class="btn ghost" id="ai-chart-png">Экспорт PNG</button>
+        </div>
+        <p class="muted" id="ai-chart-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">График</h3>
+        <canvas id="ai-chart" width="640" height="320" role="img" aria-label="Столбчатый график дохода и налога по месяцам"></canvas>
+        <div id="ai-chart-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planner" class="wrap section">
+    <h2>Планировщик сроков</h2>
+    <p class="section-sub">Список напоминаний: уплата налога до 28-го, отчётность до 25-го, аванс, страховые взносы. Повтор каждый год или один раз, уведомления через браузер, выгрузка в ICS для календаря телефона.</p>
+    <div class="app-grid">
+      <div class="app-form">
+        <label for="ai-rem-title">Что нужно сделать</label>
+        <input id="ai-rem-title" type="text" placeholder="Например: уплатить налог НПД за ноябрь">
+
+        <label for="ai-rem-date">Дата</label>
+        <input id="ai-rem-date" type="date">
+
+        <label for="ai-rem-repeat">Повтор</label>
+        <select id="ai-rem-repeat">
+          <option value="once">Один раз</option>
+          <option value="yearly">Каждый год</option>
+        </select>
+
+        <div class="btns">
+          <button type="button" class="btn" id="ai-rem-add">Добавить напоминание</button>
+          <button type="button" class="btn ghost" id="ai-rem-ics">Экспорт в ICS</button>
+          <button type="button" class="btn ghost" id="ai-rem-notify">Включить уведомления</button>
+        </div>
+        <p class="muted" id="ai-rem-status" role="status" aria-live="polite"></p>
+        <p class="muted" id="ai-notify-status" role="status" aria-live="polite"></p>
+        <div id="ai-rem-list" class="ai-rem-list"></div>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Что учитывать</h3>
+        <ul class="res-list">
+          <li><span>Налог НПД</span><b>до 28-го числа месяца после расчётного</b></li>
+          <li><span>Отчётность и декларация</span><b>до 25-го числа</b></li>
+          <li><span>Страховые взносы</span><b>до 28-го декабря — фиксированный размер</b></li>
+          <li><span>Аванс</span><b>по договору — в список вручную</b></li>
+        </ul>
+        <p class="muted">Напоминания хранятся только в этом браузере. Уведомления показываются, пока вкладка открыта.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="wrap section">
+    <h2>Сравнение периодов</h2>
+    <p class="section-sub">Два периода рядом: доход, налог, на руки и разница. Плюс сводка для налоговой в PDF с шапкой, суммами и ФИО/ИНН.</p>
+    <div class="app-grid">
+      <div class="app-form">
+        <h3 class="out-sub">Период 1</h3>
+        <label for="ai-cmp-a-income">Доход, ₽</label>
+        <input id="ai-cmp-a-income" type="text" inputmode="numeric" placeholder="Например: 80 000">
+        <label for="ai-cmp-a-rate">Ставка налога</label>
+        <select id="ai-cmp-a-rate">
+          <option value="4">4 % — физлица</option>
+          <option value="6">6 % — юрлица</option>
+        </select>
+
+        <h3 class="out-sub" style="margin-top:22px">Период 2</h3>
+        <label for="ai-cmp-b-income">Доход, ₽</label>
+        <input id="ai-cmp-b-income" type="text" inputmode="numeric" placeholder="Например: 120 000">
+        <label for="ai-cmp-b-rate">Ставка налога</label>
+        <select id="ai-cmp-b-rate">
+          <option value="4">4 % — физлица</option>
+          <option value="6">6 % — юрлица</option>
+        </select>
+
+        <h3 class="out-sub" style="margin-top:22px">Данные для сводки</h3>
+        <label for="ai-cmp-fio">ФИО</label>
+        <input id="ai-cmp-fio" type="text" placeholder="Иванов Иван Иванович">
+        <label for="ai-cmp-inn">ИНН</label>
+        <input id="ai-cmp-inn" type="text" inputmode="numeric" maxlength="12" placeholder="12 цифр">
+
+        <div class="btns">
+          <button type="button" class="btn" id="ai-cmp-btn">Сравнить</button>
+          <button type="button" class="btn ghost" id="ai-cmp-pdf">Сводка в PDF</button>
+        </div>
+        <p class="muted" id="ai-cmp-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Сравнение</h3>
+        <div id="ai-cmp-result"></div>
+        <h3 class="out-sub" style="margin-top:24px">Проверка расчётов</h3>
+        <div id="ai-warn-box"></div>
+        <div class="btns"><button type="button" class="btn ghost btn-sm" id="ai-check-btn">Проверить ещё раз</button></div>
       </div>
     </div>
   </section>
@@ -458,5 +594,6 @@
 
 <script src="app.js"></script>
 <script src="modern.js"></script>
+<script src="ai.js"></script>
 </body>
 </html>

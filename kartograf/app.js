@@ -53,6 +53,17 @@
   var image = null;          // загруженное фото
   var canvas, ctx;
 
+  /* Настройки умного режима: точка кадрирования и режим вписывания фото.
+     Их выставляет модуль ai.js (анализ фото), рисование читает их отсюда. */
+  var FOCUS = { x: 0.5, y: 0.5 };
+  var FIT_MODE = "cover";   // cover | blur
+  /* Диагностика вёрстки: фактические кегли, рамки текста, предупреждения. */
+  var DIAG = { fonts: {}, boxes: [], warnings: [], overflow: false };
+
+  function pushBox(label, x, y, w, h, size) {
+    DIAG.boxes.push({ label: label, x: x, y: y, w: w, h: h, size: size || 0 });
+  }
+
   function $(id) { return document.getElementById(id); }
 
   function plan() {
@@ -161,22 +172,38 @@
     c.closePath();
   }
 
+  /* Перенос строки с учётом сверхдлинных слов (русские составные слова). */
   function wrap(c, text, maxWidth) {
     var words = String(text || "").split(/\s+/).filter(Boolean);
     var lines = [], line = "";
-    for (var i = 0; i < words.length; i++) {
-      var test = line ? line + " " + words[i] : words[i];
-      if (c.measureText(test).width > maxWidth && line) {
-        lines.push(line); line = words[i];
-      } else line = test;
+    function pushWord(w) {
+      if (c.measureText(w).width <= maxWidth) {
+        var test = line ? line + " " + w : w;
+        if (c.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+        else line = test;
+        return;
+      }
+      /* слово длиннее строки — режем по символам */
+      if (line) { lines.push(line); line = ""; }
+      var chunk = "";
+      for (var j = 0; j < w.length; j++) {
+        if (chunk && c.measureText(chunk + w[j]).width > maxWidth) { lines.push(chunk); chunk = w[j]; }
+        else chunk += w[j];
+      }
+      line = chunk;
     }
+    for (var i = 0; i < words.length; i++) pushWord(words[i]);
     if (line) lines.push(line);
     return lines;
   }
 
-  /* Подобрать кегль так, чтобы текст влез в отведённую высоту. */
+  /* Подобрать кегль так, чтобы текст влез в отведённую высоту.
+     Минимальный кегль 28 px — иначе текст нечитаем на карточке WB. */
   function fitFont(c, text, maxWidth, sizes, maxLines, lhFactor) {
     var s = sizes.slice();
+    var min = 28;
+    while (s.length && s[s.length - 1] > min) s.push(s[s.length - 1] - 2);
+    if (!s.length) s = [min];
     for (var i = 0; i < s.length; i++) {
       c.font = "800 " + s[i] + "px 'Segoe UI', Roboto, Arial, sans-serif";
       var lines = wrap(c, text, maxWidth);
@@ -186,15 +213,29 @@
     }
     var last = s[s.length - 1];
     c.font = "800 " + last + "px 'Segoe UI', Roboto, Arial, sans-serif";
-    return { size: last, lines: wrap(c, text, maxWidth), lh: last * (lhFactor || 1.16) };
+    var out = wrap(c, text, maxWidth);
+    /* даже минимальный кегль не влезает — режем число строк */
+    if (maxLines && out.length > maxLines) out = out.slice(0, maxLines);
+    DIAG.overflow = true;
+    return { size: last, lines: out, lh: last * (lhFactor || 1.16) };
   }
 
-  function drawLines(c, lines, x, y, lh, align) {
+  function drawLines(c, lines, x, y, lh, align, label) {
     c.textAlign = align || "left";
     lines.forEach(function (ln, i) { c.fillText(ln, x, y + i * lh); });
+    if (label) {
+      /* ширина блока — реальная ширина наибольшей строки, а не вся ширина карточки */
+      var bw = 0;
+      lines.forEach(function (ln) { bw = Math.max(bw, c.measureText(ln).width); });
+      var bx = (align === "center") ? x - bw / 2 : (align === "right" ? x - bw : x);
+      pushBox(label, bx, y - lh * 0.78, bw, lines.length * lh, DIAG.fonts[label] || 0);
+    }
     return y + lines.length * lh;
   }
 
+  /* Кадрирование без искажения пропорций.
+     "cover" — заполняет блок с обрезкой по точке фокуса (центр объекта, а не центр кадра);
+     "blur"  — фото вписывается целиком, фон блока — размытая копия того же фото. */
   function fitPhoto(c, img, x, y, w, h, mode) {
     if (!img) {
       c.fillStyle = "#e6eaf0";
@@ -208,11 +249,38 @@
     }
     var ir = img.width / img.height, r = w / h;
     var sw, sh, sx, sy;
-    if ((mode || "cover") === "cover") {
-      if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) / 2; sy = 0; }
-      else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) / 2; }
+    var m = FIT_MODE === "blur" ? "blur" : (mode || "cover");
+    if (m === "cover") {
+      if (ir > r) { sh = img.height; sw = sh * r; sy = 0; sx = (img.width - sw) * FOCUS.x; }
+      else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) * FOCUS.y; }
     } else {
-      sw = img.width; sh = img.height; sx = 0; sy = 0;
+      /* contain — вписываем целиком, без искажения пропорций */
+      if (ir > r) { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) / 2; }
+      else { sh = img.height; sw = sh * r; sx = (img.width - sw) / 2; sy = 0; }
+      c.save();
+      c.beginPath();
+      c.rect(x, y, w, h);
+      c.clip();
+      c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      c.restore();
+      return;
+    }
+    if (m === "blur") {
+      /* фон: растянутое фото с размытием */
+      c.save();
+      try { c.filter = "blur(28px)"; } catch (e) { /* старый браузер — без размытия */ }
+      var bi = img.width / img.height;
+      var bw, bh;
+      if (bi > r) { bh = img.height; bw = bh * r; } else { bw = img.width; bh = bw / r; }
+      c.globalAlpha = 1;
+      c.drawImage(img, (img.width - bw) / 2, (img.height - bh) / 2, bw, bh, x, y, w, h);
+      c.restore();
+      /* сверху — сама картинка целиком */
+      var iw = img.width, ih = img.height;
+      var sc = Math.min(w / iw, h / ih);
+      var dw = iw * sc, dh = ih * sc;
+      c.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      return;
     }
     c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
@@ -222,7 +290,7 @@
     opts = opts || {};
     var maxBottom = opts.maxBottom || H - 40;
     var size = opts.size || 30;
-    while (size >= 16) {
+    while (size >= 20) {
       var lh = size * 1.45;
       var need = 0;
       c.font = "500 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
@@ -232,9 +300,11 @@
       if (y + need <= maxBottom) break;
       size -= 2;
     }
+    if (size < 20) size = 20;
     var lh = size * 1.45;
     c.font = "500 " + size + "px 'Segoe UI', Roboto, Arial, sans-serif";
     var cy = y;
+    DIAG.fonts.bullets = size;
     list.forEach(function (b) {
       c.beginPath();
       c.arc(x + size * 0.45, cy - size * 0.32, size * 0.22, 0, Math.PI * 2);
@@ -244,8 +314,10 @@
       c.textAlign = "left";
       var lines = wrap(c, b, w - size * 1.4);
       lines.forEach(function (ln, i) { c.fillText(ln, x + size * 1.1, cy + i * lh); });
+      pushBox("bullet", x, cy - size * 0.8, w, lines.length * lh, size);
       cy += lines.length * lh + size * 0.35;
     });
+    if (cy > maxBottom + 2) DIAG.overflow = true;
     return cy;
   }
 
@@ -276,6 +348,7 @@
       var t = fitFont(c, state.title, maxW, [62, 56, 50, 44], 4, 1.16);
       c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
       var titleLines = t.lines;
+      DIAG.fonts.title = t.size;
       var subSize = 32;
       var subLines = wrap(c, state.subtitle, maxW);
       var headerH = pad + badgeH + titleLines.length * t.lh + 12 + subLines.length * (subSize * 1.3) + 26;
@@ -295,10 +368,11 @@
       if (badge) badgeChip(c, badge, pad, y - 92, "#ffffff", p.accent, 28);
       c.fillStyle = "#ffffff";
       c.textAlign = "left";
-      y = drawLines(c, titleLines, pad, y + t.size * 0.92, t.lh) + 12;
+      y = drawLines(c, titleLines, pad, y + t.size * 0.92, t.lh, "left", "title") + 12;
       c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.subtitle = subSize;
       c.fillStyle = "rgba(255,255,255,0.92)";
-      drawLines(c, subLines, pad, y + subSize, subSize * 1.3);
+      drawLines(c, subLines, pad, y + subSize, subSize * 1.3, "left", "subtitle");
 
       /* фото */
       var bl = bullets();
@@ -337,15 +411,17 @@
 
       var t = fitFont(c, state.title, w, [54, 48, 42, 36], 5, 1.18);
       c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.title = t.size;
       c.fillStyle = p.text;
       c.textAlign = "left";
-      y = drawLines(c, t.lines, x, y + t.size * 0.92, t.lh) + 8;
+      y = drawLines(c, t.lines, x, y + t.size * 0.92, t.lh, "left", "title") + 8;
 
       var subSize = 30;
       c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.subtitle = subSize;
       c.fillStyle = p.sub;
       var subLines = wrap(c, state.subtitle, w);
-      y = drawLines(c, subLines, x, y + subSize, subSize * 1.3) + 34;
+      y = drawLines(c, subLines, x, y + subSize, subSize * 1.3, "left", "subtitle") + 34;
 
       /* характеристики списком: точка + текст, разделитель ниже строки */
       var bl = bullets();
@@ -412,16 +488,18 @@
       var pad = 70, maxW = W - pad * 2;
       var t = fitFont(c, state.title, maxW, [58, 50, 44, 38], 4, 1.16);
       c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.title = t.size;
       c.fillStyle = "#ffffff";
       c.textAlign = "left";
       var y = 880 + t.size * 0.92;
-      y = drawLines(c, t.lines, pad, y, t.lh) + 8;
+      y = drawLines(c, t.lines, pad, y, t.lh, "left", "title") + 8;
 
       var subSize = 30;
       c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.subtitle = subSize;
       c.fillStyle = "rgba(255,255,255,0.92)";
       var subLines = wrap(c, state.subtitle, maxW);
-      y = drawLines(c, subLines, pad, y + subSize, subSize * 1.3) + 20;
+      y = drawLines(c, subLines, pad, y + subSize, subSize * 1.3, "left", "subtitle") + 20;
 
       var bl = bullets();
       if (bl.length) {
@@ -445,15 +523,17 @@
 
       var t = fitFont(c, state.title, W - 120, [60, 52, 44, 38], 4, 1.16);
       c.font = "800 " + t.size + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.title = t.size;
       c.fillStyle = "#ffffff";
       c.textAlign = "left";
-      y = drawLines(c, t.lines, 60, y + t.size * 0.92, t.lh) + 8;
+      y = drawLines(c, t.lines, 60, y + t.size * 0.92, t.lh, "left", "title") + 8;
 
       var subSize = 30;
       c.font = "400 " + subSize + "px 'Segoe UI', Roboto, Arial, sans-serif";
+      DIAG.fonts.subtitle = subSize;
       c.fillStyle = "rgba(255,255,255,0.88)";
       var subLines = wrap(c, state.subtitle, W - 120);
-      y = drawLines(c, subLines, 60, y + subSize, subSize * 1.3) + 22;
+      y = drawLines(c, subLines, 60, y + subSize, subSize * 1.3, "left", "subtitle") + 22;
 
       var bl = bullets();
       if (bl.length) {
@@ -467,8 +547,13 @@
     if (!ctx) return;
     ctx.save();
     ctx.clearRect(0, 0, W, H);
+    DIAG.fonts = {}; DIAG.boxes = []; DIAG.warnings = []; DIAG.overflow = false;
     DRAW[state.template](ctx);
     ctx.restore();
+    /* водяной знак / логотип поверх готовой карточки */
+    if (window.KartografWatermark && window.KartografWatermark.draw) {
+      try { window.KartografWatermark.draw(ctx, W, H); } catch (e) { /* не ломаем рендер */ }
+    }
     var lbl = $("preview");
     if (lbl) lbl.setAttribute("aria-label",
       "Предпросмотр инфографики 900 на 1200 пикселей: шаблон " + tpl().name +
@@ -1025,4 +1110,44 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  /* Мост для модуля умных функций (ai.js): смена состояния, фокус кадра,
+     режим вписывания, диагностика вёрстки, тарифные проверки. */
+  window.KartografApp = {
+    version: "7",
+    getState: function () { return state; },
+    setState: function (patch, opts) {
+      Object.keys(patch || {}).forEach(function (k) { state[k] = patch[k]; });
+      save();
+      if (!opts || opts.render !== false) { syncUI(); render(); }
+      return state;
+    },
+    getImage: function () { return image; },
+    setImage: function (img, opts) {
+      image = img || null;
+      if (opts && opts.persist !== false) savePhoto(img ? img.src : null);
+      render();
+      return image;
+    },
+    setFocus: function (x, y) { FOCUS = { x: x, y: y }; render(); },
+    getFocus: function () { return { x: FOCUS.x, y: FOCUS.y }; },
+    setFitMode: function (m) { FIT_MODE = m === "blur" ? "blur" : "cover"; render(); },
+    getFitMode: function () { return FIT_MODE; },
+    diag: function () { return DIAG; },
+    render: function () { render(); },
+    canvas: function () { return canvas; },
+    templates: TEMPLATES,
+    palettes: PALETTES,
+    plans: PLANS,
+    plan: plan,
+    limitReached: limitReached,
+    countExport: countExport,
+    setStatus: setStatus,
+    goToLead: goToLead,
+    bullets: bullets,
+    pal: pal,
+    tpl: tpl,
+    syncPlanUI: syncPlanUI,
+    applyAccess: applyAccess
+  };
 })();

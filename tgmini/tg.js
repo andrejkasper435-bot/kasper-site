@@ -11,14 +11,16 @@
   "use strict";
 
   var API = "https://kartograf-pay.spru.run";
+  /* Сервер бота: проверка подписи initData и список карточек. */
+  var BOT_API = "https://kasper-card-studio.spru.run";
 
   var CONFIG = {
     // Сюда НЕ вписывается токен бота. Проверка подписи идёт на сервере.
     secret: "",
     // Username бота без @ — заполняется владельцем после создания бота через @BotFather.
-    // Пока пусто, кнопка «Открыть в Telegram» скрыта, ошибок нет.
-    botUsername: "",
-    api: API
+    botUsername: "kasper_card_studio_bot",
+    api: API,
+    botApi: BOT_API
   };
 
   function tg() {
@@ -71,7 +73,7 @@
       return;
     }
 
-    fetch(CONFIG.api + "/tg/verify", {
+    fetch(CONFIG.botApi + "/tg/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ init_data: initData })
@@ -80,6 +82,8 @@
         if (res.status === 200 && res.data && res.data.ok) {
           window.TG_AUTH.mode = "telegram";
           window.TG_AUTH.user = res.data.user || {};
+          window.TG_AUTH.session = res.data.session || "";
+          window.TG_AUTH.initData = initData;
           setText("Вы вошли как " + (res.data.user.username ? "@" + res.data.user.username
             : (res.data.user.first_name || "пользователь Telegram")) + ".", true);
         } else if (res.status === 503) {
