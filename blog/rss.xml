@@ -13,6 +13,13 @@
     <description>Приложение для самозанятых: расчёт налога НПД 4 % и 6 %, контроль лимита 2,4 млн ₽, напоминания о сроках и чек 54-ФЗ в PDF и PNG для «Мой налог».</description>
   </item>
   <item>
+    <title>Карточка в Telegram — Mini App для селлеров WB и Ozon</title>
+    <link>https://kasper-vercel.vercel.app/tgmini/</link>
+    <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/tgmini/</guid>
+    <description>Telegram Mini App: генератор инфографики для карточек Wildberries и Ozon прямо в мессенджере. Шаблоны, экспорт PNG 900×1200 и PDF. Тарифы: 299 ₽/мес (10 карточек) и 699 ₽/мес (40 карточек).</description>
+  </item>
+  <item>
     <title>Картограф — генератор инфографики для карточек WB и Ozon</title>
     <link>https://kasper-vercel.vercel.app/kartograf/</link>
     <pubDate>Fri, 25 Dec 2026 12:00:00 +0300</pubDate>
