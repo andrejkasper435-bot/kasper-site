@@ -294,7 +294,7 @@
   }
 
   function loadDemo() {
-    loadFile2("/reels/img/demo-photo.jpg", "Демо-кадр", "photo");
+    loadFile2("img/demo-photo.jpg", "Демо-кадр", "photo");
     state.hook = "3 способа продать быстрее";
     state.hookSub = "Собираем вертикальный ролик за 5 минут";
     state.captions = ["Показываем товар крупно", "**Цена** без перегруза", "Отзывы покупателей", "**Осталось** 12 штук"];
@@ -551,7 +551,7 @@
   }
 
   /* ---------- OCR (Tesseract, локально) ---------- */
-  var OCR_BASE = "/npd/ocr";
+  var OCR_BASE = "../npd/ocr";
   var ocrWorker = null;
   function loadScript(src) {
     return new Promise(function (res, rej) {
@@ -756,7 +756,7 @@
     setLicenseBadge(!!state.license);
     if (location.search.indexOf("demo=1") >= 0) loadDemo();
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/reels/sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js").catch(function () {});
     }
     // тёмная тема по системе
     var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;

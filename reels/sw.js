@@ -42,7 +42,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === "navigate" || url.pathname.indexOf("/reels/") === 0) {
+  if (req.mode === "navigate" || url.pathname.indexOf("/reels/") >= 0 || url.pathname.indexOf("/kasper-site/reels/") >= 0) {
     e.respondWith(fetch(req).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
