@@ -6,10 +6,10 @@
 <title>Калькулятор НПД — налог и чеки самозанятого</title>
 <meta name="description" content="Калькулятор НПД: расчёт налога 4 % и 6 %, лимит дохода 2,4 млн ₽ в год, налоговый бонус 10 000 ₽, добровольные пенсионные взносы СФР, лимит 60 часов на платформе, чек самозанятого в PDF и PNG по формату 54-ФЗ, напоминания о сроках. Тарифы: Базовый 199 ₽/мес, Премиум 299 ₽/мес. Всё работает в браузере, данные никуда не уходят.">
 <link rel="canonical" href="https://kasper-vercel.vercel.app/npd/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/npd/manifest.json">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF7EE">
-<link rel="apple-touch-icon" href="/npd/img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,8 +18,8 @@
 <meta property="og:title" content="Калькулятор НПД — налог и чеки самозанятого">
 <meta property="og:description" content="Налог 4 % и 6 %, лимит 2,4 млн ₽, расчёт ставки, чек самозанятого в PDF и PNG, напоминания о сроках. Тарифы: 199 ₽/мес и 299 ₽/мес.">
 <meta property="og:url" content="https://kasper-vercel.vercel.app/npd/">
-<link rel="preload" as="image" href="/npd/img/illu-hero.webp">
-<link rel="stylesheet" href="/npd/style.css">
+<link rel="preload" as="image" href="img/illu-hero.webp">
+<link rel="stylesheet" href="style.css">
 <script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"utm_source");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-npd",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -45,12 +45,12 @@
   <div class="wrap top-in">
     <span class="brand">Калькулятор НПД</span>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="/npd/#calc">Калькулятор</a>
-      <a href="/npd/#new2026">Расчёты 2026</a>
-      <a href="/npd/#check">Чек</a>
-      <a href="/npd/#remind">Напоминания</a>
-      <a href="/npd/#pricing">Тарифы</a>
-      <a href="/npd/#lead">Оформить подписку</a>
+      <a href="index.html#calc">Калькулятор</a>
+      <a href="index.html#new2026">Расчёты 2026</a>
+      <a href="index.html#check">Чек</a>
+      <a href="index.html#remind">Напоминания</a>
+      <a href="index.html#pricing">Тарифы</a>
+      <a href="index.html#lead">Оформить подписку</a>
     </nav>
     <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">☾ Тёмная тема</button>
   </div>
@@ -64,8 +64,8 @@
       <p class="lead">Считайте налог 4 % и 6 %, следите за лимитом 2,4 млн ₽ в год, считайте ставку и цену заказа и выпускайте чеки по 54-ФЗ в PDF и PNG. Всё считается у вас в браузере — данные никуда не отправляются.</p>
       <p class="price">Базовый — 199 ₽/мес · Премиум — 299 ₽/мес · год — со скидкой 20 %</p>
       <div class="hero-actions">
-        <a class="cta" href="/npd/#calc">Открыть калькулятор</a>
-        <a class="cta-ghost" href="/npd/#check">Сделать чек</a>
+        <a class="cta" href="index.html#calc">Открыть калькулятор</a>
+        <a class="cta-ghost" href="index.html#check">Сделать чек</a>
       </div>
       <ul class="facts">
         <li><b>Четыре калькулятора:</b> налог с дохода, лимит 2,4 млн ₽, ставка от заказа и цена «чтобы осталось»</li>
@@ -75,7 +75,7 @@
       </ul>
     </div>
     <aside>
-      <img class="hero-art" src="/npd/img/illu-hero.webp" width="1400" height="1050" alt="Самозанятый считает налог НПД в телефоне: расчёт налога и монеты" fetchpriority="high">
+      <img class="hero-art" src="img/illu-hero.webp" width="1400" height="1050" alt="Самозанятый считает налог НПД в телефоне: расчёт налога и монеты" fetchpriority="high">
       <div class="card-mini" style="margin-top:18px">
         <h2 style="font-size:20px">Налог НПД</h2>
         <div class="mini-table" id="mini-table">
@@ -99,32 +99,32 @@
     <p class="section-sub">Семь рабочих сценариев самозанятого: расчёт налога, контроль лимита, чек для клиента, сроки уплаты, налоговый бонус 10 000 ₽, добровольные пенсионные взносы и лимит 60 часов на цифровой платформе.</p>
     <div class="feats">
       <article class="feat">
-        <img src="/npd/img/illu-tax.webp" width="1400" height="1050" alt="Калькулятор налога и монеты: расчёт НПД 4 % и 6 %" loading="lazy">
+        <img src="img/illu-tax.webp" width="1400" height="1050" alt="Калькулятор налога и монеты: расчёт НПД 4 % и 6 %" loading="lazy">
         <h3>Налог 4 % и 6 %</h3>
         <p>Доход за месяц, квартал или год — налог, сумма на руки и напоминание, когда пора платить.</p>
       </article>
       <article class="feat">
-        <img src="/npd/img/illu-limit.webp" width="1400" height="1050" alt="Банка с монетами: лимит дохода 2,4 млн ₽ в год" loading="lazy">
+        <img src="img/illu-limit.webp" width="1400" height="1050" alt="Банка с монетами: лимит дохода 2,4 млн ₽ в год" loading="lazy">
         <h3>Лимит 2,4 млн ₽</h3>
         <p>Приложение считает остаток лимита и предупреждает заранее, когда пора переходить на УСН.</p>
       </article>
       <article class="feat">
-        <img src="/npd/img/illu-check.webp" width="1400" height="1050" alt="Чек самозанятого 54-ФЗ и телефон с подтверждением оплаты" loading="lazy">
+        <img src="img/illu-check.webp" width="1400" height="1050" alt="Чек самозанятого 54-ФЗ и телефон с подтверждением оплаты" loading="lazy">
         <h3>Чек по 54-ФЗ</h3>
         <p>Форма чека самозанятого: НПД, без НДС. Готовый файл в PDF или PNG — для «Мой налог» и для клиента.</p>
       </article>
       <article class="feat">
-        <img src="/npd/img/illu-remind.webp" width="1400" height="1050" alt="Календарь с напоминанием о сроке уплаты налога" loading="lazy">
+        <img src="img/illu-remind.webp" width="1400" height="1050" alt="Календарь с напоминанием о сроке уплаты налога" loading="lazy">
         <h3>Сроки уплаты</h3>
         <p>Налог — до 28-го числа, декларация — до 25-го. Приложение хранит даты и показывает, сколько дней осталось.</p>
       </article>
       <article class="feat">
-        <img src="/npd/img/illu-tax.webp" width="1400" height="1050" alt="Расчёт налогового бонуса 10 000 ₽ и раздельный доход" loading="lazy">
+        <img src="img/illu-tax.webp" width="1400" height="1050" alt="Расчёт налогового бонуса 10 000 ₽ и раздельный доход" loading="lazy">
         <h3>Бонус 10 000 ₽</h3>
         <p>Считает налог раздельно по физлицам и юрлицам и показывает, когда сработает сниженная ставка 3 % и 4 %.</p>
       </article>
       <article class="feat">
-        <img src="/npd/img/illu-limit.webp" width="1400" height="1050" alt="Добровольные пенсионные взносы и лимит 60 часов" loading="lazy">
+        <img src="img/illu-limit.webp" width="1400" height="1050" alt="Добровольные пенсионные взносы и лимит 60 часов" loading="lazy">
         <h3>Взносы и 60 часов</h3>
         <p>Пенсионные взносы 2026: баллы и стаж. И проверка лимита 60 часов на заказчика через цифровую платформу.</p>
       </article>
@@ -517,13 +517,13 @@
     <h2>Приложение для Android</h2>
     <p class="section-sub">Тот же калькулятор отдельным файлом: ставится как обычное приложение, без Google Play. После первого открытия работает и без интернета.</p>
     <div class="apk-card">
-      <img src="/npd/img/icon-512.png" width="512" height="512" alt="Иконка приложения Калькулятор НПД">
+      <img src="img/icon-512.png" width="512" height="512" alt="Иконка приложения Калькулятор НПД">
       <div class="apk-txt">
         <h3>Картограф НПД 1.0 — APK</h3>
         <p>Подписанный релизный файл для Android: калькулятор налога, лимит 2,4 млн ₽, чек 54-ФЗ, напоминания. Установка: скачать файл, разрешить установку из этого источника, открыть.</p>
         <p class="muted">Версия 1.0 · размер около 13 КБ · данные никуда не отправляются.</p>
       </div>
-      <a class="btn" href="/downloads/Kartograf-NPD-1.1.apk" download>Скачать APK</a>
+      <a class="btn" href="../downloads/Kartograf-NPD-1.1.apk" download>Скачать APK</a>
     </div>
   </section>
 
@@ -598,12 +598,12 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© 2026 Каспер · <a href="/npd/">Калькулятор НПД</a> · <a href="/kartograf/">Картограф</a> · <a href="/">Рекламные услуги</a> · <a href="/policy.html">Политика данных</a> · <a href="/offer.html">Оферта и реквизиты</a></p>
+    <p>© 2026 Каспер · <a href="index.html">Калькулятор НПД</a> · <a href="../kartograf/index.html">Картограф</a> · <a href="../index.html">Рекламные услуги</a> · <a href="../policy.html">Политика данных</a> · <a href="../offer.html">Оферта и реквизиты</a></p>
   </div>
 </footer>
 
-<script src="/npd/app.js"></script>
-<script src="/npd/modern.js"></script>
-<script src="/npd/ai.js"></script>
+<script src="app.js"></script>
+<script src="modern.js"></script>
+<script src="ai.js"></script>
 </body>
 </html>
