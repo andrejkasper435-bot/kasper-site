@@ -19,7 +19,7 @@
     PLANS: {
       basic: 990,
       max: 1500,
-      ultra: 2490
+      ultra: 2200
     },
     RECURRING_DAYS: 30
   };
@@ -78,6 +78,21 @@
     return post("/pay/manual", { plan: planKey, email: email || "" });
   }
 
+
+  /* 6. Оплата напрямую на карту (НПД): сервер выдаёт лицензионный ключ и реквизиты.
+     Покупатель платит на карту, присылает ключ в Telegram — владелец активирует
+     доступ через /pay/activate, покупатель проверяет ключ через /pay/check. */
+  function requestLicense(planKey, email) {
+    if (!CONFIG.PLANS[planKey]) return Promise.reject(new Error("Неизвестный тариф: " + planKey));
+    return post("/pay/request", { plan: planKey, email: email || "", app: "kartograf" });
+  }
+
+  function checkLicense(email, license) {
+    return fetch(CONFIG.ENDPOINT + "/pay/check?email=" + encodeURIComponent(email || "") +
+                 "&license=" + encodeURIComponent(license || ""))
+      .then(function (res) { return res.json(); });
+  }
+
   function status() {
     return fetch(CONFIG.ENDPOINT + "/health")
       .then(function (res) { return res.json(); })
@@ -109,6 +124,8 @@
     cancelSubscription: cancelSubscription,
     checkStatus: checkStatus,
     requestManualPayment: requestManualPayment,
+    requestLicense: requestLicense,
+    checkLicense: checkLicense,
     status: status
   };
 })(window);

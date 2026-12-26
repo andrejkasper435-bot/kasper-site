@@ -319,3 +319,16 @@ button[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
 .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;
   background:linear-gradient(135deg,#e6c065,#c9973f);color:#0a0f1f;font-weight:800;font-size:16px;
   display:flex;align-items:center;justify-content:center}
+
+/* Оплата: реквизиты и ввод ключа */
+.res-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.res-list li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 17px; }
+.res-list li:last-child { border-bottom: 0; }
+.res-list li span { color: var(--muted); }
+.res-list li b { font-weight: 700; text-align: right; word-break: break-word; }
+.res-note { font-size: 16px; color: var(--muted); margin: 0 0 10px; }
+.res-note.warn { color: var(--gold-soft); }
+.keyform { max-width: 520px; margin-top: 8px; }
+.keyform label { display: block; font-weight: 700; font-size: 18px; margin: 18px 0 8px; color: var(--gold-soft); }
+.keyform input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-soft); background: #eceff3; color: #14161c; font-size: 17px; }
+.out-sub { font-size: 22px; }

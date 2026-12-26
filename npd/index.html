@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор НПД — налог и чеки самозанятого</title>
-<meta name="description" content="Калькулятор НПД: расчёт налога 4 % и 6 %, лимит дохода 2,4 млн ₽ в год, расчёт ставки и цены заказа, чек самозанятого в PDF и PNG по формату 54-ФЗ, напоминания о сроках. Тарифы: Базовый 199 ₽/мес, Премиум 299 ₽/мес. Всё работает в браузере, данные никуда не уходят.">
+<meta name="description" content="Калькулятор НПД: расчёт налога 4 % и 6 %, лимит дохода 2,4 млн ₽ в год, налоговый бонус 10 000 ₽, добровольные пенсионные взносы СФР, лимит 60 часов на платформе, чек самозанятого в PDF и PNG по формату 54-ФЗ, напоминания о сроках. Тарифы: Базовый 199 ₽/мес, Премиум 299 ₽/мес. Всё работает в браузере, данные никуда не уходят.">
 <link rel="canonical" href="https://kasper-vercel.vercel.app/npd/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
@@ -46,6 +46,7 @@
     <span class="brand">Калькулятор НПД</span>
     <nav class="nav" aria-label="Основная навигация">
       <a href="index.html#calc">Калькулятор</a>
+      <a href="index.html#new2026">Расчёты 2026</a>
       <a href="index.html#check">Чек</a>
       <a href="index.html#remind">Напоминания</a>
       <a href="index.html#pricing">Тарифы</a>
@@ -86,7 +87,7 @@
 
   <section class="wrap section">
     <h2>Что внутри</h2>
-    <p class="section-sub">Четыре рабочих сценария самозанятого: расчёт налога, контроль лимита, чек для клиента и сроки уплаты.</p>
+    <p class="section-sub">Семь рабочих сценариев самозанятого: расчёт налога, контроль лимита, чек для клиента, сроки уплаты, налоговый бонус 10 000 ₽, добровольные пенсионные взносы и лимит 60 часов на цифровой платформе.</p>
     <div class="feats">
       <article class="feat">
         <img src="img/illu-tax.webp" width="1400" height="1050" alt="Калькулятор налога и монеты: расчёт НПД 4 % и 6 %" loading="lazy">
@@ -107,6 +108,16 @@
         <img src="img/illu-remind.webp" width="1400" height="1050" alt="Календарь с напоминанием о сроке уплаты налога" loading="lazy">
         <h3>Сроки уплаты</h3>
         <p>Налог — до 28-го числа, декларация — до 25-го. Приложение хранит даты и показывает, сколько дней осталось.</p>
+      </article>
+      <article class="feat">
+        <img src="img/illu-tax.webp" width="1400" height="1050" alt="Расчёт налогового бонуса 10 000 ₽ и раздельный доход" loading="lazy">
+        <h3>Бонус 10 000 ₽</h3>
+        <p>Считает налог раздельно по физлицам и юрлицам и показывает, когда сработает сниженная ставка 3 % и 4 %.</p>
+      </article>
+      <article class="feat">
+        <img src="img/illu-limit.webp" width="1400" height="1050" alt="Добровольные пенсионные взносы и лимит 60 часов" loading="lazy">
+        <h3>Взносы и 60 часов</h3>
+        <p>Пенсионные взносы 2026: баллы и стаж. И проверка лимита 60 часов на заказчика через цифровую платформу.</p>
       </article>
     </div>
   </section>
@@ -180,6 +191,75 @@
       <div class="app-preview" id="order-out">
         <h3 class="out-title">Результат</h3>
         <div id="order-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="new2026" class="wrap section">
+    <h2>Расчёты 2026: бонус, раздельный доход, взносы</h2>
+    <p class="section-sub">Три новых сценария, которые в 2026 году реально влияют на деньги: налоговый бонус 10 000 ₽ (ставка 3 % вместо 4 %), раздельный доход от физлиц и юрлиц, и добровольные пенсионные взносы в СФР.</p>
+
+    <div class="app-grid">
+      <div class="app-form">
+        <label for="n-ph">Доход с физлиц за период, ₽</label>
+        <input id="n-ph" type="text" inputmode="numeric" placeholder="Например: 120 000">
+
+        <label for="n-lg">Доход с юрлиц и ИП за период, ₽</label>
+        <input id="n-lg" type="text" inputmode="numeric" placeholder="Например: 50 000">
+
+        <label for="n-prior-f">Доход с начала года с физлиц (кроме этого периода), ₽</label>
+        <input id="n-prior-f" type="text" inputmode="numeric" placeholder="Например: 150 000">
+
+        <label for="n-prior-l">Доход с начала года с юрлиц (кроме этого периода), ₽</label>
+        <input id="n-prior-l" type="text" inputmode="numeric" placeholder="Например: 40 000">
+
+        <div class="btns">
+          <button type="button" class="btn" id="n-btn">Посчитать налог 2026</button>
+          <button type="button" class="btn ghost" id="n-csv">Выгрузить отчёт (CSV)</button>
+        </div>
+        <p class="muted" id="n-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Результат</h3>
+        <div id="n-result"></div>
+      </div>
+    </div>
+
+    <div class="app-grid" style="margin-top:18px">
+      <div class="app-form">
+        <label for="p-sum">Пенсионные взносы за 2026 год, ₽</label>
+        <input id="p-sum" type="text" inputmode="numeric" placeholder="Например: 71 525,52">
+
+        <label for="p-years">Сколько лет стажа хотите набрать</label>
+        <input id="p-years" type="text" inputmode="numeric" placeholder="Например: 30">
+
+        <div class="btns">
+          <button type="button" class="btn" id="p-btn">Посчитать взносы и баллы</button>
+        </div>
+        <p class="muted" id="p-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Результат</h3>
+        <div id="p-result"></div>
+      </div>
+    </div>
+
+    <div class="app-grid" style="margin-top:18px">
+      <div class="app-form">
+        <label for="h-hours">Часов в месяц на маркетплейсе (цифровая платформа)</label>
+        <input id="h-hours" type="text" inputmode="numeric" placeholder="Например: 60">
+
+        <label for="h-months">Сколько месяцев подряд</label>
+        <input id="h-months" type="text" inputmode="numeric" placeholder="Например: 6">
+
+        <div class="btns">
+          <button type="button" class="btn" id="h-btn">Проверить риск</button>
+        </div>
+        <p class="muted" id="h-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="app-preview">
+        <h3 class="out-title">Результат</h3>
+        <div id="h-result"></div>
       </div>
     </div>
   </section>
@@ -285,7 +365,7 @@
         <button type="button" class="btn" data-plan="npd_premium">Оформить</button>
       </article>
     </div>
-    <p class="muted">Оплата картой напрямую на этой странице: укажите почту, выберите тариф и нажмите «Получить реквизиты для оплаты». Дальше — перевод на карту Т-Банка, чек 54-ФЗ формируете сами в приложении, доступ включаю вручную по ключу.</p>
+    <p class="muted">Оплата картой напрямую на этой странице: укажите почту, выберите тариф и нажмите «Получить реквизиты для оплаты». Дальше — перевод на карту Т-Банка, доступ включаю вручную по ключу. Чек НПД по вашему расчёту продавец выдаёт в «Мой налог» и присылает по почте.</p>
     <p class="muted">Возврат — по первому запросу в течение 7 дней.</p>
   </section>
 
@@ -299,14 +379,14 @@
         <p>Подписанный релизный файл для Android: калькулятор налога, лимит 2,4 млн ₽, чек 54-ФЗ, напоминания. Установка: скачать файл, разрешить установку из этого источника, открыть.</p>
         <p class="muted">Версия 1.0 · размер около 13 КБ · данные никуда не отправляются.</p>
       </div>
-      <a class="btn" href="../downloads/Kartograf-NPD-1.0.apk" download>Скачать APK</a>
+      <a class="btn" href="../downloads/Kartograf-NPD-1.1.apk" download>Скачать APK</a>
     </div>
   </section>
 
   <section id="lead" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
     <p class="section-sub">Укажите почту, Telegram или телефон и тариф — покажем реквизиты и выдадим лицензионный ключ. Оплата на карту, активируем вручную.</p>
-    <p class="muted" id="pay-note" role="note">Оплата картой напрямую: без магазина приложений, без комиссии. Чек 54-ФЗ формируете сами в приложении.</p>
+    <p class="muted" id="pay-note" role="note">Оплата картой напрямую: без магазина приложений, без комиссии. Чек НПД выдаёт продавец в «Мой налог» вручную.</p>
     <form class="lead-form" id="lead-form" novalidate>
       <label for="lead-email">Почта</label>
       <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -363,7 +443,7 @@
       <details><summary>Чеки из этого приложения попадут в «Мой налог»?</summary><p>Нет, чеки формируются локально: это файл PDF или PNG по форме чека 54-ФЗ (НПД, без НДС). Он подходит для «Мой налог» как подтверждение расчёта и для клиента как подтверждение оплаты — отправьте его файл вручную.</p></details>
       <details><summary>Когда платить налог и когда сдавать декларацию?</summary><p>Налог — до 28-го числа месяца, следующего за расчётным. Декларация — до 25-го числа месяца после квартала. Приложение хранит эти даты и показывает, сколько дней осталось.</p></details>
       <details><summary>Нужно ли что-то устанавливать?</summary><p>Не обязательно: всё работает в обычном браузере. На телефон можно добавить приложение на главный экран (PWA) — тогда оно откроется без панели браузера и сможет работать офлайн. Для Android есть и отдельный файл APK.</p></details>
-      <details><summary>Как оплатить?</summary><p>Укажите почту, Telegram или телефон, выберите тариф и нажмите «Получить реквизиты для оплаты» — покажем карту, ИНН и сумму. Оплатите переводом на карту Т-Банка, чек 54-ФЗ сформируйте сами в приложении, затем пришлите лицензионный ключ в Telegram @Andrik4444 — я подтвержу оплату и включу доступ. Ввод ключа и почты активирует подписку.</p></details>
+      <details><summary>Как оплатить?</summary><p>Укажите почту, Telegram или телефон, выберите тариф и нажмите «Получить реквизиты для оплаты» — покажем карту, ИНН и сумму. Оплатите переводом на карту Т-Банка, затем пришлите лицензионный ключ в Telegram @Andrik4444 — я подтвержу оплату и включу доступ. Ввод ключа и почты активирует подписку.</p></details>
       <details><summary>Когда подписка активна?</summary><p>Сразу после подтверждения оплаты. Ключ и почта сохраняются в браузере, поэтому после перезагрузки страницы подписка остаётся. Срок: 30 дней на месячном тарифе, 365 дней на годовом.</p></details>
       <details><summary>Можно ли вернуть оплату?</summary><p>Да — возврат по первому запросу в течение 7 дней. Напишите в Telegram @Andrik4444 с почтой и ключом.</p></details>
     </div>
@@ -372,10 +452,11 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© 2026 Каспер · <a href="index.html">Калькулятор НПД</a> · <a href="../kartograf/index.html">Картограф</a> · <a href="../index.html">Рекламные услуги</a> · <a href="../policy.html">Политика данных</a></p>
+    <p>© 2026 Каспер · <a href="index.html">Калькулятор НПД</a> · <a href="../kartograf/index.html">Картограф</a> · <a href="../index.html">Рекламные услуги</a> · <a href="../policy.html">Политика данных</a> · <a href="../offer.html">Оферта и реквизиты</a></p>
   </div>
 </footer>
 
 <script src="app.js"></script>
+<script src="modern.js"></script>
 </body>
 </html>

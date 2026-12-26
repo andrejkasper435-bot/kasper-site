@@ -2,11 +2,12 @@
    Область действия ограничена /npd/, остальные страницы сайта не затрагиваются.
    HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
    статику — из кэша с обновлением в фоне. */
-var CACHE = "npd-v2";
+var CACHE = "npd-v4";
 var ASSETS = [
   "./",
   "./index.html",
   "./app.js",
+  "./modern.js",
   "./style.css",
   "./manifest.json",
   "./fonts/manrope-cyrillic.woff2",
@@ -71,6 +72,23 @@ self.addEventListener("fetch", function (event) {
         return caches.match(req).then(function (cached) {
           return cached || caches.match("./index.html");
         });
+      })
+    );
+    return;
+  }
+
+  /* Скрипты и стили: сеть вперёд, кэш — офлайн-фолбэк.
+     Иначе пользователь месяц получает старую логику расчётов. */
+  if (/\.(js|css)(\?|$)/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200 && res.type === "basic") {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req);
       })
     );
     return;
