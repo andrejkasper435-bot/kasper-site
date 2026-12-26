@@ -2,12 +2,13 @@
    Область действия ограничена /npd/, остальные страницы сайта не затрагиваются.
    HTML отдаём сначала из сети (иначе пользователь видит устаревшие тарифы),
    статику — из кэша с обновлением в фоне. */
-var CACHE = "npd-v4";
+var CACHE = "npd-v5";
 var ASSETS = [
   "./",
   "./index.html",
   "./app.js",
   "./modern.js",
+  "./ai.js",
   "./style.css",
   "./manifest.json",
   "./fonts/manrope-cyrillic.woff2",
@@ -22,7 +23,14 @@ var ASSETS = [
   "./img/illu-tax.webp",
   "./img/illu-limit.webp",
   "./img/illu-check.webp",
-  "./img/illu-remind.webp"
+  "./img/illu-remind.webp",
+  "./ocr/tesseract.min.js",
+  "./ocr/worker.min.js",
+  "./ocr/tesseract-core-simd-lstm.wasm.js",
+  "./ocr/tesseract-core-simd-lstm.wasm",
+  "./ocr/tesseract-core-lstm.wasm.js",
+  "./ocr/tesseract-core-lstm.wasm",
+  "./ocr/rus.traineddata.gz"
 ];
 
 self.addEventListener("install", function (event) {
