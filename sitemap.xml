@@ -60,7 +60,12 @@
   <url><loc>https://kasper-vercel.vercel.app/arb/alfa-kreditka-339/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/zanfin-zaym-412/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/pampadu-2684-yandeks-pay/</loc><priority>0.6</priority></url>
-  <url><loc>https://kasper-vercel.vercel.app/arb/pampadu-1089-vtb-akc/</loc><priority>0.6</priority></url>
+  <url>
+    <loc>https://kasper-vercel.vercel.app/arb/pampadu-1353-psb-kechbek/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.3</priority>
+  </url>
+<url><loc>https://kasper-vercel.vercel.app/arb/pampadu-1089-vtb-akc/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/ozon-regbiz/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/ozon-internet-ekv/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/ozon-rko-biznes/</loc><priority>0.6</priority></url>
