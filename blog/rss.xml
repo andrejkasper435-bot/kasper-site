@@ -404,5 +404,12 @@
     <guid>https://kasper-vercel.vercel.app/video/</guid>
     <description>Генератор видео-обложек для маркетплейсов: фото товара превращается в вертикальный ролик 1080×1920 с движением, переходами, текстом и ценой. Шаблоны WB/Ozon, экспорт MP4 и PNG-превью. Тарифы: 1 490 ₽/мес и 12 900 ₽/год.</description>
   </item>
+  <item>
+    <title>Reels-редактор — вертикальные ролики для Reels, Shorts и TikTok</title>
+    <link>https://kasper-vercel.vercel.app/reels/</link>
+    <pubDate>Sat, 26 Dec 2026 16:00:00 +0300</pubDate>
+    <guid>https://kasper-vercel.vercel.app/reels/</guid>
+    <description>Редактор вертикального видео 1080×1920: нарезка по движению, крючок в первые 3 секунды, каптионы с акцентом, музыка и нормализация звука, шаблоны WB/Ozon/TikTok, экспорт MP4. Тарифы: 990 ₽/мес и 8 900 ₽/год.</description>
+  </item>
 </channel>
 </rss>
