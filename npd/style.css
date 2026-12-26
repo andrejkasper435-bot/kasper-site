@@ -644,6 +644,24 @@ html[data-theme="dark"] body {
     radial-gradient(700px 480px at 50% 104%, rgba(255, 156, 128, .12), transparent 64%);
 }
 html[data-theme="dark"] .top { background: rgba(14, 26, 23, .92); }
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .section h2,
+html[data-theme="dark"] .feat h3,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .card-mini h3,
+html[data-theme="dark"] .out-title,
+html[data-theme="dark"] .faq summary,
+html[data-theme="dark"] .apk-card h3 { color: var(--ink); }
+html[data-theme="dark"] .hero .eyebrow { color: #B6E58A; border-color: rgba(155, 214, 92, .45); }
+html[data-theme="dark"] .price { color: var(--teal-dark); }
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .section-sub,
+html[data-theme="dark"] .apk-card p,
+html[data-theme="dark"] .ticks { color: var(--muted); }
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .feat p { color: var(--muted); }
+html[data-theme="dark"] .mini-row.alt b { color: #B6E58A; }
+html[data-theme="dark"] .mini-row b { color: var(--ink); }
 html[data-theme="dark"] .feat h3,
 html[data-theme="dark"] .card h3,
 html[data-theme="dark"] .card-mini h3,

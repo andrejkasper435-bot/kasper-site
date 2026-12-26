@@ -171,7 +171,7 @@
     if (window.Tesseract) return Promise.resolve(window.Tesseract);
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "/npd/ocr/tesseract.min.js";
+      s.src = "ocr/tesseract.min.js";
       s.onload = function () { resolve(window.Tesseract); };
       s.onerror = function () { reject(new Error("Не удалось загрузить библиотеку распознавания")); };
       document.head.appendChild(s);
@@ -181,9 +181,9 @@
     if (ocrWorker) return Promise.resolve(ocrWorker);
     return loadTesseract().then(function (T) {
       return T.createWorker("rus", 1, {
-        workerPath: "/npd/ocr/worker.min.js",
-        corePath: "/npd/ocr/",
-        langPath: "/npd/ocr/",
+        workerPath: "ocr/worker.min.js",
+        corePath: "ocr/",
+        langPath: "ocr/",
         logger: function (m) {
           if (onProgress && m && typeof m.progress === "number") {
             onProgress(Math.round(m.progress * 100), m.status || "");
