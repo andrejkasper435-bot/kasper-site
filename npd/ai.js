@@ -525,8 +525,8 @@
       return "<li><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></li>";
     }).join("") + "</ul>";
     if (d.total > LIMIT_YEAR) {
-      box.innerHTML += '<p class="res-note bad">Годовой доход " + money(d.total) +
-        " превышает лимит 2 400 000 ₽ — НПД больше не применяется.</p>";
+      box.innerHTML += '<p class="res-note bad">Годовой доход ' + money(d.total) +
+        ' превышает лимит 2 400 000 ₽ — НПД больше не применяется.</p>';
     }
   }
   function exportChartPng() {
