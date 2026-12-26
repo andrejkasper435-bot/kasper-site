@@ -177,13 +177,13 @@
         <button type="button" class="btn" data-plan="Премиум — 2 200 ₽/мес" data-plan-key="ultra">Оформить</button>
       </article>
     </div>
-    <p class="muted">Оплата картой прямо в приложении, без Google Play; если модуль ещё не подключён, тариф активируется вручную по заявке. При 20 подписчиках это 30 000 ₽ в месяц.</p>
+    <p class="muted">Оплата картой прямо в приложении, без Google Play и без комиссии; тариф включается по лицензионному ключу сразу после оплаты. При 20 подписчиках это 30 000 ₽ в месяц.</p>
   </section>
 
   <section id="lead" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
-    <p class="section-sub">Оставьте контакт и почту — оплата картой откроется сразу, либо я пришлю ссылку и доступ к тарифу. Приём оплаты — ЮKassa (самозанятый, НПД). Чек НПД выдаёт продавец вручную и присылает по почте.</p>
-    <p class="muted" id="pay-note" role="note">Оплата картой прямо здесь. Чек НПД продавец выдаёт в «Мой налог» вручную и присылает по вашей почте. Если магазин ещё не подключён, заявка попадёт в мою таблицу, отвечу в Telegram в течение 2 часов в рабочее время и вышлю ссылку на оплату.</p>
+    <p class="section-sub">Оставьте почту и тариф — покажу реквизиты для оплаты картой и выдам лицензионный ключ. Оплата напрямую на карту Т-Банка, без магазина и без комиссии. Чек НПД выдаёт продавец в «Мой налог» и присылает по почте.</p>
+    <p class="muted" id="pay-note" role="note">Оплата напрямую на карту: реквизиты появятся сразу после заявки. Чек НПД продавец выдаёт в «Мой налог» вручную и присылает по вашей почте. После оплаты пришлите лицензионный ключ в Telegram @Andrik4444 — я подтвержу перевод и включу доступ.</p>
     <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-kartograf">
       <input type="hidden" name="sub1" value="kartograf">
@@ -202,9 +202,23 @@
         <option value="Премиум — 2 200 ₽/мес">Премиум — 2 200 ₽/мес</option>
       </select>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Оплатить подписку</button>
+      <button type="submit">Получить реквизиты для оплаты</button>
       <p class="muted" id="lead-status" role="status" aria-live="polite"></p>
     </form>
+    <div class="app-preview" id="pay-box" hidden></div>
+
+    <h3 class="out-sub" style="margin-top:34px">Ввести лицензионный ключ</h3>
+    <p class="muted">Ключ выдаётся при оформлении подписки. Введите почту и ключ — доступ включится, как только оплата подтверждена.</p>
+    <div class="keyform">
+      <label for="key-email">Почта</label>
+      <input id="key-email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="key-input">Лицензионный ключ</label>
+      <input id="key-input" type="text" placeholder="KSP-XXXX-XXXX" autocapitalize="characters" spellcheck="false">
+      <div class="btns">
+        <button type="button" class="btn" id="key-apply">Проверить ключ</button>
+      </div>
+    </div>
+    <p class="muted" id="key-status" role="status" aria-live="polite"></p>
   </section>
 
   <section id="ios" class="wrap section">

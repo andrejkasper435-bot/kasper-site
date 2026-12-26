@@ -39,6 +39,8 @@
   };
 
   var state = {
+    license: "",
+    licenseEmail: "",
     template: "vygoda",
     palette: "light",
     title: "Название товара",
@@ -93,6 +95,8 @@
       Object.keys(state).forEach(function (k) {
         if (typeof data[k] === "string" && (k !== "plan" || PLANS[data[k]])) state[k] = data[k];
       });
+      state.license = String(data.license || "").toUpperCase();
+      state.licenseEmail = String(data.licenseEmail || "").toLowerCase();
     } catch (e) { /* пусто */ }
   }
 
@@ -815,19 +819,33 @@
         st.textContent = "Заполните имя, контакт и согласие на обработку данных.";
         return;
       }
-      var email = ($("lead-email") ? $("lead-email").value.trim() : "");
+      var email = ($("lead-email") ? $("lead-email").value.trim() : "").toLowerCase();
       var planKey = planSel.value.indexOf("Премиум") === 0 ? "ultra"
         : (planSel.value.indexOf("Максимальный") === 0 ? "max"
         : (planSel.value.indexOf("Базовый") === 0 ? "basic" : ""));
-      /* Платный тариф: сначала пробуем оплату картой прямо в приложении. */
-      if (planKey && email && window.KartografPayment) {
-        st.textContent = "Готовим ссылку на оплату…";
-        window.KartografPayment.createSubscriptionPayment(planKey, email).then(function (r) {
-          if (!r || !r.confirmation_url) throw new Error("no_url");
-          try { localStorage.setItem("kartograf_email", email); } catch (e) {}
-          window.location.href = r.confirmation_url;
-        }).catch(function () {
-          sendLead(name, contact, email, planSel, st);
+      if (!email || email.indexOf("@") === -1) {
+        st.textContent = "Укажите почту — она нужна, чтобы выдать лицензионный ключ и привязать оплату к аккаунту.";
+        return;
+      }
+      if (!planKey) {
+        st.textContent = "Выберите тариф.";
+        return;
+      }
+      st.textContent = "Отправляем заявку…";
+      var box = $("pay-box");
+      if (box) box.hidden = true;
+      /* Оплата напрямую на карту (НПД): сервер выдаёт реквизиты и лицензионный ключ. */
+      if (window.KartografPayment && window.KartografPayment.requestLicense) {
+        window.KartografPayment.requestLicense(planKey, email).then(function (data) {
+          state.license = String(data.license || "").trim().toUpperCase();
+          state.licenseEmail = email;
+          save();
+          renderPayBox(data);
+          st.textContent = "Готово. Оплатите по реквизитам ниже — и пришлите лицензионный ключ в Telegram @Andrik4444, я активирую доступ вручную.";
+          sendLead(name, contact, email, planSel, st, true);
+        }).catch(function (err) {
+          st.textContent = "Не удалось создать заявку (" + (err && err.message ? err.message : "ошибка") +
+            "). Напишите в Telegram @Andrik4444 или попробуйте ещё раз через минуту.";
         });
         return;
       }
@@ -835,8 +853,80 @@
     });
   }
 
+  /* Реквизиты для оплаты картой: сумма, срок, карта, ключ. */
+  function renderPayBox(data) {
+    var box = $("pay-box");
+    if (!box) return;
+    var p = PLANS[data.plan] || null;
+    var pay = data.payment || {};
+    var amount = Number(data.amount) || (p ? p.price : 0);
+    var days = Number(data.days) || 30;
+    box.innerHTML =
+      '<h3 class="out-sub">Оплата подписки «' + esc(p ? p.name : "Картограф") + "»</h3>" +
+      '<ul class="res-list">' +
+      '<li><span>Сумма к оплате</span><b>' + amount + " ₽</b></li>" +
+      '<li><span>Срок доступа</span><b>' + days + " дней</b></li>" +
+      '<li><span>Карта (Т-Банк)</span><b>' + esc(pay.card || "2200 7021 8002 0617") + "</b></li>" +
+      '<li><span>ИНН получателя</span><b>' + esc(pay.inn || "410225542401") + "</b></li>" +
+      '<li><span>Получатель</span><b>' + esc(pay.recipient || "Каспухский Андрей Игоревич") + "</b></li>" +
+      "</ul>" +
+      '<p class="res-note warn">Оплата на карту, активирую вручную. Чек НПД выдаю в «Мой налог» и присылаю по почте.</p>' +
+      '<p class="muted">Ваш лицензионный ключ: <b id="pay-key">' + esc(data.license || "") + "</b>. " +
+      "Пришлите его в Telegram @Andrik4444 после оплаты — я подтвержу перевод и включу доступ. " +
+      "Ключ и почта сохранятся в этом браузере, чтобы потом не вводить заново.</p>" +
+      '<p class="muted">Возврат — по первому запросу в течение 7 дней.</p>';
+    box.hidden = false;
+  }
+
+  /* Ввод лицензионного ключа: проверка на сервере. */
+  function bindKeyForm() {
+    var btn = $("key-apply");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var st = $("key-status");
+      var email = ($("key-email") ? $("key-email").value.trim() : "").toLowerCase();
+      var key = ($("key-input") ? $("key-input").value.trim() : "").toUpperCase();
+      if (!email || !key) {
+        if (st) st.textContent = "Введите почту и лицензионный ключ — они выданы при оформлении подписки.";
+        return;
+      }
+      if (st) st.textContent = "Проверяю ключ…";
+      window.KartografPayment.checkLicense(email, key).then(function (data) {
+        if (data && data.active && PLANS[data.plan]) {
+          state.plan = data.plan;
+          state.license = key;
+          state.licenseEmail = email;
+          save(); syncUI();
+          setStatus("Тариф «" + PLANS[data.plan].name + "» активирован.");
+          if (st) st.textContent = "Тариф «" + PLANS[data.plan].name + "» активирован. Спасибо!";
+        } else if (data && data.found) {
+          state.license = key; state.licenseEmail = email; save();
+          if (st) st.textContent = "Ключ найден, но оплата ещё не подтверждена. Ключ сохранён — как только я подтвержу перевод, введите его ещё раз (или перезагрузите страницу).";
+        } else {
+          if (st) st.textContent = "Ключ не подходит: проверьте почту и ключ. Ключ вида KSP-XXXX-XXXX выдаётся при оформлении подписки.";
+        }
+      }).catch(function () {
+        if (st) st.textContent = "Сервер недоступен — попробуйте ещё раз через минуту. Ключ сохранён в браузере.";
+      });
+    });
+  }
+
+  /* Проверка сохранённой подписки при загрузке страницы. */
+  function refreshSubscription() {
+    if (!state.license || !state.licenseEmail || !window.KartografPayment) { syncUI(); return; }
+    var ki = $("key-input"); if (ki && !ki.value) ki.value = state.license;
+    var ke = $("key-email"); if (ke && !ke.value) ke.value = state.licenseEmail;
+    window.KartografPayment.checkLicense(state.licenseEmail, state.license).then(function (data) {
+      if (data && data.active && PLANS[data.plan]) {
+        state.plan = data.plan; save(); syncUI();
+      } else if (data && !data.found) {
+        state.license = ""; state.licenseEmail = ""; state.plan = ""; save(); syncUI();
+      } else { syncUI(); }
+    }).catch(function () { syncUI(); });
+  }
+
   /* Заявка в трекер (запасной путь, если онлайн-оплата ещё не подключена). */
-  function sendLead(name, contact, email, planSel, st) {
+  function sendLead(name, contact, email, planSel, st, skipManual) {
       st.textContent = "Отправляем заявку…";
       var p = new URLSearchParams(location.search);
       var body = new URLSearchParams();
@@ -856,7 +946,7 @@
       var planKey2 = planSel.value.indexOf("Премиум") === 0 ? "ultra"
         : (planSel.value.indexOf("Максимальный") === 0 ? "max"
         : (planSel.value.indexOf("Базовый") === 0 ? "basic" : "basic"));
-      if (email && window.KartografPayment && window.KartografPayment.requestManualPayment) {
+      if (!skipManual && email && window.KartografPayment && window.KartografPayment.requestManualPayment) {
         try { window.KartografPayment.requestManualPayment(planKey2, email); } catch (e) {}
       }
       fetch(TRACKER, {
@@ -877,16 +967,7 @@
 
   /* Активный тариф: подтверждается на сервере оплаты по почте покупателя. */
   function applyAccess() {
-    var email = "";
-    try { email = localStorage.getItem("kartograf_email") || ""; } catch (e) {}
-    if (!email || !window.KartografPayment || !window.KartografPayment.checkStatus) return;
-    window.KartografPayment.checkStatus(email).then(function (data) {
-      if (data && data.active && data.plan && PLANS[data.plan]) {
-        state.plan = data.plan;
-        save(); syncUI();
-        setStatus("Тариф «" + PLANS[data.plan].name + "» активен.");
-      }
-    }).catch(function () { /* тихо: тариф не подтверждён */ });
+    refreshSubscription();
   }
 
   /* Статус модуля оплаты в интерфейсе + подтверждение возврата после оплаты. */
@@ -934,6 +1015,7 @@
     bindButtons();
     bindPlanButtons();
     bindLeadForm();
+    bindKeyForm();
     render();
     loadPhoto();
     registerSW();
