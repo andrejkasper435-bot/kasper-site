@@ -952,8 +952,8 @@
       '<li><span>Сумма к оплате</span><b>' + amount + " ₽</b></li>" +
       '<li><span>Срок доступа</span><b>' + days + " дней</b></li>" +
       '<li><span>Карта (Т-Банк)</span><b>' + esc(pay.card || "2200 7021 8002 0617") + "</b></li>" +
-      '<li><span>ИНН получателя</span><b>' + esc(pay.inn || "410225542401") + "</b></li>" +
-      '<li><span>Получатель</span><b>' + esc(pay.recipient || "Каспухский Андрей Игоревич") + "</b></li>" +
+      '<li><span>ИНН получателя</span><b>' + esc(pay.inn || "указывается в чеке НПД") + "</b></li>" +
+      '<li><span>Получатель</span><b>' + esc(pay.recipient || "Каспер") + "</b></li>" +
       "</ul>" +
       '<p class="res-note warn">Оплата на карту, активирую вручную. Чек НПД выдаю в «Мой налог» и присылаю по почте.</p>' +
       '<p class="muted">Ваш лицензионный ключ: <b id="pay-key">' + esc(data.license || "") + "</b>. " +

@@ -530,8 +530,8 @@
       '<li><span>Сумма к оплате</span><b>' + esc(String(data.amount || plan.price)) + " ₽</b></li>" +
       '<li><span>Срок доступа</span><b>' + esc(String(data.days || plan.days)) + " дн.</b></li>" +
       '<li><span>Карта (Т-Банк)</span><b>' + esc(pay.card || "2200 7021 8002 0617") + "</b></li>" +
-      '<li><span>ИНН получателя</span><b>' + esc(pay.inn || "410225542401") + "</b></li>" +
-      '<li><span>Получатель</span><b>' + esc(pay.recipient || "Каспухский Андрей Игоревич") + "</b></li>" +
+      '<li><span>ИНН получателя</span><b>' + esc(pay.inn || "указывается в чеке НПД") + "</b></li>" +
+      '<li><span>Получатель</span><b>' + esc(pay.recipient || "Каспер") + "</b></li>" +
       "</ul>" +
       '<p class="note">Оплата на карту, доступ активирую вручную. Чек самозанятого выдаю в «Мой налог» и присылаю на почту.</p>' +
       '<p class="muted">Ваш лицензионный ключ: <b id="pay-key">' + esc(data.license || "") + "</b>. " +
