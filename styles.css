@@ -262,3 +262,12 @@ main.wrap ul{padding-left:22px}
 .shots figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
 .shot-single{max-width:340px}
 .shot-single img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+
+/* --- Форма заявки: оффер, мелкая строка, Telegram-альтернатива, якорь --- */
+form.lead-form .form-fine{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+form.lead-form .form-alt{margin:4px 0 0;font-size:14px;color:var(--ink)}
+form.lead-form .form-alt a{color:#1d7fb0;font-weight:600;text-decoration:none}
+form.lead-form .form-alt a:hover{text-decoration:underline}
+.lead-anchor-bar{display:flex;justify-content:center;padding:10px 16px;background:var(--accent-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lead-anchor{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:12px 24px;border-radius:var(--radius);text-decoration:none}
+.lead-anchor:hover{background:#26493f}
