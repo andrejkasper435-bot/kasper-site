@@ -90,9 +90,24 @@
           return res.text();
         })
         .then(function (html) {
-          document.open();
-          document.write(html);
-          document.close();
+          /* Заявка принята: показываем сообщение и кнопку перехода на
+             страницу партнёра, чтобы FCN засчитал постбэк. */
+          var box = document.querySelector(".toast");
+          if (box) {
+            box.textContent = "Заявка принята. Мы свяжемся с вами.";
+            box.classList.add("on");
+            box.classList.remove("err");
+          }
+          var partner = document.querySelector("a[href*='/click?']");
+          if (partner) {
+            var next = document.createElement("a");
+            next.className = "btn btn-ghost";
+            next.href = partner.getAttribute("href");
+            next.target = "_blank";
+            next.rel = "nofollow noopener";
+            next.textContent = "Продолжить оформление на странице партнёра";
+            form.appendChild(next);
+          }
         })
         .catch(function (err) {
           if (btn) {

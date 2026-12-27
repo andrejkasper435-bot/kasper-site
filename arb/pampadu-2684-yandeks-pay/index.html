@@ -138,6 +138,40 @@
     <div class="panel">
       <h2>Оставить заявку</h2>
       <div class="cta-block">
+        <form data-endpoint="https://fcn-tracker-495.spru.run/lead" method="POST" action="https://fcn-tracker-495.spru.run/lead" novalidate>
+          <input type="hidden" name="offer_id" value="2684">
+          <input type="hidden" name="source" value="site-2684">
+          <input type="hidden" name="sub1" value="site-2684">
+          <input type="hidden" name="sub2" value="">
+          <input type="hidden" name="sub3" value="">
+          <input type="hidden" name="sub4" value="">
+          <input type="hidden" name="sub5" value="">
+          <input type="hidden" name="sub6" value="">
+          <input type="hidden" name="utm_source" value="">
+          <input type="hidden" name="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" value="">
+
+          <div class="grid-2">
+            <div>
+              <label class="field" for="name">Ваше имя</label>
+              <input id="name" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+            </div>
+            <div>
+              <label class="field" for="phone">Телефон</label>
+              <input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+            </div>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="1" required>
+            <span>Я согласен на обработку персональных данных и принимаю <a href="policy.html">политику конфиденциальности</a>.</span>
+          </label>
+          <p class="hint" style="margin-top:0">Оставьте контакты — мы свяжемся с вами и подскажем, как оформить заявку у банка. Данные обрабатываются по политике конфиденциальности.</p>
+          <div class="btn-row">
+            <button class="btn" type="submit">Отправить заявку</button>
+          </div>
+          <p class="toast" role="alert"></p>
+        </form>
+
         <p class="hint">Заявка принимается на странице партнёра — Яндекс Пэй. Нажмите кнопку: откроется официальная страница партнёра с нашим партнёрским кодом, там нужно указать имя и телефон. Данные передаются партнёру напрямую — наш сайт их не собирает.</p>
         <div class="btn-row">
           <a class="btn" href="https://fcn-tracker-495.spru.run/click?offer_id=2684&amp;sub1=site-2684" target="_blank" rel="nofollow noopener">Перейти к заявке на карту супер Сплит</a>
@@ -212,5 +246,6 @@
 })();
 </script>
 <script>(function(){try{var p=new URLSearchParams(location.search);var s1=p.get("sub1")||(p.get("utm_source")?p.get("utm_source"):"site-kasper-vercel");var s2=p.get("sub2")||s1;var q=new URLSearchParams({offer_id:"svc-marketing",sub1:s1,sub2:s2,sub3:p.get("sub3")||"",sub4:p.get("sub4")||"",sub5:p.get("sub5")||"",sub6:p.get("sub6")||"",utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",path:location.pathname});new Image().src="https://fcn-tracker-495.spru.run/pv?"+q.toString();}catch(e){}})();</script>
+  <script src="form.js"></script>
 </body>
 </html>
