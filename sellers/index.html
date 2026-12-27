@@ -66,58 +66,51 @@
       </ul>
     </div>
 
-    <aside class="leadcard" id="lead">
+    <aside class="leadcard" id="lead-block">
       <h2>Оставить заявку на карточку</h2>
       <p class="leadcard-sub">Оставьте контакт и фото товара — отвечу в течение 2 часов в рабочее время, назову точную цену и срок. Работа начинается после предоплаты 50 %.</p>
-      <form class="lead-form" id="lead-form-hub" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-sellers">
-        <input type="hidden" name="sub1" value="sellers-hub">
-        <label for="lead-form-hub-name">Имя (необязательно)</label>
-        <input id="lead-form-hub-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
-        <label for="lead-form-hub-phone">Телефон или Telegram</label>
-        <div class="choice">
-          <label><input type="radio" name="contact_type" value="phone" checked> Телефон</label>
-          <label><input type="radio" name="contact_type" value="telegram"> Telegram</label>
-        </div>
-        <input id="lead-form-hub-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
-        <label for="lead-form-hub-photos">Ссылка на фото товара или артикул (необязательно)</label>
-        <input id="lead-form-hub-photos" name="photos" type="text" placeholder="Ссылка на фото, папку или артикул WB/Ozon">
-        <label for="lead-form-hub-platform">Площадка</label>
-        <select id="lead-form-hub-platform" name="platform">
-          <option value="">— площадка —</option>
-          <option value="Wildberries">Wildberries</option>
-          <option value="Ozon">Ozon</option>
-          <option value="Avito">Авито</option>
-          <option value="Другая">Другая площадка</option>
-        </select>
-        <label for="lead-form-hub-sku">Сколько SKU нужно оформить</label>
-        <select id="lead-form-hub-sku" name="sku_count">
-          <option value="">— количество —</option>
-          <option value="1">1 SKU</option>
-          <option value="2-5">2–5 SKU</option>
-          <option value="6-20">6–20 SKU</option>
-          <option value="20+">больше 20 SKU</option>
-        </select>
-        <label for="lead-form-hub-budget">Бюджет на работу (если знаете)</label>
-        <select id="lead-form-hub-budget" name="budget">
-          <option value="до 5 000 ₽">до 5 000 ₽</option>
-          <option value="5 000 – 15 000 ₽">5 000 – 15 000 ₽</option>
-          <option value="15 000 – 50 000 ₽">15 000 – 50 000 ₽</option>
-          <option value="больше 50 000 ₽">больше 50 000 ₽</option>
-          <option value="нужна оценка">нужна оценка — посчитайте</option>
-        </select>
-        <label for="lead-form-hub-deadline">Когда нужно (если важно)</label>
-        <select id="lead-form-hub-deadline" name="deadline">
-          <option value="срочно, за 1–2 дня">срочно, за 1–2 дня</option>
-          <option value="3–5 дней">3–5 дней</option>
-          <option value="на этой неделе">на этой неделе</option>
-          <option value="не горит">не горит, нужен план</option>
-        </select>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
-      <div class="lead-ok" hidden>
+              <form class="lead-form" id="lead" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <p class="form-lead">Заявка — это ответ с точной ценой и сроком: отвечу в течение часа, назову, что именно сделаю и сколько это стоит.</p>
+      <p class="form-lead">Дальше — работа: 50 % предоплата, 50 % после приёмки, 2 бесплатные правки. Работаю удалённо как самозанятый (НПД), оплата картой, чек в «Мой налог». Срок 1–3 дня.</p>
+      <p class="form-note">Цены: Карточка товара WB/Ozon — 2 900 ₽ · вертикальная видео-обложка — 3 400 ₽ · Reels/Shorts — от 1 400 ₽ за ролик · озвучка и субтитры — 1 200 / 2 000 / 2 900 ₽ · КП и прайс — 1 400 / 2 400 / 3 400 ₽ · аудит рекламы — 5 900 ₽ · аналитика — 4 900 ₽ · лендинг — 9 900 ₽ · контент — 1 900 ₽</p>
+      <input type="hidden" name="offer_id" value="svc-sellers">
+      <input type="hidden" name="sub1" value="sellers-hub">
+      <input type="hidden" name="sub4" value="page:/sellers/">
+      <input type="hidden" name="source" value="/sellers/">
+      <label for="sellers-index-name">Имя (необязательно)</label>
+      <input id="sellers-index-name" name="name" type="text" autocomplete="name">
+      <label for="sellers-index-phone">Телефон или Telegram</label>
+      <input id="sellers-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="sellers-index-service">Какая услуга нужна (необязательно)</label>
+      <select id="sellers-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="neyrofoto">Нейрофото товара — 700 / 2 700 / 4 700 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="sellers-index-task">Комментарий (необязательно)</label>
+      <textarea id="sellers-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-fine">Отвечу в течение часа. Без предоплаты не начинаю — 50 % до начала, 50 % после приёмки.</p>
+      <p class="form-alt">Или напишите в Telegram: <a href="https://t.me/Andrik4444" target="_blank" rel="noopener">@Andrik4444</a></p>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
+
+      <div class="lead-ok" id="lead-ok-sellers-index-1" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Напишу вам в течение 2 часов в рабочее время, пришлю расчёт, цену и срок. Дальше — предоплата 50 %, и я приступаю к работе.</p>
         <p><a class="cta-ghost" href="https://t.me/Andrik4444" target="_blank" rel="noopener">Ускорить — написать в Telegram</a></p>
@@ -283,51 +276,48 @@
   <section class="wrap section leadsec" id="zayavka">
     <h2>Оставить заявку на карточку</h2>
     <p class="section-sub">Контакт и площадка — этого хватает для старта. Бюджет и срок можно не указывать. Отвечаю в течение 2 часов в рабочее время, называю цену и срок.</p>
-      <form class="lead-form" id="lead-form-bottom-hub" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-sellers">
-        <input type="hidden" name="sub1" value="sellers-hub">
-        <label for="lead-form-bottom-hub-name">Имя (необязательно)</label>
-        <input id="lead-form-bottom-hub-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
-        <label for="lead-form-bottom-hub-phone">Телефон или Telegram</label>
-        <input id="lead-form-bottom-hub-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @nickname">
-        <label for="lead-form-bottom-hub-photos">Ссылка на фото товара или артикул (необязательно)</label>
-        <input id="lead-form-bottom-hub-photos" name="photos" type="text" placeholder="Ссылка на фото, папку или артикул WB/Ozon">
-        <label for="lead-form-bottom-hub-platform">Площадка</label>
-        <select id="lead-form-bottom-hub-platform" name="platform">
-          <option value="">— площадка —</option>
-          <option value="Wildberries">Wildberries</option>
-          <option value="Ozon">Ozon</option>
-          <option value="Avito">Авито</option>
-          <option value="Другая">Другая площадка</option>
-        </select>
-        <label for="lead-form-bottom-hub-sku">Сколько SKU нужно оформить</label>
-        <select id="lead-form-bottom-hub-sku" name="sku_count">
-          <option value="">— количество —</option>
-          <option value="1">1 SKU</option>
-          <option value="2-5">2–5 SKU</option>
-          <option value="6-20">6–20 SKU</option>
-          <option value="20+">больше 20 SKU</option>
-        </select>
-        <label for="lead-form-bottom-hub-budget">Бюджет на работу (если знаете)</label>
-        <select id="lead-form-bottom-hub-budget" name="budget">
-          <option value="до 5 000 ₽">до 5 000 ₽</option>
-          <option value="5 000 – 15 000 ₽">5 000 – 15 000 ₽</option>
-          <option value="15 000 – 50 000 ₽">15 000 – 50 000 ₽</option>
-          <option value="больше 50 000 ₽">больше 50 000 ₽</option>
-          <option value="нужна оценка">нужна оценка — посчитайте</option>
-        </select>
-        <label for="lead-form-bottom-hub-deadline">Когда нужно (если важно)</label>
-        <select id="lead-form-bottom-hub-deadline" name="deadline">
-          <option value="срочно, за 1–2 дня">срочно, за 1–2 дня</option>
-          <option value="3–5 дней">3–5 дней</option>
-          <option value="на этой неделе">на этой неделе</option>
-          <option value="не горит">не горит, нужен план</option>
-        </select>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
-      <div class="lead-ok" hidden>
+              <form class="lead-form" id="lead-form-sellers-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <p class="form-lead">Заявка — это ответ с точной ценой и сроком: отвечу в течение часа, назову, что именно сделаю и сколько это стоит.</p>
+      <p class="form-lead">Дальше — работа: 50 % предоплата, 50 % после приёмки, 2 бесплатные правки. Работаю удалённо как самозанятый (НПД), оплата картой, чек в «Мой налог». Срок 1–3 дня.</p>
+      <p class="form-note">Цены: Карточка товара WB/Ozon — 2 900 ₽ · вертикальная видео-обложка — 3 400 ₽ · Reels/Shorts — от 1 400 ₽ за ролик · озвучка и субтитры — 1 200 / 2 000 / 2 900 ₽ · КП и прайс — 1 400 / 2 400 / 3 400 ₽ · аудит рекламы — 5 900 ₽ · аналитика — 4 900 ₽ · лендинг — 9 900 ₽ · контент — 1 900 ₽</p>
+      <input type="hidden" name="offer_id" value="svc-sellers">
+      <input type="hidden" name="sub1" value="sellers-hub">
+      <input type="hidden" name="sub4" value="page:/sellers/">
+      <input type="hidden" name="source" value="/sellers/">
+      <label for="sellers-index-2-name">Имя (необязательно)</label>
+      <input id="sellers-index-2-name" name="name" type="text" autocomplete="name">
+      <label for="sellers-index-2-phone">Телефон или Telegram</label>
+      <input id="sellers-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="sellers-index-2-service">Какая услуга нужна (необязательно)</label>
+      <select id="sellers-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="neyrofoto">Нейрофото товара — 700 / 2 700 / 4 700 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="sellers-index-2-task">Комментарий (необязательно)</label>
+      <textarea id="sellers-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-fine">Отвечу в течение часа. Без предоплаты не начинаю — 50 % до начала, 50 % после приёмки.</p>
+      <p class="form-alt">Или напишите в Telegram: <a href="https://t.me/Andrik4444" target="_blank" rel="noopener">@Andrik4444</a></p>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
+
+      <div class="lead-ok" id="lead-ok-sellers-index-2" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Напишу вам в течение 2 часов в рабочее время, пришлю расчёт, цену и срок. Дальше — предоплата 50 %, и я приступаю к работе.</p>
         <p><a class="cta-ghost" href="https://t.me/Andrik4444" target="_blank" rel="noopener">Ускорить — написать в Telegram</a></p>

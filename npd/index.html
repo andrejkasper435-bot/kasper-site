@@ -528,27 +528,56 @@
     </div>
   </section>
 
-  <section id="lead" class="wrap section leadsec">
+  <section id="lead-block" class="wrap section leadsec">
     <h2>Оформить подписку</h2>
     <p class="section-sub">Укажите почту, Telegram или телефон и тариф — покажем реквизиты и выдадим лицензионный ключ. Оплата на карту, активируем вручную.</p>
     <p class="muted" id="pay-note" role="note">Оплата картой напрямую: без магазина приложений, без комиссии. Чек НПД выдаёт продавец в «Мой налог» вручную.</p>
-    <form class="lead-form" id="lead-form" novalidate>
-      <label for="lead-email">Почта</label>
-      <input id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label for="lead-contact">Telegram или телефон для связи</label>
-      <input id="lead-contact" name="phone" type="text" autocomplete="tel" placeholder="@nickname или +7 900 000-00-00" required>
-      <p class="muted">Нужен, чтобы я подтвердил оплату и прислал доступ. Через него же придёт ключ.</p>
-      <label for="lead-plan">Тариф</label>
-      <select id="lead-plan" name="plan">
-        <option value="npd_basic">Базовый — 199 ₽/мес</option>
-        <option value="npd_premium">Премиум — 299 ₽/мес</option>
-        <option value="npd_basic_year">Базовый — 1 910 ₽/год</option>
-        <option value="npd_premium_year">Премиум — 2 870 ₽/год</option>
+            <form class="lead-form" id="lead" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <p class="form-lead">Заявка — это ответ с точной ценой и сроком: отвечу в течение часа, назову, что именно сделаю и сколько это стоит.</p>
+      <p class="form-lead">Дальше — работа: 50 % предоплата, 50 % после приёмки, 2 бесплатные правки. Работаю удалённо как самозанятый (НПД), оплата картой, чек в «Мой налог». Срок 1–3 дня.</p>
+      <p class="form-note">Цены: Карточка товара WB/Ozon — 2 900 ₽ · вертикальная видео-обложка — 3 400 ₽ · Reels/Shorts — от 1 400 ₽ за ролик · озвучка и субтитры — 1 200 / 2 000 / 2 900 ₽ · КП и прайс — 1 400 / 2 400 / 3 400 ₽ · аудит рекламы — 5 900 ₽ · аналитика — 4 900 ₽ · лендинг — 9 900 ₽ · контент — 1 900 ₽</p>
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="npd">
+      <input type="hidden" name="sub4" value="page:/npd/">
+      <input type="hidden" name="source" value="/npd/">
+      <label for="npd-index-name">Имя (необязательно)</label>
+      <input id="npd-index-name" name="name" type="text" autocomplete="name">
+      <label for="npd-index-phone">Телефон или Telegram</label>
+      <input id="npd-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="npd-index-service">Какая услуга нужна (необязательно)</label>
+      <select id="npd-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="neyrofoto">Нейрофото товара — 700 / 2 700 / 4 700 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
       </select>
+      <label for="npd-index-task">Комментарий (необязательно)</label>
+      <textarea id="npd-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Получить реквизиты для оплаты</button>
-      <p class="muted" id="lead-status" role="status" aria-live="polite"></p>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-fine">Отвечу в течение часа. Без предоплаты не начинаю — 50 % до начала, 50 % после приёмки.</p>
+      <p class="form-alt">Или напишите в Telegram: <a href="https://t.me/Andrik4444" target="_blank" rel="noopener">@Andrik4444</a></p>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+    <div class="lead-ok" id="lead-ok-npd-index-1" hidden>
+      <h3>Заявка принята</h3>
+      <p>Спасибо! Отвечу в течение часа, назову точный срок и стоимость.</p>
+    </div>
+
+
+
       <p class="tg-inline"><a href="https://t.me/Andrik4444" target="_blank" rel="noopener" data-cta="tg-form-npd">Короче — напишите в Telegram @Andrik4444 →</a></p>
 
     <div class="app-preview" id="pay-box" hidden></div>

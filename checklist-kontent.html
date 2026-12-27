@@ -114,24 +114,52 @@
 </div>
     </div>
 
-    <aside class="leadcard" id="lead">
+    <aside class="leadcard" id="lead-block">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Опишите задачу — отвечу в рабочее время и назову срок.</p>
-      <form class="lead-form" id="lead-form-u" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-marketing">
-        <input type="hidden" name="sub1" value="leadmagnet-content">
-        <label for="u-name">Как вас зовут</label>
-        <input id="u-name" name="name" type="text" required autocomplete="name">
-        <label for="u-phone">Телефон или Telegram</label>
-        <input id="u-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="u-task">Что нужно сделать</label>
-        <textarea id="u-task" name="task" rows="3" placeholder="Например: адрес сайта и что проверить"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+              <form class="lead-form" id="lead" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <p class="form-lead">Заявка — это ответ с точной ценой и сроком: отвечу в течение часа, назову, что именно сделаю и сколько это стоит.</p>
+      <p class="form-lead">Дальше — работа: 50 % предоплата, 50 % после приёмки, 2 бесплатные правки. Работаю удалённо как самозанятый (НПД), оплата картой, чек в «Мой налог». Срок 1–3 дня.</p>
+      <p class="form-note">Цены: Карточка товара WB/Ozon — 2 900 ₽ · вертикальная видео-обложка — 3 400 ₽ · Reels/Shorts — от 1 400 ₽ за ролик · озвучка и субтитры — 1 200 / 2 000 / 2 900 ₽ · КП и прайс — 1 400 / 2 400 / 3 400 ₽ · аудит рекламы — 5 900 ₽ · аналитика — 4 900 ₽ · лендинг — 9 900 ₽ · контент — 1 900 ₽</p>
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="leadmagnet-content">
+      <input type="hidden" name="sub4" value="page:/checklist-kontent/">
+      <input type="hidden" name="source" value="/checklist-kontent/">
+      <label for="checklist-kontent-name">Имя (необязательно)</label>
+      <input id="checklist-kontent-name" name="name" type="text" autocomplete="name">
+      <label for="checklist-kontent-phone">Телефон или Telegram</label>
+      <input id="checklist-kontent-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="checklist-kontent-service">Какая услуга нужна (необязательно)</label>
+      <select id="checklist-kontent-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="neyrofoto">Нейрофото товара — 700 / 2 700 / 4 700 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="checklist-kontent-task">Комментарий (необязательно)</label>
+      <textarea id="checklist-kontent-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-fine">Отвечу в течение часа. Без предоплаты не начинаю — 50 % до начала, 50 % после приёмки.</p>
+      <p class="form-alt">Или напишите в Telegram: <a href="https://t.me/Andrik4444" target="_blank" rel="noopener">@Andrik4444</a></p>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
+
 <p class="note">Работа начинается после 50 % предоплаты, остаток — после приёмки. Работаю как самозанятый (НПД), выдаю чек, оплата переводом на карту.</p>
-      <div class="lead-ok" hidden>
+      <div class="lead-ok" id="lead-ok-checklist-kontent-1" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
       </div>
@@ -198,20 +226,48 @@
   <section class="wrap section leadsec" id="lead-bottom">
     <h2>Оставить заявку</h2>
     <p class="section-sub">Опишите задачу — отвечу в рабочее время и назову срок.</p>
-      <form class="lead-form" id="lead-form-b" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-marketing">
-        <input type="hidden" name="sub1" value="leadmagnet-content">
-        <label for="b-name">Как вас зовут</label>
-        <input id="b-name" name="name" type="text" required autocomplete="name">
-        <label for="b-phone">Телефон или Telegram</label>
-        <input id="b-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="b-task">Что нужно сделать</label>
-        <textarea id="b-task" name="task" rows="3" placeholder="Например: адрес сайта и что проверить"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
-      <div class="lead-ok" hidden>
+              <form class="lead-form" id="lead-form-checklist-kontent-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <p class="form-lead">Заявка — это ответ с точной ценой и сроком: отвечу в течение часа, назову, что именно сделаю и сколько это стоит.</p>
+      <p class="form-lead">Дальше — работа: 50 % предоплата, 50 % после приёмки, 2 бесплатные правки. Работаю удалённо как самозанятый (НПД), оплата картой, чек в «Мой налог». Срок 1–3 дня.</p>
+      <p class="form-note">Цены: Карточка товара WB/Ozon — 2 900 ₽ · вертикальная видео-обложка — 3 400 ₽ · Reels/Shorts — от 1 400 ₽ за ролик · озвучка и субтитры — 1 200 / 2 000 / 2 900 ₽ · КП и прайс — 1 400 / 2 400 / 3 400 ₽ · аудит рекламы — 5 900 ₽ · аналитика — 4 900 ₽ · лендинг — 9 900 ₽ · контент — 1 900 ₽</p>
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="leadmagnet-content">
+      <input type="hidden" name="sub4" value="page:/checklist-kontent/">
+      <input type="hidden" name="source" value="/checklist-kontent/">
+      <label for="checklist-kontent-2-name">Имя (необязательно)</label>
+      <input id="checklist-kontent-2-name" name="name" type="text" autocomplete="name">
+      <label for="checklist-kontent-2-phone">Телефон или Telegram</label>
+      <input id="checklist-kontent-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="checklist-kontent-2-service">Какая услуга нужна (необязательно)</label>
+      <select id="checklist-kontent-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="neyrofoto">Нейрофото товара — 700 / 2 700 / 4 700 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="checklist-kontent-2-task">Комментарий (необязательно)</label>
+      <textarea id="checklist-kontent-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-fine">Отвечу в течение часа. Без предоплаты не начинаю — 50 % до начала, 50 % после приёмки.</p>
+      <p class="form-alt">Или напишите в Telegram: <a href="https://t.me/Andrik4444" target="_blank" rel="noopener">@Andrik4444</a></p>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
+
+      <div class="lead-ok" id="lead-ok-checklist-kontent-2" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
       </div>
