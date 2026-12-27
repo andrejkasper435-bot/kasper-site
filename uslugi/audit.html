@@ -154,19 +154,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Опишите задачу — назову точный срок и стоимость. Отвечаю в рабочее время.</p>
-      <form class="lead-form" id="lead-form-u" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-marketing">
-        <input type="hidden" name="sub1" value="site-kasper-vercel-audit">
-        <label for="u-name">Как вас зовут</label>
-        <input id="u-name" name="name" type="text" required autocomplete="name">
-        <label for="u-phone">Телефон или Telegram</label>
-        <input id="u-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="u-task">Что нужно сделать</label>
-        <textarea id="u-task" name="task" rows="3" placeholder="Например: настроить Директ под ключ"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-audit" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-marketing">
+      <input type="hidden" name="sub1" value="site-kasper-vercel-audit">
+      <input type="hidden" name="sub4" value="page:/uslugi/audit/">
+      <input type="hidden" name="source" value="/uslugi/audit/">
+      <label for="uslugi-audit-name">Как вас зовут</label>
+      <input id="uslugi-audit-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-audit-phone">Телефон или Telegram</label>
+      <input id="uslugi-audit-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-audit-service">Какая услуга нужна</label>
+      <select id="uslugi-audit-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-audit-task">Комментарий</label>
+      <textarea id="uslugi-audit-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
 <p class="note">Работа начинается после 50 % предоплаты, остаток — после приёмки. Работаю как самозанятый (НПД), выдаю чек, оплата переводом на карту.</p>
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
@@ -209,22 +230,43 @@
     <p class="lead">Срок работы — 1 день. Оплата: предоплата 50 % на карту, чек самозанятого, показываю превью до сдачи, два круга правок включены, остаток — после приёмки.</p>
     <p class="note">Работаю удалённо как самозанятый (НПД). Без договоров-ловушек и скрытых доплат.</p>
   </section>
-  <section class="wrap section leadsec" id="lead">
+  <section class="wrap section leadsec" id="lead-bottom">
     <h2>Оставить заявку на «Аудит рекламы»</h2>
     <p class="section-sub">Опишите задачу — назову точный срок и стоимость. Отвечаю в рабочее время.</p>
-    <form class="lead-form" id="lead-form" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <form class="lead-form" id="lead-form-uslugi-audit-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-marketing">
       <input type="hidden" name="sub1" value="site-kasper-vercel-audit">
-      <label for="name">Как вас зовут</label>
-      <input id="name" name="name" type="text" required autocomplete="name">
-      <label for="phone">Телефон или Telegram</label>
-      <input id="phone" name="phone" type="text" required autocomplete="tel">
-      <label for="task">Что нужно сделать</label>
-      <textarea id="task" name="task" rows="4" placeholder="Например: аудит рекламы для услуг в сфере…"></textarea>
+      <input type="hidden" name="sub4" value="page:/uslugi/audit/">
+      <input type="hidden" name="source" value="/uslugi/audit/">
+      <label for="uslugi-audit-2-name">Как вас зовут</label>
+      <input id="uslugi-audit-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-audit-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-audit-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-audit-2-service">Какая услуга нужна</label>
+      <select id="uslugi-audit-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-audit-2-task">Комментарий</label>
+      <textarea id="uslugi-audit-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">Оставить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>

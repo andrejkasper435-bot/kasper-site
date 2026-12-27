@@ -58,28 +58,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Пришлите текст или ролик — назову срок и стоимость</p>
-      <form class="lead-form" data-offer="svc-ozvuchka" data-sub1="uslugi-ozvuchka" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-ozvuchka">
-        <input type="hidden" name="sub1" value="uslugi-ozvuchka">
-        <label for="oz-name">Как вас зовут</label>
-        <input id="oz-name" name="name" type="text" required autocomplete="name">
-        <label for="oz-phone">Телефон или Telegram</label>
-        <input id="oz-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="oz-type">Что нужно</label>
-        <select id="oz-type" name="services" data-label="Услуга">
-          <option value="">Выберите вариант</option>
-          <option value="Озвучка 30 секунд">Озвучка 30 секунд</option>
-          <option value="Озвучка 60 секунд">Озвучка 60 секунд</option>
-          <option value="Субтитры с таймкодами">Субтитры с таймкодами</option>
-          <option value="Расшифровка подкаста">Расшифровка подкаста</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="oz-task">Текст или детали ролика</label>
-        <textarea id="oz-task" name="task" rows="3" placeholder="Что за товар, сколько секунд ролик, есть ли готовый текст, нужен ли ролик с карточки WB/Ozon"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-ozvuchka-subtitry-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-ozvuchka">
+      <input type="hidden" name="sub1" value="uslugi-ozvuchka">
+      <input type="hidden" name="sub4" value="page:/uslugi/ozvuchka-subtitry/">
+      <input type="hidden" name="source" value="/uslugi/ozvuchka-subtitry/">
+      <label for="uslugi-ozvuchka-subtitry-index-name">Как вас зовут</label>
+      <input id="uslugi-ozvuchka-subtitry-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-ozvuchka-subtitry-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-ozvuchka-subtitry-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-ozvuchka-subtitry-index-service">Какая услуга нужна</label>
+      <select id="uslugi-ozvuchka-subtitry-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-ozvuchka-subtitry-index-task">Комментарий</label>
+      <textarea id="uslugi-ozvuchka-subtitry-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, пришлю вопросы по тексту и срок.</p>
@@ -166,19 +178,40 @@
     <div class="leadcard">
       <h2>Оставить заявку на озвучку</h2>
       <p class="leadcard-sub">Опишите ролик — отвечу со сроком и ценой</p>
-      <form class="lead-form" data-offer="svc-ozvuchka" data-sub1="uslugi-ozvuchka" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-ozvuchka">
-        <input type="hidden" name="sub1" value="uslugi-ozvuchka">
-        <label for="oz2-name">Как вас зовут</label>
-        <input id="oz2-name" name="name" type="text" required autocomplete="name">
-        <label for="oz2-phone">Телефон или Telegram</label>
-        <input id="oz2-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="oz2-task">Ролик и задача</label>
-        <textarea id="oz2-task" name="task" rows="3" placeholder="Товар, площадка, сколько секунд ролик, нужен ли текст"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-ozvuchka-subtitry-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-ozvuchka">
+      <input type="hidden" name="sub1" value="uslugi-ozvuchka">
+      <input type="hidden" name="sub4" value="page:/uslugi/ozvuchka-subtitry/">
+      <input type="hidden" name="source" value="/uslugi/ozvuchka-subtitry/">
+      <label for="uslugi-ozvuchka-subtitry-index-2-name">Как вас зовут</label>
+      <input id="uslugi-ozvuchka-subtitry-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-ozvuchka-subtitry-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-ozvuchka-subtitry-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-ozvuchka-subtitry-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-ozvuchka-subtitry-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-ozvuchka-subtitry-index-2-task">Комментарий</label>
+      <textarea id="uslugi-ozvuchka-subtitry-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня.</p>

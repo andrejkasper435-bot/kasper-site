@@ -114,34 +114,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Опишите, что автоматизировать — назову срок и стоимость</p>
-      <form class="lead-form" data-offer="svc-n8n" data-sub1="uslugi-n8n" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-n8n">
-        <input type="hidden" name="sub1" value="uslugi-n8n">
-        <label for="a-name">Как вас зовут</label>
-        <input id="a-name" name="name" type="text" required autocomplete="name">
-        <label for="a-phone">Телефон или Telegram</label>
-        <input id="a-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="a-process">Что нужно автоматизировать</label>
-        <input id="a-process" name="process" type="text" data-label="Что автоматизировать" placeholder="Например: заявки с сайта в таблицу и уведомление в Telegram">
-        <label for="a-services">Какие сервисы уже используете</label>
-        <input id="a-services" name="services" type="text" data-label="Сервисы" placeholder="Например: Google Таблицы, Drive, Почта, Telegram, 1С">
-        <label for="a-deadline">Сроки</label>
-        <input id="a-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 7 дней">
-        <label for="a-budget">Бюджет</label>
-        <select id="a-budget" name="budget" data-label="Бюджет">
-          <option value="">Выберите вариант</option>
-          <option value="Простая автоматизация — от 12 000 ₽">Простая автоматизация — от 12 000 ₽</option>
-          <option value="Связка 2–3 сервисов — 18 000–28 000 ₽">Связка 2–3 сервисов — 18 000–28 000 ₽</option>
-          <option value="Комплексный сценарий — от 35 000 ₽">Комплексный сценарий — от 35 000 ₽</option>
-          <option value="Сопровождение — от 7 000 ₽/мес">Сопровождение — от 7 000 ₽/мес</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="a-task">Комментарий</label>
-        <textarea id="a-task" name="task" rows="3" placeholder="Что важно: объёмы, кто пользуется, доступа и ограничения"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-avtomatizatsiya-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-n8n">
+      <input type="hidden" name="sub1" value="uslugi-n8n">
+      <input type="hidden" name="sub4" value="page:/uslugi/avtomatizatsiya/">
+      <input type="hidden" name="source" value="/uslugi/avtomatizatsiya/">
+      <label for="uslugi-avtomatizatsiya-index-name">Как вас зовут</label>
+      <input id="uslugi-avtomatizatsiya-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-avtomatizatsiya-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-avtomatizatsiya-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-avtomatizatsiya-index-service">Какая услуга нужна</label>
+      <select id="uslugi-avtomatizatsiya-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-avtomatizatsiya-index-task">Комментарий</label>
+      <textarea id="uslugi-avtomatizatsiya-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость и пришлю схему автоматизации.</p>
@@ -231,34 +237,40 @@
   <section class="wrap section" id="lead2">
     <h2>Оставить заявку на автоматизацию</h2>
     <p>Опишите, что автоматизировать — назову точный срок, стоимость и пришлю схему до начала сборки.</p>
-    <form class="lead-form" data-offer="svc-n8n" data-sub1="uslugi-n8n" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <form class="lead-form" id="lead-form-uslugi-avtomatizatsiya-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-n8n">
       <input type="hidden" name="sub1" value="uslugi-n8n">
-      <label for="a2-name">Как вас зовут</label>
-      <input id="a2-name" name="name" type="text" required autocomplete="name">
-      <label for="a2-phone">Телефон или Telegram</label>
-      <input id="a2-phone" name="phone" type="text" required autocomplete="tel">
-      <label for="a2-process">Что нужно автоматизировать</label>
-      <input id="a2-process" name="process" type="text" data-label="Что автоматизировать" placeholder="Например: заявки с сайта в таблицу и уведомление в Telegram">
-      <label for="a2-services">Какие сервисы уже используете</label>
-      <input id="a2-services" name="services" type="text" data-label="Сервисы" placeholder="Например: Google Таблицы, Drive, Почта, Telegram, 1С">
-      <label for="a2-deadline">Сроки</label>
-      <input id="a2-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 7 дней">
-      <label for="a2-budget">Бюджет</label>
-      <select id="a2-budget" name="budget" data-label="Бюджет">
-        <option value="">Выберите вариант</option>
-        <option value="Простая автоматизация — от 12 000 ₽">Простая автоматизация — от 12 000 ₽</option>
-        <option value="Связка 2–3 сервисов — 18 000–28 000 ₽">Связка 2–3 сервисов — 18 000–28 000 ₽</option>
-        <option value="Комплексный сценарий — от 35 000 ₽">Комплексный сценарий — от 35 000 ₽</option>
-        <option value="Сопровождение — от 7 000 ₽/мес">Сопровождение — от 7 000 ₽/мес</option>
-        <option value="Обсудить">Обсудить</option>
+      <input type="hidden" name="sub4" value="page:/uslugi/avtomatizatsiya/">
+      <input type="hidden" name="source" value="/uslugi/avtomatizatsiya/">
+      <label for="uslugi-avtomatizatsiya-index-2-name">Как вас зовут</label>
+      <input id="uslugi-avtomatizatsiya-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-avtomatizatsiya-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-avtomatizatsiya-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-avtomatizatsiya-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-avtomatizatsiya-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
       </select>
-      <label for="a2-task">Комментарий</label>
-      <textarea id="a2-task" name="task" rows="3" placeholder="Что важно: объёмы, кто пользуется, ограничения"></textarea>
+      <label for="uslugi-avtomatizatsiya-index-2-task">Комментарий</label>
+      <textarea id="uslugi-avtomatizatsiya-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">Оставить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+
     <div class="lead-ok" hidden>
       <h3>Заявка принята</h3>
       <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>

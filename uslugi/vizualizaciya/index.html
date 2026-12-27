@@ -110,29 +110,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Пришлите фото товара и нишу — назову точный срок и стоимость</p>
-      <form class="lead-form" data-offer="svc-vizual" data-sub1="uslugi-vizual" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-vizual">
-        <input type="hidden" name="sub1" value="uslugi-vizual">
-        <label for="vz-name">Как вас зовут</label>
-        <input id="vz-name" name="name" type="text" required autocomplete="name">
-        <label for="vz-phone">Телефон или Telegram</label>
-        <input id="vz-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="vz-item">Товар и ниша</label>
-        <input id="vz-item" name="services" type="text" data-label="Товар" placeholder="Например: беспроводные наушники, электроника">
-        <label for="vz-area">Площадка</label>
-        <select id="vz-area" name="budget" data-label="Площадка">
-          <option value="">Выберите вариант</option>
-          <option value="Wildberries">Wildberries</option>
-          <option value="Ozon">Ozon</option>
-          <option value="Обе площадки">Обе площадки</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="vz-task">Что нужно сделать</label>
-        <textarea id="vz-task" name="task" rows="3" placeholder="Сколько ракурсов, какой фон, нужна ли видеообложка, сроки"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-vizualizaciya-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-vizual">
+      <input type="hidden" name="sub1" value="uslugi-vizual">
+      <input type="hidden" name="sub4" value="page:/uslugi/vizualizaciya/">
+      <input type="hidden" name="source" value="/uslugi/vizualizaciya/">
+      <label for="uslugi-vizualizaciya-index-name">Как вас зовут</label>
+      <input id="uslugi-vizualizaciya-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-vizualizaciya-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-vizualizaciya-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-vizualizaciya-index-service">Какая услуга нужна</label>
+      <select id="uslugi-vizualizaciya-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-vizualizaciya-index-task">Комментарий</label>
+      <textarea id="uslugi-vizualizaciya-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, пришлю вопросы по фото товара и срок.</p>
@@ -218,19 +229,40 @@
     <div class="leadcard">
       <h2>Оставить заявку на визуал</h2>
       <p class="leadcard-sub">Опишите товар — отвечу со сроком и стоимостью</p>
-      <form class="lead-form" data-offer="svc-vizual" data-sub1="uslugi-vizual" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-vizual">
-        <input type="hidden" name="sub1" value="uslugi-vizual">
-        <label for="vz2-name">Как вас зовут</label>
-        <input id="vz2-name" name="name" type="text" required autocomplete="name">
-        <label for="vz2-phone">Телефон или Telegram</label>
-        <input id="vz2-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="vz2-task">Товар и задача</label>
-        <textarea id="vz2-task" name="task" rows="3" placeholder="Что за товар, сколько ракурсов, нужна ли видеообложка"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-vizualizaciya-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-vizual">
+      <input type="hidden" name="sub1" value="uslugi-vizual">
+      <input type="hidden" name="sub4" value="page:/uslugi/vizualizaciya/">
+      <input type="hidden" name="source" value="/uslugi/vizualizaciya/">
+      <label for="uslugi-vizualizaciya-index-2-name">Как вас зовут</label>
+      <input id="uslugi-vizualizaciya-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-vizualizaciya-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-vizualizaciya-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-vizualizaciya-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-vizualizaciya-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-vizualizaciya-index-2-task">Комментарий</label>
+      <textarea id="uslugi-vizualizaciya-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня.</p>

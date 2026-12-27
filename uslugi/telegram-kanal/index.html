@@ -114,33 +114,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Расскажите про канал и задачу — назову точный срок и стоимость</p>
-      <form class="lead-form" data-offer="svc-tg" data-sub1="uslugi-tg" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-tg">
-        <input type="hidden" name="sub1" value="uslugi-tg">
-        <label for="tg-name">Как вас зовут</label>
-        <input id="tg-name" name="name" type="text" required autocomplete="name">
-        <label for="tg-phone">Телефон или Telegram</label>
-        <input id="tg-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="tg-channel">Что за канал или какую нишу запускаете</label>
-        <input id="tg-channel" name="channel" type="text" data-label="Канал" placeholder="Например: эксперт по финансам, канал для салона, канал про ремонт">
-        <label for="tg-niche">Тема и ниша</label>
-        <input id="tg-niche" name="niche" type="text" data-label="Ниша" placeholder="Например: финансы, онлайн-школа, строительство">
-        <label for="tg-deadline">Сроки</label>
-        <input id="tg-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 5 дней">
-        <label for="tg-budget">Бюджет</label>
-        <select id="tg-budget" name="budget" data-label="Бюджет">
-          <option value="">Выберите вариант</option>
-          <option value="Упаковка канала — 8 000–15 000 ₽">Упаковка канала — 8 000–15 000 ₽</option>
-          <option value="Упаковка + ведение 1 месяц — 29 000–49 000 ₽">Упаковка + ведение 1 месяц — 29 000–49 000 ₽</option>
-          <option value="Ведение без упаковки — от 19 000 ₽/мес">Ведение без упаковки — от 19 000 ₽/мес</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="tg-task">Комментарий</label>
-        <textarea id="tg-task" name="task" rows="3" placeholder="Что важно: текущие подписчики, чем зарабатываете, на кого ориентируетесь"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-telegram-kanal-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-tg">
+      <input type="hidden" name="sub1" value="uslugi-tg">
+      <input type="hidden" name="sub4" value="page:/uslugi/telegram-kanal/">
+      <input type="hidden" name="source" value="/uslugi/telegram-kanal/">
+      <label for="uslugi-telegram-kanal-index-name">Как вас зовут</label>
+      <input id="uslugi-telegram-kanal-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-telegram-kanal-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-telegram-kanal-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-telegram-kanal-index-service">Какая услуга нужна</label>
+      <select id="uslugi-telegram-kanal-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-telegram-kanal-index-task">Комментарий</label>
+      <textarea id="uslugi-telegram-kanal-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость и пришлю план по каналу.</p>
@@ -225,33 +232,40 @@
   <section class="wrap section" id="lead2">
     <h2>Оставить заявку на упаковку и ведение канала</h2>
     <p>Опишите канал и задачу — назову точный срок, стоимость и пришлю план по каналу до начала работы.</p>
-    <form class="lead-form" data-offer="svc-tg" data-sub1="uslugi-tg" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <form class="lead-form" id="lead-form-uslugi-telegram-kanal-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-tg">
       <input type="hidden" name="sub1" value="uslugi-tg">
-      <label for="tg2-name">Как вас зовут</label>
-      <input id="tg2-name" name="name" type="text" required autocomplete="name">
-      <label for="tg2-phone">Телефон или Telegram</label>
-      <input id="tg2-phone" name="phone" type="text" required autocomplete="tel">
-      <label for="tg2-channel">Что за канал или какую нишу запускаете</label>
-      <input id="tg2-channel" name="channel" type="text" data-label="Канал" placeholder="Например: эксперт по финансам, канал для салона">
-      <label for="tg2-niche">Тема и ниша</label>
-      <input id="tg2-niche" name="niche" type="text" data-label="Ниша" placeholder="Например: финансы, онлайн-школа, строительство">
-      <label for="tg2-deadline">Сроки</label>
-      <input id="tg2-deadline" name="deadline" type="text" data-label="Сроки" placeholder="Например: нужно за 5 дней">
-      <label for="tg2-budget">Бюджет</label>
-      <select id="tg2-budget" name="budget" data-label="Бюджет">
-        <option value="">Выберите вариант</option>
-        <option value="Упаковка канала — 8 000–15 000 ₽">Упаковка канала — 8 000–15 000 ₽</option>
-        <option value="Упаковка + ведение 1 месяц — 29 000–49 000 ₽">Упаковка + ведение 1 месяц — 29 000–49 000 ₽</option>
-        <option value="Ведение без упаковки — от 19 000 ₽/мес">Ведение без упаковки — от 19 000 ₽/мес</option>
-        <option value="Обсудить">Обсудить</option>
+      <input type="hidden" name="sub4" value="page:/uslugi/telegram-kanal/">
+      <input type="hidden" name="source" value="/uslugi/telegram-kanal/">
+      <label for="uslugi-telegram-kanal-index-2-name">Как вас зовут</label>
+      <input id="uslugi-telegram-kanal-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-telegram-kanal-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-telegram-kanal-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-telegram-kanal-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-telegram-kanal-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
       </select>
-      <label for="tg2-task">Комментарий</label>
-      <textarea id="tg2-task" name="task" rows="3" placeholder="Что важно: текущие подписчики, чем зарабатываете, на кого ориентируетесь"></textarea>
+      <label for="uslugi-telegram-kanal-index-2-task">Комментарий</label>
+      <textarea id="uslugi-telegram-kanal-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">Оставить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="../../policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+
     <div class="lead-ok" hidden>
       <h3>Заявка принята</h3>
       <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
