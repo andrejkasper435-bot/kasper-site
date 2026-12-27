@@ -112,30 +112,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Опишите задачу — назову срок и точную стоимость</p>
-      <form class="lead-form" data-offer="svc-prezent" data-sub1="uslugi-prezent" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-prezent">
-        <input type="hidden" name="sub1" value="uslugi-prezent">
-        <label for="pz-name">Как вас зовут</label>
-        <input id="pz-name" name="name" type="text" required autocomplete="name">
-        <label for="pz-phone">Телефон или Telegram</label>
-        <input id="pz-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="pz-task">Какая презентация нужна</label>
-        <input id="pz-task" name="services" type="text" data-label="Задача" placeholder="Например: питч-дек для инвестора, 12 слайдов, есть тексты">
-        <label for="pz-format">Тип</label>
-        <select id="pz-format" name="budget" data-label="Тип">
-          <option value="">Выберите вариант</option>
-          <option value="Питч-дек инвестору">Питч-дек инвестору</option>
-          <option value="Коммерческое предложение">Коммерческое предложение</option>
-          <option value="Презентация услуг">Презентация услуг</option>
-          <option value="Отчёт или доклад">Отчёт или доклад</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="pz-texts">Тексты и цифры</label>
-        <textarea id="pz-texts" name="task" rows="3" placeholder="Есть ли готовый текст, сколько слайдов, какой срок нужен"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-prezentaciya-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-prezent">
+      <input type="hidden" name="sub1" value="uslugi-prezent">
+      <input type="hidden" name="sub4" value="page:/uslugi/prezentaciya/">
+      <input type="hidden" name="source" value="/uslugi/prezentaciya/">
+      <label for="uslugi-prezentaciya-index-name">Как вас зовут</label>
+      <input id="uslugi-prezentaciya-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-prezentaciya-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-prezentaciya-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-prezentaciya-index-service">Какая услуга нужна</label>
+      <select id="uslugi-prezentaciya-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-prezentaciya-index-task">Комментарий</label>
+      <textarea id="uslugi-prezentaciya-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, пришлю вопросы по текстам и сроку.</p>
@@ -222,19 +232,40 @@
     <div class="leadcard">
       <h2>Оставить заявку на презентацию</h2>
       <p class="leadcard-sub">Опишите задачу — отвечу со сроком и стоимостью</p>
-      <form class="lead-form" data-offer="svc-prezent" data-sub1="uslugi-prezent" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-prezent">
-        <input type="hidden" name="sub1" value="uslugi-prezent">
-        <label for="pz2-name">Как вас зовут</label>
-        <input id="pz2-name" name="name" type="text" required autocomplete="name">
-        <label for="pz2-phone">Телефон или Telegram</label>
-        <input id="pz2-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="pz2-task">Задача</label>
-        <textarea id="pz2-task" name="task" rows="3" placeholder="Кому показываете презентацию, сколько слайдов, есть ли тексты и цифры"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-prezentaciya-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-prezent">
+      <input type="hidden" name="sub1" value="uslugi-prezent">
+      <input type="hidden" name="sub4" value="page:/uslugi/prezentaciya/">
+      <input type="hidden" name="source" value="/uslugi/prezentaciya/">
+      <label for="uslugi-prezentaciya-index-2-name">Как вас зовут</label>
+      <input id="uslugi-prezentaciya-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-prezentaciya-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-prezentaciya-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-prezentaciya-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-prezentaciya-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-prezentaciya-index-2-task">Комментарий</label>
+      <textarea id="uslugi-prezentaciya-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня.</p>

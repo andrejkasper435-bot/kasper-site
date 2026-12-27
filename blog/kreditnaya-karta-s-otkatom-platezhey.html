@@ -110,22 +110,43 @@
       <p class="note">Автор: Каспер, рекламные услуги, самозанятый (НПД). Статья бесплатная, можно использовать в своей работе.</p>
     </div>
   
-    <aside class="leadcard">
+    <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Напишите, что нужно: Кредитная карта с откатом платежей. Отвечу в рабочее время и назову срок.</p>
-    <form class="lead-form" id="lead-form-blog" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <form class="lead-form" id="lead-form-blog-kreditnaya-karta-s-otkatom-platezhey" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-marketing">
       <input type="hidden" name="sub1" value="blog-kreditnaya-karta-s-otkatom-platezhey">
-      <label for="b-name">Как вас зовут</label>
-      <input id="b-name" name="name" type="text" required autocomplete="name">
-      <label for="b-phone">Телефон или Telegram</label>
-      <input id="b-phone" name="phone" type="text" required autocomplete="tel">
-      <label for="b-task">Что нужно сделать</label>
-      <textarea id="b-task" name="task" rows="2" placeholder="Например: Кредитная карта с откатом платежей"></textarea>
+      <input type="hidden" name="sub4" value="page:/blog/kreditnaya-karta-s-otkatom-platezhey/">
+      <input type="hidden" name="source" value="/blog/kreditnaya-karta-s-otkatom-platezhey/">
+      <label for="blog-kreditnaya-karta-s-otkatom-platezhey-name">Как вас зовут</label>
+      <input id="blog-kreditnaya-karta-s-otkatom-platezhey-name" name="name" type="text" required autocomplete="name">
+      <label for="blog-kreditnaya-karta-s-otkatom-platezhey-phone">Телефон или Telegram</label>
+      <input id="blog-kreditnaya-karta-s-otkatom-platezhey-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="blog-kreditnaya-karta-s-otkatom-platezhey-service">Какая услуга нужна</label>
+      <select id="blog-kreditnaya-karta-s-otkatom-platezhey-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="blog-kreditnaya-karta-s-otkatom-platezhey-task">Комментарий</label>
+      <textarea id="blog-kreditnaya-karta-s-otkatom-platezhey-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">Оставить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+
 <p class="note">Работа начинается после 50 % предоплаты, остаток — после приёмки. Работаю как самозанятый (НПД), выдаю чек, оплата переводом на карту.</p>
     <div class="lead-ok" hidden>
       <h3>Заявка принята</h3>

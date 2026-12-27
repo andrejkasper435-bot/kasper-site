@@ -105,34 +105,40 @@
     <aside class="leadcard" id="lead">
       <h2>Оставить заявку</h2>
       <p class="leadcard-sub">Пришлите ссылку на исходное видео — назову точный срок и стоимость</p>
-      <form class="lead-form" id="lead-form-reels" action="https://fcn-tracker-495.spru.run/lead" method="post">
-        <input type="hidden" name="offer_id" value="svc-reels">
-        <input type="hidden" name="sub1" value="uslugi-reels">
-        <label for="r-name">Как вас зовут</label>
-        <input id="r-name" name="name" type="text" required autocomplete="name">
-        <label for="r-phone">Телефон или Telegram</label>
-        <input id="r-phone" name="phone" type="text" required autocomplete="tel">
-        <label for="r-video">Ссылка на исходное видео</label>
-        <input id="r-video" name="video_url" type="url" placeholder="https://disk.yandex.ru/… или ссылка на видеохостинг">
-        <label for="r-niche">Ниша или тема</label>
-        <input id="r-niche" name="niche" type="text" placeholder="Например: финансы, салоны, онлайн-школа">
-        <label for="r-deadline">Сроки</label>
-        <input id="r-deadline" name="deadline" type="text" placeholder="Например: нужно за 5 дней">
-        <label for="r-budget">Бюджет</label>
-        <select id="r-budget" name="budget">
-          <option value="">Выберите вариант</option>
-          <option value="1 ролик — 1 400 ₽">1 ролик — 1 400 ₽</option>
-          <option value="4 ролика — 5 000 ₽">4 ролика — 5 000 ₽</option>
-          <option value="8 роликов — 9 500 ₽">8 роликов — 9 500 ₽</option>
-          <option value="12 роликов — 13 500 ₽">12 роликов — 13 500 ₽</option>
-          <option value="Обсудить">Обсудить</option>
-        </select>
-        <label for="r-task">Комментарий</label>
-        <textarea id="r-task" name="task" rows="3" placeholder="Что важно: формат, площадки, референсы"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-        <button type="submit">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
-      </form>
+          <form class="lead-form" id="lead-form-uslugi-reels-index" action="https://fcn-tracker-495.spru.run/lead" method="post">
+      <input type="hidden" name="offer_id" value="svc-reels">
+      <input type="hidden" name="sub1" value="uslugi-reels">
+      <input type="hidden" name="sub4" value="page:/uslugi/reels/">
+      <input type="hidden" name="source" value="/uslugi/reels/">
+      <label for="uslugi-reels-index-name">Как вас зовут</label>
+      <input id="uslugi-reels-index-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-reels-index-phone">Телефон или Telegram</label>
+      <input id="uslugi-reels-index-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-reels-index-service">Какая услуга нужна</label>
+      <select id="uslugi-reels-index-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
+      </select>
+      <label for="uslugi-reels-index-task">Комментарий</label>
+      <textarea id="uslugi-reels-index-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
+      <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
+      <button type="submit">Оставить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+
       <div class="lead-ok" hidden>
         <h3>Заявка принята</h3>
         <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок, стоимость и пришлю план роликов.</p>
@@ -229,34 +235,40 @@
   <section class="wrap section" id="lead2">
     <h2>Оставить заявку на пакет роликов</h2>
     <p>Пришлите ссылку на исходное видео и нишу — назову точный срок, стоимость и пришлю план роликов до начала работы.</p>
-    <form class="lead-form" id="lead-form-reels-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
+        <form class="lead-form" id="lead-form-uslugi-reels-index-2" action="https://fcn-tracker-495.spru.run/lead" method="post">
       <input type="hidden" name="offer_id" value="svc-reels">
       <input type="hidden" name="sub1" value="uslugi-reels-form">
-      <label for="r2-name">Как вас зовут</label>
-      <input id="r2-name" name="name" type="text" required autocomplete="name">
-      <label for="r2-phone">Телефон или Telegram</label>
-      <input id="r2-phone" name="phone" type="text" required autocomplete="tel">
-      <label for="r2-video">Ссылка на исходное видео</label>
-      <input id="r2-video" name="video_url" type="url" placeholder="https://disk.yandex.ru/… или ссылка на видеохостинг">
-      <label for="r2-niche">Ниша или тема</label>
-      <input id="r2-niche" name="niche" type="text" placeholder="Например: финансы, салоны, онлайн-школа">
-      <label for="r2-deadline">Сроки</label>
-      <input id="r2-deadline" name="deadline" type="text" placeholder="Например: нужно за 5 дней">
-      <label for="r2-budget">Бюджет</label>
-      <select id="r2-budget" name="budget">
-        <option value="">Выберите вариант</option>
-        <option value="1 ролик — 1 400 ₽">1 ролик — 1 400 ₽</option>
-        <option value="4 ролика — 5 000 ₽">4 ролика — 5 000 ₽</option>
-        <option value="8 роликов — 9 500 ₽">8 роликов — 9 500 ₽</option>
-        <option value="12 роликов — 13 500 ₽">12 роликов — 13 500 ₽</option>
-        <option value="Обсудить">Обсудить</option>
+      <input type="hidden" name="sub4" value="page:/uslugi/reels/">
+      <input type="hidden" name="source" value="/uslugi/reels/">
+      <label for="uslugi-reels-index-2-name">Как вас зовут</label>
+      <input id="uslugi-reels-index-2-name" name="name" type="text" required autocomplete="name">
+      <label for="uslugi-reels-index-2-phone">Телефон или Telegram</label>
+      <input id="uslugi-reels-index-2-phone" name="phone" type="text" required autocomplete="tel" placeholder="+7 900 000-00-00 или @username">
+      <label for="uslugi-reels-index-2-service">Какая услуга нужна</label>
+      <select id="uslugi-reels-index-2-service" name="sub3">
+          <option value="">Выберите услугу</option>
+          <option value="kartochka">Карточка товара для WB/Ozon — 2 900 ₽</option>
+          <option value="video-oblozhka">Вертикальная видео-обложка — 3 400 ₽</option>
+          <option value="reels">Reels/Shorts — от 1 400 ₽ за ролик</option>
+          <option value="ozvuchka-30">Озвучка до 30 сек — 1 200 ₽</option>
+          <option value="ozvuchka-60">Озвучка до 60 сек — 2 000 ₽</option>
+          <option value="ozvuchka-subtitry">Озвучка 60 сек + субтитры — 2 900 ₽</option>
+          <option value="prajs">Прайс-лист — 1 400 ₽</option>
+          <option value="kp">Коммерческое предложение — 2 400 ₽</option>
+          <option value="kp-prajs">КП + прайс — 3 400 ₽</option>
+          <option value="audit">Аудит рекламы — 5 900 ₽</option>
+          <option value="analitika">Аналитика (отчёт/дашборд) — 4 900 ₽</option>
+          <option value="lending">Лендинг — 9 900 ₽</option>
+          <option value="kontent">Контент и AI-инфографика — 1 900 ₽</option>
+          <option value="other">Другое — обсудим</option>
       </select>
-      <label for="r2-task">Комментарий</label>
-      <textarea id="r2-task" name="task" rows="3" placeholder="Что важно: формат, площадки, референсы"></textarea>
+      <label for="uslugi-reels-index-2-task">Комментарий</label>
+      <textarea id="uslugi-reels-index-2-task" name="task" rows="3" placeholder="Например: нужна карточка для WB, 5 товаров"></textarea>
       <label class="consent"><input type="checkbox" name="consent" value="1" required> Согласен на обработку персональных данных</label>
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">Оставить заявку</button>
       <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
     </form>
+
     <div class="lead-ok" hidden>
       <h3>Заявка принята</h3>
       <p>Спасибо! Отвечу в течение рабочего дня, назову точный срок и стоимость.</p>
