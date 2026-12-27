@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Купить — приложения Каспера и услуги: от 990 ₽ | Каспер</title>
+<meta name="description" content="Покупка подписки на приложения Каспера (Картограф, Калькулятор НПД, Карточка в Telegram, Видео-обложки, Reels-редактор, Презентации и КП) и разовых услуг. Оплата картой напрямую, цены от 990 ₽.">
+<link rel="canonical" href="https://kasper-vercel.vercel.app/kupit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Купить приложения Каспера и услуги — от 990 ₽">
+<meta property="og:description" content="Карточки WB/Ozon за минуты. Подписка от 990 ₽, разовые услуги от 1 400 ₽. Оплата картой напрямую на Т-Банк, чек самозанятого.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/kupit/">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Покупка приложений и услуг Каспера",
+  "url": "https://kasper-vercel.vercel.app/kupit/",
+  "itemListElement": [
+    {"@type": "Offer", "name": "Картограф — Базовый, 990 ₽/мес", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Картограф — Максимальный, 1 500 ₽/мес", "price": "1500", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Картограф — Премиум, 2 200 ₽/мес", "price": "2200", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Калькулятор НПД — 199 ₽/мес", "price": "199", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Калькулятор НПД — 299 ₽/мес", "price": "299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Карточка в Telegram — 299 ₽/мес", "price": "299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Видео-обложки — 1 490 ₽/мес", "price": "1490", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Reels-редактор — 990 ₽/мес", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Презентации и КП — 990 ₽/мес", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Карточка WB/Ozon под ключ — 2 900 ₽", "price": "2900", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Лендинг под ключ — 9 900 ₽", "price": "9900", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="../index.html">Каспер</a>
+    <nav class="nav">
+      <a href="../apps/index.html">Все приложения</a> · <a href="../downloads/index.html">Скачать APK</a>
+      <a href="index.html">Купить</a> · <a href="../sellers/index.html">Услуги селлерам</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section">
+    <h1>Купить: приложения и услуги</h1>
+    <p class="section-sub">Карточки для Wildberries и Ozon собираются за минуты. Выберите тариф, оставьте почту и оплатите удобным способом: картой через защищённую форму или переводом напрямую на карту Т-Банка. Ключ приходит на почту сразу после оплаты.</p>
+
+    <div class="cards" id="appCards"></div>
+
+    <h2>Разовые услуги</h2>
+    <p class="section-sub">Поштучно, без подписки. Цена фиксируется до начала работы.</p>
+    <div class="cards" id="svcCards"></div>
+
+    <div class="card card-accent" id="formCard">
+      <h3>Оформление заказа</h3>
+      <form id="buyForm" class="leadcard" novalidate>
+        <label for="f-plan">Что покупаете</label>
+        <select id="f-plan" name="plan" required></select>
+
+        <label for="f-app">Приложение (если применимо)</label>
+        <select id="f-app" name="app">
+          <option value="">— не указано —</option>
+          <option value="kartograf">Картограф</option>
+          <option value="npd">Калькулятор НПД</option>
+          <option value="tgmini">Карточка в Telegram</option>
+          <option value="video">Видео-обложки</option>
+          <option value="reels">Reels-редактор</option>
+          <option value="deck">Презентации и КП</option>
+          <option value="service">Услуга</option>
+        </select>
+
+        <label for="f-email">Почта для ключа</label>
+        <input id="f-email" name="email" type="email" placeholder="you@example.com" required>
+
+        <fieldset id="f-method">
+          <legend>Способ оплаты</legend>
+          <label class="choice"><input type="radio" name="method" value="card" checked> Картой через ЮKassa</label>
+          <label class="choice"><input type="radio" name="method" value="manual"> Переводом на карту Т-Банка вручную</label>
+        </fieldset>
+
+        <p class="note" id="mode-note">Проверяем режим оплаты…</p>
+
+        <p><button class="btn" type="submit" id="f-submit">Оформить</button></p>
+        <p class="form-note">Нажимая «Оформить», вы соглашаетесь с <a href="../offer.html">публичной офертой</a> и <a href="../policy.html">политикой данных</a>. Данные карты на сайте не собираются.</p>
+      </form>
+      <div id="buy-result"></div>
+    </div>
+
+    <h2>Как выдаётся ключ</h2>
+    <ol class="steps">
+      <li><strong>Оплата картой (ЮKassa).</strong> После оплаты на почту приходит письмо-чек, а в приложении вводится тот же email, которым оформлен заказ.</li>
+      <li><strong>Оплата переводом на карту.</strong> Переведите указанную сумму на карту Т-Банка, затем пришлите в Telegram @Andrik4444 email из заявки и сумму перевода.</li>
+      <li><strong>Активация.</strong> Владелец подтверждает перевод и активирует подписку — обычно в течение 15 минут в рабочее время (10:00–20:00 МСК).</li>
+      <li><strong>Проверка ключа.</strong> В приложении есть поле «Ключ» и кнопка проверки: <code>/pay/check</code> показывает статус и дату окончания подписки.</li>
+    </ol>
+
+    <p class="muted">Чек 54-ФЗ (самозанятый, НПД) формируется в приложении «Мой налог». Подписку можно отменить в любой момент — возврат за неиспользованный период по письму в Telegram @Andrik4444.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Каспер · <a href="../apps/index.html">Приложения</a> · <a href="../downloads/index.html">Скачать APK</a> · <a href="../offer.html">Оферта</a> · <a href="../policy.html">Политика данных</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PAY_API = "https://kartograf-pay.spru.run";
+  var TRACKER = "https://fcn-tracker-495.spru.run";
+  var q = new URLSearchParams(location.search);
+  var channel = q.get("sub1") || "site";
+  var presetApp = (q.get("app") || "").toLowerCase();
+
+  var APPS = [
+    {id: "kartograf", name: "Картограф", desc: "Инфографика для карточек WB и Ozon: 4 шаблона, экспорт PNG и PDF, пакетная генерация.",
+     plans: [["basic", "Базовый — 990 ₽/мес"], ["max", "Максимальный — 1 500 ₽/мес"], ["ultra", "Премиум — 2 200 ₽/мес"]]},
+    {id: "npd", name: "Калькулятор НПД", desc: "Налог 4 % и 6 %, лимит 2,4 млн ₽, напоминания о сроках, чек 54-ФЗ в PDF и PNG.",
+     plans: [["npd_basic", "Базовый — 199 ₽/мес"], ["npd_premium", "Премиум — 299 ₽/мес"], ["npd_basic_year", "Базовый — 1 910 ₽/год"], ["npd_premium_year", "Премиум — 2 870 ₽/год"]]},
+    {id: "tgmini", name: "Карточка в Telegram", desc: "Mini App генератора карточек: кнопка в Telegram, 10 или 40 карточек в месяц.",
+     plans: [["miniapp_10", "Старт — 299 ₽/мес (10 карточек)"], ["miniapp_40", "Про — 699 ₽/мес (40 карточек)"], ["miniapp_10_year", "Старт — 2 990 ₽/год"], ["miniapp_40_year", "Про — 6 990 ₽/год"]]},
+    {id: "video", name: "Видео-обложки", desc: "Вертикальные ролики 9:16 из фото товара: движение, переходы, текст, цена, логотип, водяной знак. MP4 + PNG.",
+     plans: [["video_cover", "Видео-обложки — 1 490 ₽/мес"], ["video_cover_year", "Видео-обложки — 12 900 ₽/год"]]},
+    {id: "reels", name: "Reels-редактор", desc: "Ролики 1080×1920 для Reels, Shorts и TikTok: нарезка по движению, крючок, каптионы, музыкальный бед.",
+     plans: [["reels", "Reels-редактор — 990 ₽/мес"], ["reels_year", "Reels-редактор — 8 900 ₽/год"]]},
+    {id: "deck", name: "Презентации и КП", desc: "7 шаблонов под услугу или товар, форматы 16:9 и 9:16, авто-подгонка текста, экспорт PNG, PDF и ZIP.",
+     plans: [["deck", "Презентации и КП — 990 ₽/мес"], ["deck_year", "Презентации и КП — 8 900 ₽/год"]]}
+  ];
+
+  var SERVICES = [
+    ["svc_slide", "Слайд для карточки — 1 900 ₽"],
+    ["svc_card", "Карточка WB/Ozon под ключ — 2 900 ₽"],
+    ["svc_cover", "Видео-обложка 9:16 — 3 400 ₽"],
+    ["svc_banner", "Баннер — 1 900 ₽"],
+    ["svc_reels", "Монтаж Reels — от 1 400 ₽"],
+    ["svc_deck", "Презентация или КП — от 2 400 ₽"],
+    ["svc_landing", "Лендинг под ключ — 9 900 ₽"],
+    ["svc_audit", "Аудит (рекламы, сайта, канала) — 5 900 ₽"],
+    ["svc_analytics", "Аналитика и метрики — 4 900 ₽"]
+  ];
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    return n;
+  }
+
+  var planSelect = document.getElementById("f-plan");
+  var appSelect = document.getElementById("f-app");
+  var allPlans = [];
+
+  function addPlan(id, label, appId) {
+    allPlans.push({id: id, label: label, app: appId || ""});
+    var o = document.createElement("option");
+    o.value = id;
+    o.textContent = label;
+    planSelect.appendChild(o);
+  }
+
+  var appCards = document.getElementById("appCards");
+  APPS.forEach(function (a) {
+    var c = el("article", "card");
+    c.appendChild(el("h3", null, a.name));
+    c.appendChild(el("p", "muted", a.desc));
+    var ul = el("ul", "ticks");
+    a.plans.forEach(function (p) {
+      var li = el("li", null, p[1]);
+      ul.appendChild(li);
+      addPlan(p[0], a.name + " · " + p[1], a.id);
+    });
+    c.appendChild(ul);
+    var dl = el("p");
+    var dlA = el("a", "btn ghost", "Скачать APK");
+    dlA.href = TRACKER + "/dl?app=" + a.id + "&sub1=" + encodeURIComponent(channel);
+    dl.appendChild(dlA);
+    var buy = el("a", "btn", "Купить");
+    buy.href = TRACKER + "/click?offer_id=app-" + a.id + "&sub1=" + encodeURIComponent(channel);
+    buy.style.marginLeft = "8px";
+    dl.appendChild(buy);
+    c.appendChild(dl);
+    appCards.appendChild(c);
+  });
+
+  var svcCards = document.getElementById("svcCards");
+  var sc = el("article", "card");
+  sc.appendChild(el("h3", null, "Разовые услуги"));
+  var sul = el("ul", "ticks");
+  SERVICES.forEach(function (s) {
+    sul.appendChild(el("li", null, s[1]));
+    addPlan(s[0], s[1], "service");
+  });
+  sc.appendChild(sul);
+  sc.appendChild(el("p", "muted", "Срок и состав фиксируются до старта. Оплата 50/50, чек самозанятого."));
+  svcCards.appendChild(sc);
+
+  if (presetApp) {
+    var opt = appSelect.querySelector('option[value="' + presetApp + '"]');
+    if (opt) appSelect.value = presetApp;
+    var first = allPlans.filter(function (p) { return p.app === presetApp; })[0];
+    if (first) planSelect.value = first.id;
+  }
+
+  fetch(PAY_API + "/pay/mode").then(function (r) { return r.json(); }).then(function (m) {
+    var note = document.getElementById("mode-note");
+    if (m.mode === "live") {
+      note.textContent = "Оплата картой доступна прямо сейчас.";
+    } else if (m.mode === "test") {
+      note.textContent = "Приём оплаты картой появится после включения боевого режима. Пока работает оплата переводом на карту Т-Банка.";
+    } else {
+      note.textContent = "Оплата картой временно недоступна. Оплата переводом на карту Т-Банка работает.";
+    }
+  }).catch(function () {
+    document.getElementById("mode-note").textContent = "Оплата картой временно недоступна. Оплата переводом на карту Т-Банка работает.";
+  });
+
+  function setManual(method) {
+    var submit = document.getElementById("f-submit");
+    if (method === "card") {
+      submit.textContent = "Оплатить картой";
+    } else {
+      submit.textContent = "Получить реквизиты и заявку";
+    }
+  }
+  document.querySelectorAll('#f-method input[name="method"]').forEach(function (r) {
+    r.addEventListener("change", function () { setManual(r.value); });
+  });
+  setManual("card");
+
+  document.getElementById("buyForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var out = document.getElementById("buy-result");
+    out.innerHTML = "";
+    var plan = planSelect.value;
+    var email = document.getElementById("f-email").value.trim();
+    var app = appSelect.value;
+    var method = document.querySelector('#f-method input[name="method"]:checked').value;
+    if (!email || email.indexOf("@") < 0) {
+      out.appendChild(el("p", "note", "Укажите почту — на неё придёт ключ."));
+      return;
+    }
+    var btn = document.getElementById("f-submit");
+    btn.disabled = true;
+    var req = {plan: plan, email: email, app: app || ""};
+    var url = method === "card" ? PAY_API + "/pay/create" : PAY_API + "/pay/request";
+    fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(req)})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (method === "card") {
+          if (d.confirmation_url) {
+            out.appendChild(el("p", "lead-ok", "Готово, переходим к оплате."));
+            var a = el("a", "btn", "Перейти к оплате");
+            a.href = d.confirmation_url;
+            out.appendChild(a);
+          } else if (d.error === "email_required") {
+            out.appendChild(el("p", "note", "Укажите почту — на неё придёт чек."));
+          } else {
+            out.appendChild(el("p", "note", "Приём оплаты картой появится после включения боевого режима. Выберите оплату переводом на карту."));
+          }
+        } else {
+          var p = d.payment || {};
+          out.appendChild(el("p", "lead-ok", "Заявка принята. Реквизиты для перевода:"));
+          var ul = el("ul", "ticks");
+          ul.appendChild(el("li", null, "Банк: " + (p.bank || "Т-Банк")));
+          ul.appendChild(el("li", null, "Номер карты / телефон для перевода: " + (p.card || "")));
+          ul.appendChild(el("li", null, "Получатель: " + (p.recipient || "")));
+          ul.appendChild(el("li", null, "ИНН: " + (p.inn || "") + " (самозанятый, НПД)"));
+          ul.appendChild(el("li", null, "Сумма к переводу: " + (d.amount !== undefined ? d.amount + " ₽" : "—")));
+          out.appendChild(ul);
+          out.appendChild(el("p", "note", "После перевода пришлите в Telegram @Andrik4444 этот email и сумму. Владелец подтвердит оплату и выдаст ключ (обычно до 15 минут в рабочее время 10:00–20:00 МСК)."));
+          if (d.license) {
+            out.appendChild(el("p", "muted", "Ключ заказа: " + d.license + ". Проверить его можно в приложении или по адресу /pay/check."));
+          }
+        }
+      })
+      .catch(function () {
+        out.appendChild(el("p", "note", "Не удалось отправить заявку. Попробуйте ещё раз или напишите в Telegram @Andrik4444."));
+      })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
