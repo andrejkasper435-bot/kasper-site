@@ -2,7 +2,7 @@
    Заявка принимается на странице партнёра, поэтому своей формы на сайте нет —
    скрипт только дописывает метки источника в ссылку перехода.
 
-   sub1 фиксирован для площадки (landing-<offer_id>) и не переопределяется,
+   sub1 площадки (landing-<offer_id>) — значение по умолчанию; явный ?sub1= в URL переопределяет его (атрибуция по каналу).
    sub2…sub6 и utm_source/utm_medium/utm_campaign — из URL. */
 (function () {
   "use strict";
@@ -39,8 +39,8 @@
       var qs = [];
 
       SUBS.forEach(function (name) {
-        /* sub1 площадки не трогаем: он уже задан в разметке. */
-        var value = name === "sub1" ? (have[name] || "") : (val(name) || have[name] || "");
+        /* sub1 площадки — по умолчанию; явный ?sub1= в URL переопределяет. */
+        var value = name === "sub1" ? (val(name) || have[name] || "") : (val(name) || have[name] || "");
         if (value) {
           have[name] = value;
           qs.push(encodeURIComponent(name) + "=" + encodeURIComponent(value));

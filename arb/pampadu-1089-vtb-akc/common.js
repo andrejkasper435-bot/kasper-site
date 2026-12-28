@@ -39,7 +39,7 @@
       var qs = [];
 
       SUBS.forEach(function (name) {
-        /* sub1 площадки не трогаем: он уже задан в разметке. */
+        /* sub1 площадки — по умолчанию; явный ?sub1= в URL переопределяет. */
         var value = name === "sub1" ? (val(name) || have[name] || "") : (val(name) || have[name] || "");
         if (value) {
           have[name] = value;
