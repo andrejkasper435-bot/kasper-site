@@ -2,7 +2,7 @@
    Заявка принимается на странице партнёра, поэтому своей формы на сайте нет —
    скрипт только дописывает метки источника в ссылку перехода.
 
-   sub1 фиксирован для площадки (landing-<offer_id>), sub2…sub6 и
+   sub1 площадки (landing-<offer_id>) — значение по умолчанию; явный ?sub1= в URL переопределяет его (атрибуция по каналу). sub2…sub6 и
    utm_source/utm_medium/utm_campaign — из URL. */
 (function () {
   "use strict";
@@ -23,10 +23,23 @@
       var href = a.getAttribute("href");
       var qs = [];
       SUBS.forEach(function (name) {
-        /* sub1 площадки не переопределяем. */
-        var value = name === "sub1" ? null : val(name);
+        /* sub1 площадки (landing-<offer_id>) — значение по умолчанию;
+           явный ?sub1= в URL переопределяет его (атрибуция по каналу). */
+        var value = name === "sub1" ? (val(name) || null) : val(name);
         if (value) qs.push(encodeURIComponent(name) + "=" + encodeURIComponent(value));
       });
+      if (val("sub1")) {
+        /* Заменяем метку sub1 в готовой ссылке перехода. */
+        var href2 = a.getAttribute("href");
+        var parts = href2.split("?");
+        if (parts[1]) {
+          var pairs = parts[1].split("&").filter(function (p) {
+            return p && decodeURIComponent(p.split("=")[0]) !== "sub1";
+          });
+          pairs.unshift("sub1=" + encodeURIComponent(val("sub1")));
+          a.setAttribute("href", parts[0] + "?" + pairs.join("&"));
+        }
+      }
       UTMS.forEach(function (name) {
         var value = val(name);
         if (value) qs.push(encodeURIComponent(name) + "=" + encodeURIComponent(value));
