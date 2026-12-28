@@ -53,6 +53,10 @@
   <url><loc>https://kasper-vercel.vercel.app/arb/karta-otp-premium/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/loko-rko/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/pspb-rko/</loc><priority>0.6</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/arb/rshb-rko/</loc><priority>0.6</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/arb/sovcom-rko/</loc><priority>0.6</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/arb/loko-rko-979/</loc><priority>0.6</priority></url>
+  <url><loc>https://kasper-vercel.vercel.app/arb/pspb-ekv/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/zaym-pigi/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/zaym-495-podbor/</loc><priority>0.6</priority></url>
   <url><loc>https://kasper-vercel.vercel.app/arb/ekvairing-guide/</loc><priority>0.6</priority></url>
