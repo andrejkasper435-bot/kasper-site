@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет покупателя — вход по логину и паролю | Каспер</title>
+<meta name="description" content="Личный кабинет покупателя: вход по логину и паролю с постоянным кодом подтверждения, список подписок и заявок, создание тестового платежа.">
+<link rel="canonical" href="https://kasper-vercel.vercel.app/kupit/kabinet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кабинет покупателя — Каспер">
+<meta property="og:description" content="Вход по логину и паролю, подписки, заявки и тестовый платёж в тестовом режиме.">
+<meta property="og:url" content="https://kasper-vercel.vercel.app/kupit/kabinet/">
+<meta property="og:image" content="https://kasper-vercel.vercel.app/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="/">Каспер</a>
+    <nav class="nav">
+      <a href="/apps/">Все приложения</a> · <a href="/downloads/">Скачать APK</a> · <a href="/kupit/">Купить</a> · <a href="/sellers/">Услуги селлерам</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section">
+    <h1>Кабинет покупателя</h1>
+    <p class="section-sub">Вход по логину и паролю. Вместо SMS — постоянный код подтверждения, который выдаёт владелец.</p>
+
+    <div class="card" id="loginCard">
+      <h3>Вход</h3>
+      <form id="loginForm" class="leadcard" novalidate>
+        <label for="b-login">Логин</label>
+        <input id="b-login" name="login" type="text" placeholder="you@example.com" autocomplete="username" required>
+
+        <label for="b-pass">Пароль</label>
+        <input id="b-pass" name="password" type="password" autocomplete="current-password" required>
+
+        <label for="b-code">Код подтверждения</label>
+        <input id="b-code" name="code" type="text" placeholder="код" autocomplete="one-time-code" required>
+
+        <p class="note" id="login-note">Введите логин, пароль и код подтверждения.</p>
+        <p><button class="btn" type="submit" id="login-btn">Войти</button></p>
+      </form>
+    </div>
+
+    <div class="card" id="cabCard" style="display:none">
+      <h3>Данные кабинета</h3>
+      <p class="muted">Почта: <span id="c-email">—</span></p>
+      <p class="muted">Вход выполнен <span id="c-login">—</span></p>
+
+      <h2 style="margin-top:24px;font-size:22px">Активные подписки</h2>
+      <div id="c-subs"><p class="muted">Загрузка…</p></div>
+
+      <h2 style="margin-top:24px;font-size:22px">Заявки</h2>
+      <div id="c-reqs"><p class="muted">Загрузка…</p></div>
+
+      <h2 style="margin-top:24px;font-size:22px">Тестовый платёж</h2>
+      <p class="muted">Кнопка создаёт платёж в тестовом режиме ЮKassa — для проверки приёма оплаты. Доступ к подписке при этом не выдаётся.</p>
+      <p><button class="btn" type="button" id="pay-btn">Создать тестовый платёж</button></p>
+      <div id="pay-result"></div>
+
+      <p class="form-note"><button class="btn" type="button" id="logout-btn">Выйти</button></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Каспер · <a href="/apps/">Приложения</a> · <a href="/downloads/">Скачать APK</a> · <a href="/kupit/">Купить</a> · <a href="/offer.html">Оферта</a> · <a href="/policy.html">Политика данных</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PAY_API = "https://kartograf-pay.spru.run";
+  var TOKEN_KEY = "kasper_buyer_token";
+  var token = "";
+  try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { token = ""; }
+
+  var loginCard = document.getElementById("loginCard");
+  var cabCard = document.getElementById("cabCard");
+  var loginNote = document.getElementById("login-note");
+  var loginBtn = document.getElementById("login-btn");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function fmtDate(ts) {
+    if (!ts) return "—";
+    var d = new Date(ts * 1000);
+    return d.toLocaleDateString("ru-RU");
+  }
+
+  function showCabinet(data) {
+    document.getElementById("c-email").textContent = data.email || "—";
+    document.getElementById("c-login").textContent = data.login || "—";
+    var subs = document.getElementById("c-subs");
+    subs.innerHTML = "";
+    if (!data.subscriptions || !data.subscriptions.length) {
+      subs.appendChild(el("p", "muted", "Активных подписок нет."));
+    } else {
+      data.subscriptions.forEach(function (s) {
+        var p = el("p", "muted", (s.name || s.plan) + " — до " + fmtDate(s.until));
+        subs.appendChild(p);
+      });
+    }
+    if (data.licenses && data.licenses.length) {
+      data.licenses.forEach(function (s) {
+        subs.appendChild(el("p", "muted", "Ключ: " + s.license + " (" + (s.name || s.plan) + ")"));
+      });
+    }
+    var reqs = document.getElementById("c-reqs");
+    reqs.innerHTML = "";
+    if (!data.requests || !data.requests.length) {
+      reqs.appendChild(el("p", "muted", "Заявок нет."));
+    } else {
+      data.requests.forEach(function (r) {
+        reqs.appendChild(el("p", "muted",
+          "#" + r.id + " · " + (r.name || r.plan) + " · " + r.amount + " ₽ · " + r.status + " · " + fmtDate(r.created)));
+      });
+    }
+    loginCard.style.display = "none";
+    cabCard.style.display = "";
+  }
+
+  function loadCabinet() {
+    if (!token) { loginCard.style.display = ""; cabCard.style.display = "none"; return; }
+    fetch(PAY_API + "/buyer/me?token=" + encodeURIComponent(token))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { showCabinet(d); }
+        else { token = ""; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} loginCard.style.display = ""; cabCard.style.display = "none"; }
+      })
+      .catch(function () {
+        loginNote.textContent = "Сервис временно недоступен. Попробуйте ещё раз.";
+      });
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    loginBtn.disabled = true;
+    loginNote.textContent = "Проверяем данные…";
+    var body = {
+      login: document.getElementById("b-login").value.trim(),
+      password: document.getElementById("b-pass").value,
+      code: document.getElementById("b-code").value.trim()
+    };
+    fetch(PAY_API + "/buyer/login", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+    })
+      .then(function (r) { return r.json().then(function (d) { return {ok: r.ok, d: d}; }); })
+      .then(function (res) {
+        if (!res.ok || !res.d || !res.d.ok) {
+          var err = (res.d && res.d.error) || "error";
+          var msg = {
+            invalid_code: "Неверный код подтверждения.",
+            bad_credentials: "Неверный логин или пароль.",
+            not_authorized: "Сессия недействительна."
+          }[err] || "Не удалось войти.";
+          loginNote.textContent = msg;
+          return;
+        }
+        token = res.d.token;
+        try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+        loginNote.textContent = "Вход выполнен.";
+        loadCabinet();
+      })
+      .catch(function () { loginNote.textContent = "Не удалось связаться с сервисом. Попробуйте ещё раз."; })
+      .finally(function () { loginBtn.disabled = false; });
+  });
+
+  document.getElementById("pay-btn").addEventListener("click", function () {
+    var out = document.getElementById("pay-result");
+    out.innerHTML = "";
+    var btn = document.getElementById("pay-btn");
+    btn.disabled = true;
+    out.appendChild(el("p", "muted", "Создаём тестовый платёж…"));
+    fetch(PAY_API + "/buyer/demo-pay", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({token: token})
+    })
+      .then(function (r) { return r.json().then(function (d) { return {ok: r.ok, d: d}; }); })
+      .then(function (res) {
+        out.innerHTML = "";
+        if (!res.ok || !res.d || !res.d.ok) {
+          var err = (res.d && res.d.error) || "error";
+          var msg = {
+            live_mode_blocked: "Боевые платежи из кабинета не создаются.",
+            payment_not_configured: "Приём оплаты не настроен.",
+            yookassa_failed: "Платёжная система не приняла запрос.",
+            not_authorized: "Сессия недействительна — войдите заново."
+          }[err] || "Не удалось создать платёж.";
+          out.appendChild(el("p", "note", msg));
+          return;
+        }
+        out.appendChild(el("p", "lead-ok", "Тестовый платёж создан. Платёж не подтверждён — подписка не выдаётся."));
+        if (res.d.confirmation_url) {
+          var a = el("a", "btn", "Открыть тестовую оплату");
+          a.href = res.d.confirmation_url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          out.appendChild(a);
+        }
+        out.appendChild(el("p", "muted", "ID платежа: " + (res.d.payment_id || "—")));
+      })
+      .catch(function () { out.innerHTML = ""; out.appendChild(el("p", "note", "Не удалось создать платёж.")); })
+      .finally(function () { btn.disabled = false; });
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", function () {
+    token = "";
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    cabCard.style.display = "none";
+    loginCard.style.display = "";
+    loginNote.textContent = "Введите логин, пароль и код подтверждения.";
+  });
+
+  loadCabinet();
+})();
+</script>
+</body>
+</html>
