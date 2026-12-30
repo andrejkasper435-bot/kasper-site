@@ -272,3 +272,15 @@ form.lead-form .form-alt a:hover{text-decoration:underline}
 .lead-anchor-bar{display:flex;justify-content:center;padding:10px 16px;background:var(--accent-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .lead-anchor{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:12px 24px;border-radius:var(--radius);text-decoration:none}
 .lead-anchor:hover{background:#26493f}
+
+/* ===== Таблица юнит-экономики (демо /uslugi/unit-ekonomika) ===== */
+.table-wrap{overflow-x:auto;margin-top:28px;border:1px solid #332f29;border-radius:16px}
+.ue-table{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+.ue-table th,.ue-table td{padding:12px 16px;text-align:left;border-bottom:1px solid #2b2723;vertical-align:top}
+.ue-table thead th{background:#1c1a16;color:#fff;font-weight:600;font-size:14px}
+.ue-table tbody tr{background:#14120f}
+.ue-table tbody td{color:#d8d1c4}
+.ue-table tbody tr.is-strong td{background:#1c1a16;color:#fff;font-weight:600}
+.ue-table td.is-good{color:#5fd3b0}
+.ue-table td.is-bad{color:#e08a7a}
+.ue-table tbody tr:last-child td{border-bottom:none}
